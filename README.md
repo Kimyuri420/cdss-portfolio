@@ -15,7 +15,7 @@
 ## 포트폴리오
 
 [GitHub Pages에서 포트폴리오 한 페이지로 보기](https://kimyuri420.github.io/cdss-portfolio/)
-홈에서 대표 프로젝트 세 가지와 제 역할을 훑어보고, 프로젝트 카드에서 짧은 상세 페이지를 열 수 있습니다. DUGN 팀 시연은 홈의 영상 영역에서 재생합니다.
+홈에서 대표 프로젝트 세 가지와 제 역할을 훑어볼 수 있습니다. 각 상세 페이지에서 DUGN 시연과 데이터 처리, ANGIO XAI 영상 뷰어, VENA 환자 조회·협진 같은 구현 자료로 이동할 수 있습니다.
 
 | Backend · API | Medical Data | Web · Mobile |
 | --- | --- | --- |
