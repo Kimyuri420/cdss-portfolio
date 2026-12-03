@@ -3,90 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F6F3E7">
-  <meta name="description" content="의료진의 진료 일정부터 검사 결과의 판독, 서명, 환자 조회까지 연결한 서비스입니다.">
+  <meta name="theme-color" content="#f1eee7">
+  <meta name="description" content="의료진이 심혈관 검사 영상과 분석 결과를 검토하고, 환자가 본인의 검사 결과를 확인하는 서비스입니다.">
   <title>DUGN | 김유리 백엔드 개발 포트폴리오</title>
-  <link rel="stylesheet" href="../../assets/project-detail.css">
-  <script src="../../assets/project-detail.js" defer></script>
+  <link rel="stylesheet" href="../../assets/portfolio.css">
+  <link rel="stylesheet" href="../../assets/portfolio-detail.css">
 </head>
-<body>
-  <a class="skip-link" href="#summary-main">본문으로 이동</a>
-  <header class="topbar">
-    <div class="page-wrap topbar-inner">
-      <a class="brand" href="../../index.html">김유리 | 백엔드 개발 포트폴리오</a>
-      <a class="all-projects" href="../../index.html#projects">프로젝트 목록</a>
+<body class="detail-page">
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a href="../../index.html" class="brand">
+        <img src="../../assets/profile.png" alt="" width="40" height="40">
+        <span>김유리<span class="brand-role">BACKEND DEVELOPER</span></span>
+      </a>
+      <nav class="nav" aria-label="프로젝트 메뉴">
+        <a href="../../index.html#projects"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+      </nav>
     </div>
   </header>
 
-  <main id="summary-main">
-    <section class="project-hero" aria-labelledby="project-title">
-      <div class="page-wrap hero-inner">
+  <main id="main">
+    <section class="detail-intro" aria-labelledby="project-title">
+      <div class="shell detail-grid">
         <div>
-          <p class="project-kind">대표 프로젝트 · 백엔드</p>
+          <p class="eyebrow"><span class="accent-line"></span>01 · BACKEND / MEDICAL DATA</p>
           <h1 id="project-title">DUGN</h1>
-          <p class="project-subtitle">심혈관 임상 의사결정 지원 시스템</p>
-          <p class="project-description">의료진의 진료 일정부터 검사 결과의 판독, 서명, 환자 조회까지 연결한 서비스입니다.</p>
-          <div class="project-actions">
-            <a class="action primary" href="./engineering.html#backend">예약·결과 공개 코드 보기</a>
-            <a class="action" href="./engineering.html#medical-data">3D 처리 보기</a>
-          </div>
+          <p class="detail-subtitle">심혈관 진료 의사결정 지원 시스템</p>
+          <p class="detail-lead">의료진이 심혈관 검사 영상과 분석 결과를 검토하고, 환자가 본인의 검사 결과를 확인하는 서비스입니다.</p>
         </div>
-        <dl class="project-facts">
-          <div><dt>내 역할</dt><dd>백엔드 API와 의료 데이터 처리</dd></div>
+        <dl class="detail-facts">
+          <div><dt>내 역할</dt><dd>백엔드 API · 데이터베이스 · 의료영상 연동</dd></div>
           <div><dt>팀·기간</dt><dd>4인 팀 · 2026.08.10–10.02</dd></div>
           <div><dt>사용 기술</dt><dd>Django REST Framework · PostgreSQL · Orthanc · RustFS</dd></div>
         </dl>
       </div>
     </section>
 
-    <div class="page-wrap project-content">
-      <section id="key-work" aria-labelledby="key-work-title">
-        <h2 id="key-work-title">핵심 구현</h2>
-        <ul class="implementation-list" role="list">
-          <li>
-            <h3>예약과 일정 변경</h3>
-            <p>진료 일정에서 30분 예약 시간을 생성하고, 기존 예약과 충돌하는 변경은 거절하도록 구현했습니다.</p>
-          </li>
-          <li>
-            <h3>검사 결과 공개 조건</h3>
-            <p>의료진의 최종 서명과 공개 상태를 검증하고, 환자 본인에게만 공개된 결과를 제공했습니다.</p>
-          </li>
-          <li>
-            <h3>의료영상과 3D 데이터</h3>
-            <p>Orthanc와 RustFS를 연동하고, CT와 분할 마스크의 좌표를 정렬해 3D GLB 데이터를 생성했습니다.</p>
-          </li>
+    <section class="detail-body" aria-labelledby="scope-title">
+      <div class="shell">
+        <h2 id="scope-title">제가 맡은 구현</h2>
+        <ul class="detail-highlights" role="list">
+          <li><h3>진료 업무 API</h3><p>예약 일정과 검사 결과의 저장·조회에 필요한 API와 조건을 구현했습니다.</p></li>
+          <li><h3>의료영상과 분석 결과 연동</h3><p>Orthanc의 DICOM 영상과 분석 결과를 연결하고, RustFS에 저장된 파일을 API로 제공했습니다.</p></li>
+          <li><h3>3D 데이터 처리</h3><p>CT와 분할 마스크의 물리 좌표를 맞춰 3D 파일(GLB)을 생성하고 의료진 뷰어에 연결했습니다.</p></li>
         </ul>
-        <p class="project-note">AI 모델과 의료진 웹·환자 앱은 팀 협업 범위입니다.</p>
-      </section>
-
-      <section id="implementation-case" aria-labelledby="implementation-case-title">
-        <h2 id="implementation-case-title">대표 구현 사례</h2>
-        <article class="case-card">
+        <aside class="detail-spotlight" aria-labelledby="spotlight-title">
           <div>
-            <h3>기존 예약을 지키는 일정 변경</h3>
-            <a class="case-link" href="./engineering.html#backend">예약 처리 코드 보기</a>
+            <p class="eyebrow">TEAM DEMO</p>
+            <h3 id="spotlight-title">의료진 웹·환자 앱 시연</h3>
+            <p class="detail-context">시연은 팀 전체 서비스입니다. 저는 두 화면에서 사용하는 API와 데이터 처리·연동을 담당했습니다.</p>
           </div>
-          <dl class="case-notes">
-            <div><dt>문제</dt><dd>진료 시간을 줄이면 이미 접수된 예약이 새 진료 시간 밖에 남을 수 있었습니다.</dd></div>
-            <div><dt>구현</dt><dd>트랜잭션 안에서 기존 예약 슬롯을 잠그고, 변경한 일정에서 활성 예약을 유지할 수 있는지 검사했습니다.</dd></div>
-            <div><dt>예시</dt><dd>17시 예약이 남아 있을 때 진료 종료를 16시로 바꾸려 하면, 서버가 변경을 거절하고 기존 예약을 유지합니다.</dd></div>
-          </dl>
-        </article>
-      </section>
-
-      <section id="project-resources" aria-labelledby="project-resources-title">
-        <h2 id="project-resources-title">프로젝트 자료</h2>
-        <ul class="resource-list" role="list">
-          <li><a href="./engineering.html">전체 기술 설명</a></li>
-          <li><a href="https://github.com/Kimyuri420/cdss-portfolio/blob/main/projects/dugn/backend-api.md">GitHub 구현 문서</a></li>
-          <li><a href="https://app.notion.com/p/3f60b387fad8816191acdb1eb0f7ac36">Notion 화면·시연 자료</a></li>
-        </ul>
-      </section>
-    </div>
+          <a class="detail-spotlight-link" href="../../index.html#demo">홈에서 시연 보기 <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <div class="page-wrap">김유리 · 백엔드 개발 포트폴리오</div>
+    <div class="shell footer-inner">
+      <a href="../../index.html" class="footer-brand">김유리 <span>백엔드 개발 포트폴리오</span></a>
+      <a href="../../index.html#projects" class="underlink">프로젝트 목록</a>
+    </div>
   </footer>
 </body>
 </html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="220" y1="0" x2="760" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#243952"/><stop offset="1" stop-color="#142130"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0v36" stroke="#b3c8dc" stroke-opacity=".13"/>
+    </pattern>
+  </defs>
+  <path d="M0 0h960v540H0z" fill="url(#bg)"/>
+  <path d="M0 0h960v540H0z" fill="url(#grid)"/>
+  <g stroke="#8ba5be" stroke-width="3">
+    <rect x="118" y="115" width="482" height="303" rx="17" fill="#1b2b3f"/>
+    <path d="M118 153h482M328 418v27m62-27v27m-101 3h140" stroke-linecap="round"/>
+    <rect x="667" y="176" width="158" height="275" rx="23" fill="#24384e"/>
+    <path d="M718 194h55m-44 240h35" stroke-linecap="round"/>
+  </g>
+  <g fill="#9cb4cb"><circle cx="140" cy="134" r="4"/><circle cx="154" cy="134" r="4"/><circle cx="168" cy="134" r="4"/></g>
+  <rect x="145" y="177" width="225" height="211" rx="12" fill="#253c55"/>
+  <path d="m174 305 84-48 83 48-83 47z" fill="#2b4159" stroke="#97b2ca"/>
+  <path d="m174 277 84-48 83 48-83 47z" fill="#36506a" stroke="#97b2ca"/>
+  <path d="m174 249 84-48 83 48-83 47z" fill="#425c77" stroke="#c3d0e0"/>
+  <path d="m219 251 22-20 40 1 17 16-31 19-30-4z" fill="#f5db76" fill-opacity=".25" stroke="#f5db76" stroke-width="3"/>
+  <rect x="388" y="177" width="183" height="97" rx="11" fill="#344d67"/>
+  <rect x="388" y="291" width="183" height="97" rx="11" fill="#344d67"/>
+  <path d="M408 205h102m-102 22h135m-135 19h71m-71 71h137m-137 22h102m-102 20h123" stroke="#b1c3d5" stroke-width="6" stroke-linecap="round"/>
+  <path d="M609 286h43" stroke="#f5db76" stroke-width="3" stroke-dasharray="5 6"/>
+  <path d="m646 280 6 6-6 6" stroke="#f5db76" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="684" y="218" width="124" height="82" rx="10" fill="#f5db76"/>
+  <rect x="684" y="314" width="124" height="44" rx="8" fill="#3c566f"/>
+  <rect x="684" y="369" width="124" height="44" rx="8" fill="#3c566f"/>
+  <path d="m717 257 18 18 36-36" stroke="#22334a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M699 335h79m-79 55h62" stroke="#c0cede" stroke-width="5" stroke-linecap="round"/>
+</svg>

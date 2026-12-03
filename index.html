@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1eee7">
-  <meta name="description" content="김유리의 백엔드 개발 포트폴리오. DUGN 예약과 결과 공개 API, 의료영상 연동, 의료진 웹과 모바일 프로젝트에서 맡은 역할을 한 페이지에 담았습니다.">
+  <meta name="description" content="김유리의 백엔드 개발 포트폴리오. 심혈관 진료 지원 시스템 DUGN과 의료진 웹·모바일 프로젝트에서 맡은 역할을 소개합니다.">
   <title>김유리 | 백엔드 개발 포트폴리오</title>
   <link rel="stylesheet" href="./assets/portfolio.css">
   <script defer src="./assets/portfolio.js"></script>
@@ -33,7 +33,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="accent-line"></span>BACKEND DEVELOPER · MEDICAL IT</p>
           <h1 id="hero-title">의료 데이터가<br><mark>필요한 곳에 닿도록.</mark></h1>
-          <p class="hero-intro">백엔드 개발자 김유리입니다. 의료진의 예약부터 환자의 결과 조회까지, 서비스가 지켜야 할 규칙을 API와 데이터베이스로 구현했습니다.</p>
+          <p class="hero-intro">백엔드 개발자 김유리입니다. 의료영상과 분석 데이터를 연결하고, 의료진 웹과 환자 앱에서 필요한 정보를 조회할 수 있도록 API를 구현했습니다.</p>
           <div class="actions">
             <a class="button button-ink" href="#projects">프로젝트 보기</a>
           </div>
@@ -41,20 +41,20 @@
 
         <figure class="collage" aria-labelledby="collage-label">
           <div class="collage-grid" aria-hidden="true"></div>
-          <div class="floating calendar-card" aria-hidden="true">
+          <div class="floating clinic-card" aria-hidden="true">
             <div class="float-head">
-              <span class="float-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 3v6m8-6v6M4 11h16m-12 4h2m4 0h2"/></svg></span>
-              <div><strong>진료 일정</strong><span>예약 슬롯 API</span></div>
+              <span class="float-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M9 21h6m-3-3v3M6 13h3l2-4 2 5 2-3h3"/></svg></span>
+              <div><strong>의료진 웹</strong><span>영상과 분석 결과 검토</span></div>
               <small>DUGN</small>
             </div>
-            <div class="calendar-row"><time>09:30</time><span>예약 가능</span><i></i></div>
-            <div class="calendar-row calendar-booked"><time>10:00</time><span>기존 예약</span><i></i></div>
-            <div class="calendar-row"><time>10:30</time><span>예약 가능</span><i></i></div>
+            <div class="clinic-row"><b>01</b><span>의료영상 확인</span><i></i></div>
+            <div class="clinic-row clinic-selected"><b>02</b><span>분석 결과 조회</span><i></i></div>
+            <div class="clinic-row"><b>03</b><span>최종 결과 작성</span><i></i></div>
           </div>
 
-          <div class="floating release-card" aria-hidden="true">
-            <span class="float-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-6 5 2 2 3-4"/></svg></span>
-            <div><strong>서명·공개 조건 확인</strong><span>환자 본인에게 결과 제공</span></div>
+          <div class="floating patient-card" aria-hidden="true">
+            <span class="float-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-4 5h2"/></svg></span>
+            <div><strong>환자 앱</strong><span>검사 결과 확인</span></div>
           </div>
 
           <div class="floating imaging-card" aria-hidden="true">
@@ -75,18 +75,22 @@
       <div class="shell demo-grid" data-reveal>
         <div class="demo-copy">
           <p class="eyebrow"><span class="accent-line"></span>DUGN · DEMO</p>
-          <h2 id="demo-title">두근 시연 영상</h2>
-          <p>의료진 웹에서 환자 앱까지, 팀이 구현한 심혈관 진료 지원 서비스의 흐름을 담았습니다.</p>
+          <h2 id="demo-title">의료진 웹에서<br>환자 앱까지</h2>
+          <p>팀이 개발한 심혈관 진료 지원 시스템의 두 화면입니다.</p>
+          <ol class="demo-flow" role="list">
+            <li><span class="demo-step" aria-hidden="true">01</span><div><strong>의료진 웹</strong><p>의료영상과 분석 결과를 한 화면에서 검토합니다.</p></div></li>
+            <li><span class="demo-step" aria-hidden="true">02</span><div><strong>환자 앱</strong><p>환자가 본인의 공개된 검사 결과를 확인합니다.</p></div></li>
+          </ol>
+          <a class="underlink" href="./projects/dugn/index.html">DUGN 상세 보기 <span aria-hidden="true">↗</span></a>
         </div>
-        <figure class="demo-player" aria-label="두근 의료진 웹과 환자 앱 시연">
-          <div class="demo-film">
-            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <rect x="7" y="12" width="50" height="34" rx="5"/>
-              <path d="M23 53h18m-9-7v7M28 23l11 6-11 6z"/>
-            </svg>
-            <strong>DUGN 시연</strong>
-            <span>공개용 영상 연결 전</span>
+        <figure class="demo-player" data-demo-src="" aria-labelledby="demo-caption">
+          <div class="demo-player-bar"><strong>DUGN <span>· 팀 시연</span></strong><span>WEB / APP</span></div>
+          <div class="demo-screen">
+            <img class="demo-cover" src="./assets/dugn-demo-cover.svg" alt="" width="960" height="540">
+            <video class="demo-video" aria-label="DUGN 의료진 웹과 환자 앱 시연 영상" poster="./assets/dugn-demo-cover.svg"
+              controls muted loop playsinline preload="metadata" hidden></video>
           </div>
+          <figcaption id="demo-caption"><span>의료진 웹 · 환자 앱</span><span data-demo-status>공개용 영상 준비 중</span></figcaption>
         </figure>
       </div>
     </section>
@@ -95,8 +99,8 @@
       <div class="shell">
         <div class="section-head" data-reveal>
           <p class="eyebrow"><span class="accent-line"></span>DUGN · BACKEND</p>
-          <h2 id="work-title">예약부터<br class="mobile-break"> 결과 공개까지.</h2>
-          <p>의료진 웹과 환자 앱을 연결하며 맡았던 세 가지 구현을 살펴보세요.</p>
+          <h2 id="work-title">두근에서 맡은 백엔드 개발</h2>
+          <p>진료 업무와 검사 데이터를 웹과 앱에서 사용할 수 있도록 구현했습니다.</p>
         </div>
 
         <div class="case-browser" data-cases data-reveal>
@@ -190,6 +194,7 @@
               <h3>DUGN</h3>
               <p class="project-desc">심혈관 진료 지원 시스템. 예약 충돌 검사, 검사 결과 공개 API, 의료영상과 저장소 연동을 담당했습니다.</p>
               <ul class="tags" aria-label="DUGN 사용 기술"><li>Django REST</li><li>PostgreSQL</li><li>Orthanc</li></ul>
+              <a class="project-link" href="./projects/dugn/index.html" aria-label="DUGN 프로젝트 상세 보기">상세 보기 <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
@@ -208,6 +213,7 @@
               <h3>ANGIO XAI</h3>
               <p class="project-desc">환자 검색 대시보드와 관상동맥 영상 뷰어를 맡았습니다. 재생·배속·구간 반복·확대와 다크 모드를 구현했습니다.</p>
               <ul class="tags" aria-label="ANGIO XAI 사용 기술"><li>React</li><li>영상 뷰어</li></ul>
+              <a class="project-link" href="./projects/react-web/index.html" aria-label="ANGIO XAI 프로젝트 상세 보기">상세 보기 <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
@@ -231,6 +237,7 @@
               <h3>VENA</h3>
               <p class="project-desc">환자 조회, 채팅·협진, 일정·할 일, 텍스트·음성 메모 기능을 의료진 모바일 앱에 구현했습니다.</p>
               <ul class="tags" aria-label="VENA 사용 기술"><li>Flutter</li><li>Dart</li><li>REST API</li></ul>
+              <a class="project-link" href="./projects/vena/index.html" aria-label="VENA 프로젝트 상세 보기">상세 보기 <span aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>

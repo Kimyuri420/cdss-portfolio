@@ -11,6 +11,46 @@
         event.clientY < bounds.top || event.clientY > bounds.bottom) profile.close();
   });
 
+  const demo = document.querySelector("[data-demo-src]");
+  if (demo?.dataset.demoSrc) {
+    const player = demo.querySelector("video");
+    const cover = demo.querySelector(".demo-cover");
+    const status = demo.querySelector("[data-demo-status]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let resume = true;
+    let failed = false;
+
+    player.addEventListener("error", () => {
+      failed = true;
+      player.hidden = true;
+      cover.hidden = false;
+      status.textContent = "영상을 불러올 수 없습니다.";
+    }, { once: true });
+
+    const openPlayer = () => {
+      player.src = demo.dataset.demoSrc;
+      player.hidden = false;
+      cover.hidden = true;
+      status.textContent = "팀 프로젝트 시연 영상";
+    };
+
+    if ("IntersectionObserver" in window) {
+      const visibility = new IntersectionObserver(([entry]) => {
+        if (failed) return;
+        if (entry.intersectionRatio < .3) {
+          if (player.hasAttribute("src")) resume = !player.paused;
+          if (!player.paused) player.pause();
+          return;
+        }
+        if (!player.hasAttribute("src")) openPlayer();
+        if (resume && !reducedMotion.matches) player.play().catch(() => {});
+      }, { threshold: .3 });
+      visibility.observe(demo);
+    } else {
+      openPlayer();
+    }
+  }
+
   document.querySelectorAll("[data-cases]").forEach((group) => {
     const tabList = group.querySelector(".case-tabs");
     const tabs = Array.from(tabList.querySelectorAll("[data-case]"));
