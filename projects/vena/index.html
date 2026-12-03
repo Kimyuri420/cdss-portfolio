@@ -3,90 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F6F3E7">
-  <meta name="description" content="의료진이 한 앱에서 환자를 조회하고, 협진에 답변하고, 일정과 메모를 관리할 수 있도록 만든 모바일 프로젝트입니다.">
+  <meta name="theme-color" content="#f1eee7">
+  <meta name="description" content="의료진이 한 앱에서 환자 정보를 조회하고, 협진과 진료 일정을 관리할 수 있도록 만든 프로젝트입니다.">
   <title>VENA | 김유리 백엔드 개발 포트폴리오</title>
-  <link rel="stylesheet" href="../../assets/project-detail.css">
-  <script src="../../assets/project-detail.js" defer></script>
+  <link rel="stylesheet" href="../../assets/portfolio.css">
+  <link rel="stylesheet" href="../../assets/portfolio-detail.css">
+  <script defer src="../../assets/portfolio.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#summary-main">본문으로 이동</a>
-  <header class="topbar">
-    <div class="page-wrap topbar-inner">
-      <a class="brand" href="../../index.html">김유리 | 백엔드 개발 포트폴리오</a>
-      <a class="all-projects" href="../../index.html#projects">프로젝트 목록</a>
+<body class="detail-page">
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a href="../../index.html" class="brand">
+        <img src="../../assets/profile.png" alt="" width="40" height="40">
+        <span>김유리<span class="brand-role">BACKEND DEVELOPER</span></span>
+      </a>
+      <nav class="nav" aria-label="프로젝트 메뉴">
+        <a href="../../index.html#projects"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+      </nav>
     </div>
   </header>
 
-  <main id="summary-main">
-    <section class="project-hero" aria-labelledby="project-title">
-      <div class="page-wrap hero-inner">
+  <main id="main">
+    <section class="detail-intro" aria-labelledby="project-title">
+      <div class="shell detail-grid">
         <div>
-          <p class="project-kind">Flutter · 의료진 모바일</p>
+          <p class="eyebrow"><span class="accent-line"></span>03 · FLUTTER / STAFF APP</p>
           <h1 id="project-title">VENA</h1>
-          <p class="project-subtitle">의료진 업무 지원 앱</p>
-          <p class="project-description">의료진이 한 앱에서 환자를 조회하고, 협진에 답변하고, 일정과 메모를 관리할 수 있도록 만든 모바일 프로젝트입니다.</p>
-          <div class="project-actions">
-            <a class="action primary" href="./engineering.html#patientSearchDemo">환자 검색 데모</a>
-            <a class="action" href="./engineering.html#consultationDemo">협진 요청 데모</a>
-          </div>
+          <p class="detail-subtitle">의료진 모바일 업무 지원 앱</p>
+          <p class="detail-lead">의료진이 한 앱에서 환자 정보를 조회하고, 협진과 진료 일정을 관리할 수 있도록 만든 프로젝트입니다.</p>
         </div>
-        <dl class="project-facts">
-          <div><dt>내 역할</dt><dd>Flutter 의료진 앱 주요 업무 화면</dd></div>
+        <dl class="detail-facts">
+          <div><dt>내 역할</dt><dd>Flutter 의료진 앱 업무 화면 · API 연동</dd></div>
           <div><dt>팀·기간</dt><dd>4인 팀 · 개인 개발 1주</dd></div>
           <div><dt>사용 기술</dt><dd>Flutter · Dart · REST API · Provider</dd></div>
         </dl>
       </div>
     </section>
 
-    <div class="page-wrap project-content">
-      <section id="key-work" aria-labelledby="key-work-title">
-        <h2 id="key-work-title">핵심 구현</h2>
-        <ul class="implementation-list" role="list">
-          <li>
-            <h3>환자 조회와 대시보드</h3>
-            <p>환자 검색과 상세 정보 조회를 의료진 대시보드에 연결했습니다.</p>
-          </li>
-          <li>
-            <h3>채팅과 협진</h3>
-            <p>의료진 간 메시지와 협진 요청·답변 상태를 확인할 수 있는 화면을 구현했습니다.</p>
-          </li>
-          <li>
-            <h3>일정과 기록</h3>
-            <p>캘린더, 할 일, 텍스트·음성 메모를 의료진 화면에서 관리하도록 구현했습니다.</p>
-          </li>
+    <section class="detail-body" aria-labelledby="scope-title">
+      <div class="shell">
+        <h2 id="scope-title">제가 맡은 구현</h2>
+        <ul class="detail-highlights" role="list">
+          <li><h3>환자 조회</h3><p>환자 검색과 상세 정보 조회를 의료진 대시보드에 연결했습니다.</p></li>
+          <li><h3>채팅과 협진</h3><p>의료진 간 채팅과 협진 요청·답변 상태를 볼 수 있는 화면을 구현했습니다.</p></li>
+          <li><h3>일정과 메모</h3><p>캘린더, 할 일, 텍스트·음성 메모를 앱에서 관리할 수 있게 했습니다.</p></li>
         </ul>
-        <p class="project-note">웹 데모는 가상 데이터로 앱의 동작을 재현합니다.</p>
-      </section>
-
-      <section id="implementation-case" aria-labelledby="implementation-case-title">
-        <h2 id="implementation-case-title">대표 구현 사례</h2>
-        <article class="case-card">
+        <aside class="detail-spotlight" aria-labelledby="spotlight-title">
           <div>
-            <h3>협진 요청의 진행 상태 표시</h3>
-            <a class="case-link" href="./engineering.html#consultationDemo">협진 데모에서 체험하기</a>
+            <p class="eyebrow">PROBLEM SOLVING</p>
+            <h3 id="spotlight-title">협진 답변 상태를 목록에서 바로 확인</h3>
+            <p class="detail-context">받은 협진 요청 중 미확인 건과 답변 완료 건을 구분해야 했습니다. 진행 상태를 화면에 표시하고, 답변 등록 후 서버가 반환한 상태를 목록에 반영했습니다.</p>
           </div>
-          <dl class="case-notes">
-            <div><dt>문제</dt><dd>의료진이 받은 협진 요청 중 아직 검토하지 않은 것과 답변을 마친 것을 구분해야 했습니다.</dd></div>
-            <div><dt>구현</dt><dd>요청 상태를 대기·검토·완료로 표시하고, 상태 변경이나 답변 등록 후 서버가 반환한 요청 정보를 목록에 반영했습니다.</dd></div>
-            <div><dt>예시</dt><dd>가상 요청에서 자료를 확인하고 답변을 등록하면, 화면의 상태 표시가 검토 중에서 답변 완료로 바뀝니다.</dd></div>
-          </dl>
-        </article>
-      </section>
-
-      <section id="project-resources" aria-labelledby="project-resources-title">
-        <h2 id="project-resources-title">프로젝트 자료</h2>
-        <ul class="resource-list" role="list">
-          <li><a href="./engineering.html">전체 기술 설명</a></li>
-          <li><a href="https://github.com/Kimyuri420/cdss-portfolio/tree/main/projects/vena">GitHub 구현 문서</a></li>
-          <li><a href="https://app.notion.com/p/3f60b387fad881a6ac01e8f2871eb6a2">Notion 화면·시연 자료</a></li>
-        </ul>
-      </section>
-    </div>
+        </aside>
+        <section class="detail-examples" aria-labelledby="detail-resources">
+          <h2 id="detail-resources">시연과 구현</h2>
+          <details class="detail-example" name="vena-examples">
+            <summary>의료진 앱 시연 · 22초 <span class="example-indicator" aria-hidden="true"></span></summary>
+            <div class="example-panel app-demo-layout">
+              <video class="app-demo-video" src="../../assets/vena-demo.mp4" poster="../../assets/vena-demo-poster.jpg"
+                aria-label="VENA 의료진 앱 시연: 캘린더, 음성 메모, 협진 요청" controls playsinline preload="metadata"></video>
+              <div class="app-demo-copy">
+                <h3>의료진의 일상 업무</h3>
+                <ol>
+                  <li>캘린더에서 일정과 할 일을 확인합니다.</li>
+                  <li>텍스트 입력 대신 음성으로 메모를 남깁니다.</li>
+                  <li>협진을 요청할 진료과와 요청 내용을 선택합니다.</li>
+                </ol>
+                <p>팀 시연 중 제가 맡은 기능을 발췌했으며, 화면의 식별 정보는 가렸습니다.</p>
+              </div>
+            </div>
+          </details>
+          <details class="detail-example" name="vena-examples">
+            <summary>화면과 데이터 연결 <span class="example-indicator" aria-hidden="true"></span></summary>
+            <dl class="example-panel example-facts">
+              <div><dt>환자 조회</dt><dd>REST API로 환자 목록과 상세 정보를 조회했습니다. 응답을 Flutter 데이터 모델로 변환해 대시보드와 상세 화면에서 사용할 수 있게 했습니다.</dd></div>
+              <div><dt>협진·메시지</dt><dd>협진 요청과 답변을 서로 다른 상태로 표시했습니다. 답변이 저장되면 API 응답을 바탕으로 Provider 상태를 갱신해 상세 화면과 목록에 같은 상태가 보이게 했습니다.</dd></div>
+              <div><dt>일정·기록</dt><dd>날짜별 일정과 할 일을 한 화면에 배치했습니다. 환자 관련 기록은 텍스트 메모와 음성 메모 중 선택해 남길 수 있도록 화면을 구성했습니다.</dd></div>
+            </dl>
+          </details>
+        </section>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <div class="page-wrap">김유리 · 백엔드 개발 포트폴리오</div>
+    <div class="shell footer-inner">
+      <a href="../../index.html" class="footer-brand">김유리 <span>백엔드 개발 포트폴리오</span></a>
+      <a href="../../index.html#projects" class="underlink">프로젝트 목록</a>
+    </div>
   </footer>
 </body>
 </html>

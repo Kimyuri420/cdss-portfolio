@@ -3,1847 +3,282 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F6F3E7">
-  <meta name="description" content="백엔드 개발자 김유리의 포트폴리오. DUGN 의료 서비스 백엔드 전담 경험과 API, 데이터베이스, 의료영상·저장소 연동, 그리고 ML·웹·모바일 프로젝트를 소개합니다.">
+  <meta name="theme-color" content="#f1eee7">
+  <meta name="description" content="김유리의 백엔드 개발 포트폴리오. 심혈관 진료 지원 시스템 DUGN과 의료진 웹·모바일 프로젝트에서 맡은 역할을 소개합니다.">
   <title>김유리 | 백엔드 개발 포트폴리오</title>
-
-  <style>
-    /* 1. 색상과 기본 스타일 */
-    :root {
-      color-scheme: light;
-      --page: #f5f7fa;
-      --ink: #233246;
-      --navy: #304b6a;
-      --mist: #e4ebf3;
-      --butter: #f3d78d;
-      --paper: #ffffff;
-      --deep: #1b3048;
-      --muted: #50637a;
-      --line: #cfd9e4;
-      --pale: #f3f0e8;
-      --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
-      --radius: 1rem;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--page);
-      font: 400 1rem/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-        "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      word-break: keep-all;
-      overflow-wrap: break-word;
-    }
-
-    h1, h2, h3, p, figure, dl, dd, ul, ol { margin: 0; }
-    h1, h2, h3 { letter-spacing: -0.045em; line-height: 1.22; }
-    a { color: var(--navy); text-underline-offset: 0.24em; }
-    :focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
-    ::selection { color: var(--ink); background: var(--butter); }
-    :target { scroll-margin-top: 4rem; }
-    .wrap { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
-
-    .skip {
-      position: absolute;
-      z-index: 20;
-      top: -6rem;
-      left: 1rem;
-      padding: 0.7rem 1rem;
-      background: var(--paper);
-    }
-
-    .skip:focus { top: 0.6rem; }
-
-    .sr {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .overline {
-      color: var(--muted);
-      font: 650 0.79rem/1.45 var(--mono);
-      letter-spacing: 0.1em;
-    }
-
-    .btn, .text-link, .brand, .navlinks a { text-decoration: none; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 2.75rem;
-      padding: 0.62rem 1.12rem;
-      border: 1px solid var(--line);
-      border-radius: 0.6rem;
-      color: var(--navy);
-      background: var(--paper);
-      font-weight: 650;
-    }
-
-    .btn.primary { color: var(--paper); background: var(--navy); border-color: var(--navy); }
-    .btn:hover { border-color: var(--navy); }
-    .btn.primary:hover { background: var(--deep); }
-
-    .text-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 2.75rem;
-      font-size: 0.94rem;
-      font-weight: 680;
-    }
-
-    .text-link:hover, .navlinks a:hover { text-decoration: underline; }
-    .actions { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.45rem; }
-
-    /* 2. 메뉴와 첫 화면 */
-    .mast {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      background: var(--paper);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .mast-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      min-height: 4rem;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-height: 2.75rem;
-      color: var(--ink);
-      font-weight: 780;
-    }
-
-    .mark { width: 1.85rem; height: 1.85rem; }
-    .navlinks { display: flex; gap: clamp(0.9rem, 2.5vw, 2rem); align-items: center; }
-
-    .navlinks a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 2.75rem;
-      color: var(--ink);
-      font-size: 0.94rem;
-      font-weight: 600;
-    }
-
-    .intro {
-      border-bottom: 1px solid var(--line);
-      background:
-        radial-gradient(ellipse at 86% 12%, var(--mist), transparent 51%),
-        radial-gradient(ellipse at 6% 98%, var(--pale), transparent 42%),
-        var(--page);
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(2rem, 4.5vw, 4.3rem);
-      align-items: center;
-      padding-block: clamp(2.8rem, 5vw, 5rem);
-    }
-
-    .hero > *, .project, .profile > *, .expert, .tools > * { min-width: 0; }
-    .hero .overline { display: inline-flex; gap: 0.65rem; align-items: center; }
-
-    .hero .overline::before {
-      content: "";
-      width: 1.9rem;
-      height: 2px;
-      background: var(--navy);
-    }
-
-    .hero h1 {
-      margin-block: 0.9rem 1.12rem;
-      font-size: clamp(2.55rem, 4.2vw, 3.8rem);
-      letter-spacing: -0.067em;
-      font-weight: 770;
-    }
-
-    .hero h1 span { display: block; }
-    .hero .name { white-space: nowrap; color: var(--navy); }
-    .intro-copy { max-width: 31rem; color: var(--muted); font-size: 1.075rem; }
-
-    .plate {
-      --wire: #a6bdd1;
-      --lit: #d5e3ee;
-      overflow: hidden;
-      color: var(--paper);
-      background-color: var(--deep);
-      background-image:
-        linear-gradient(110deg, transparent 30%, rgba(124, 156, 190, 0.12)),
-        linear-gradient(rgba(219, 231, 246, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(219, 231, 246, 0.055) 1px, transparent 1px);
-      background-size: auto, 24px 24px, 24px 24px;
-      border-radius: var(--radius);
-      box-shadow: 0 12px 32px rgba(35, 50, 70, 0.15);
-    }
-
-    .plate-head, .plate-foot { padding: 0.95rem 1.3rem; }
-
-    .plate-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.6rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .plate-tag {
-      background: var(--butter);
-      color: var(--ink);
-      border-radius: 0.3rem;
-      padding: 0.18rem 0.55rem;
-      font-size: 0.8rem;
-      font-weight: 750;
-      white-space: nowrap;
-    }
-
-    .plate-meta {
-      color: var(--lit);
-      font: 500 0.78rem/1.4 var(--mono);
-      letter-spacing: 0.06em;
-    }
-
-    .plate-svg { width: 100%; height: auto; display: block; max-height: 16.5rem; }
-
-    .plate-foot {
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      display: flex;
-      gap: 0.2rem 0.8rem;
-      align-items: baseline;
-      flex-wrap: wrap;
-    }
-
-    .plate-foot strong { font-size: 1.02rem; }
-    .plate-foot span { font-size: 0.82rem; color: var(--lit); }
-
-    /* 3. 핵심 역할과 프로젝트 */
-    .expertise { background: var(--paper); border-bottom: 1px solid var(--line); }
-
-    .expert-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      padding-block: 1.55rem;
-    }
-
-    .expert { padding-inline: 1.5rem; border-left: 1px solid var(--line); }
-    .expert:first-child { padding-left: 0; border: 0; }
-    .expert:last-child { padding-right: 0; }
-    .expert h3 { font-size: 1.13rem; margin: 0.28rem 0; }
-    .expert p { color: var(--muted); }
-
-    .block { padding-block: clamp(2.8rem, 6vw, 5rem); }
-
-    .section-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      flex-wrap: wrap;
-      gap: 0.6rem 1.3rem;
-      margin-bottom: 1.55rem;
-    }
-
-    .section-top h2, .profile h2 {
-      margin-top: 0.33rem;
-      font-size: clamp(1.8rem, 3.3vw, 2.55rem);
-    }
-
-    .section-top p:not(.overline) { color: var(--muted); }
-    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-
-    .project {
-      display: flex;
-      flex-direction: column;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--paper);
-      overflow: hidden;
-      box-shadow: 0 3px 13px rgba(35, 50, 70, 0.045);
-    }
-
-    .project.featured { border-color: var(--navy); }
-
-    .project-art {
-      padding: 1.05rem 1.25rem;
-      height: 9.4rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      background: var(--mist);
-    }
-
-    .art-kicker {
-      align-self: flex-start;
-      color: var(--navy);
-      font: 650 0.78rem/1.35 var(--mono);
-      letter-spacing: 0.065em;
-    }
-
-    .art-dugn {
-      background:
-        repeating-linear-gradient(115deg, transparent 0 20px, rgba(255, 255, 255, 0.055) 20px 21px),
-        var(--navy);
-    }
-
-    .art-dugn .art-kicker {
-      color: var(--ink);
-      background: var(--butter);
-      border-radius: 0.26rem;
-      padding: 0.18rem 0.5rem;
-      font-family: inherit;
-      letter-spacing: 0;
-    }
-
-    .gates {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      list-style: none;
-      padding: 0;
-      margin: 0.4rem 0.2rem 0.2rem;
-      gap: 0.6rem;
-    }
-
-    .gates li {
-      position: relative;
-      border-top: 1px solid rgba(255, 255, 255, 0.48);
-      padding-top: 0.63rem;
-      color: var(--paper);
-      font-weight: 620;
-      font-size: 0.93rem;
-    }
-
-    .gates li::before {
-      content: "";
-      position: absolute;
-      width: 0.44rem;
-      height: 0.44rem;
-      border-radius: 50%;
-      background: var(--paper);
-      left: 0;
-      top: -0.25rem;
-    }
-
-    .gates li:last-child::before { background: var(--butter); }
-
-    .gates small {
-      display: block;
-      color: #e4edf5;
-      font: 400 0.76rem/1.5 var(--mono);
-      margin-top: 0.12rem;
-    }
-
-    .art-eye, .art-web, .art-mobile { position: relative; }
-    .art-eye { background: linear-gradient(113deg, #f3f0e8, #e7e7e2 78%); }
-    .art-web { background: linear-gradient(110deg, var(--mist), #cbdcea); }
-    .art-mobile { background: linear-gradient(110deg, #edf1f4, #e0e5ef); }
-
-    .art-sketch {
-      position: absolute;
-      height: 100%;
-      width: 56%;
-      max-width: 18rem;
-      right: 0;
-      top: 0;
-      color: var(--navy);
-    }
-
-    .art-label {
-      position: relative;
-      width: fit-content;
-      color: var(--navy);
-      font-weight: 700;
-      font-size: 0.96rem;
-      line-height: 1.45;
-    }
-
-    .art-label small { display: block; font-size: 0.8rem; font-weight: 500; color: var(--muted); }
-
-    .project-body {
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      padding: clamp(1rem, 3vw, 1.55rem);
-    }
-
-    .project-meta { color: var(--muted); font-size: 0.83rem; font-weight: 600; }
-    .project h3 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); margin-block: 0.38rem 0.58rem; }
-
-    .project-subtitle {
-      margin-inline-start: 0.25rem;
-      font-size: 0.64em;
-      font-weight: 650;
-      letter-spacing: -0.02em;
-    }
-
-    .project-role { color: var(--muted); margin-top: 0.55rem; }
-    .project-role b { color: var(--ink); font-weight: 680; }
-    .project-note { font-size: 0.87rem; color: var(--muted); margin-top: 0.55rem; }
-    .project-foot { padding-top: 0.95rem; margin-top: auto; }
-
-    .chips { display: flex; gap: 0.32rem 0.4rem; flex-wrap: wrap; list-style: none; padding: 0; }
-
-    .chips li {
-      color: var(--navy);
-      background: var(--page);
-      padding: 0.2rem 0.55rem;
-      border-radius: 0.35rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .case-links {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.25rem 1.05rem;
-      border-top: 1px solid var(--line);
-      margin-top: 0.95rem;
-      padding-top: 0.55rem;
-    }
-
-    .case-links .secondary-link { font-size: 0.88rem; font-weight: 550; color: var(--muted); }
-
-    .code-note {
-      margin-top: 1.2rem;
-      border: 1px solid var(--line);
-      border-radius: 0.75rem;
-      background: var(--paper);
-    }
-
-    .code-note summary { cursor: pointer; padding: 0.9rem 1.1rem; color: var(--ink); font-weight: 660; }
-
-    .code-info {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      padding: 0.2rem 1.1rem 1.15rem;
-      align-items: start;
-    }
-
-    .code-info p { color: var(--muted); }
-
-    .code-info pre {
-      margin: 0;
-      min-width: 0;
-      padding: 1rem;
-      line-height: 1.55;
-      font-size: 0.85rem;
-      background: var(--deep);
-      color: #edf2f7;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      border-radius: 0.5rem;
-    }
-
-    .code-info code { font-family: var(--mono); }
-    .code-call { color: var(--butter); }
-
-    /* 4. 기술과 소개 */
-    .tool-section { border-block: 1px solid var(--line); background: var(--paper); }
-    .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.25rem; }
-    .tools > div { border-top: 1px solid var(--line); padding: 0.88rem 0; }
-    .tools dt { color: var(--navy); font-weight: 700; }
-    .tools dd { margin-top: 0.15rem; color: var(--muted); }
-
-    .profile {
-      display: grid;
-      grid-template-columns: 0.9fr 1.2fr;
-      gap: clamp(1.2rem, 4vw, 3.7rem);
-      padding: clamp(1.25rem, 4vw, 3rem);
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: var(--mist);
-    }
-
-    .profile h2 span { display: block; }
-    .profile p + p { margin-top: 0.65rem; }
-    .profile .actions { margin-top: 1rem; }
-    .footer { border-top: 1px solid var(--line); color: var(--muted); }
-
-    .footer .wrap {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.25rem 1rem;
-      flex-wrap: wrap;
-      padding-block: 0.75rem;
-      font-size: 0.87rem;
-    }
-
-    /* 5. 화면 크기별 배치 */
-    @media (hover: hover) {
-      .project:hover { border-color: #92a6ba; box-shadow: 0 8px 22px rgba(35, 50, 70, 0.09); }
-      .project.featured:hover { border-color: var(--navy); }
-    }
-
-    @media (min-width: 70rem) {
-      .project-art { height: 10.2rem; }
-    }
-
-    @media (max-width: 53rem) {
-      .hero { grid-template-columns: 0.95fr 1fr; gap: 1.45rem; }
-      .hero h1 { font-size: clamp(2.3rem, 5vw, 3rem); }
-      .hero .overline { letter-spacing: 0.055em; }
-      .expert { padding-inline: 1rem; }
-    }
-
-    @media (max-width: 45rem) {
-      .wrap { width: min(38rem, calc(100% - 2rem)); }
-      .hero { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; padding-block: 2.45rem 1.8rem; }
-      .hero h1 { font-size: clamp(2.55rem, 8.4vw, 3.8rem); }
-      .expert-grid { grid-template-columns: 1fr; padding-block: 0.4rem; }
-      .expert, .expert:first-child, .expert:last-child { border: 0; padding: 0.85rem 0; }
-      .expert + .expert { border-top: 1px solid var(--line); }
-      .expert h3 { display: inline; margin-left: 0.55rem; }
-      .expert p { margin-top: 0.22rem; }
-      .project-grid, .profile, .code-info, .tools { grid-template-columns: minmax(0, 1fr); }
-      .project-art { height: 8.6rem; }
-      .plate-svg { max-height: 15rem; }
-    }
-
-    @media (max-width: 25rem) {
-      .mast-inner { gap: 0.4rem; }
-      .navlinks { gap: 0.7rem; }
-      .navlinks a { font-size: 0.86rem; }
-      .brand { gap: 0.35rem; }
-      .mark { width: 1.55rem; height: 1.55rem; }
-      .hero h1 { font-size: clamp(2.15rem, 9vw, 2.8rem); }
-      .art-sketch { width: 45%; }
-      .project-art { padding-inline: 1rem; }
-      .gates { gap: 0.45rem; margin-inline: 0; }
-      .gates li { font-size: 0.85rem; }
-      .plate-head, .plate-foot { padding-inline: 0.85rem; }
-      .plate-head { gap: 0.4rem; }
-      .plate-meta { font-size: 0.72rem; letter-spacing: 0.02em; white-space: nowrap; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
-
-    @media print {
-      .mast, .actions, .skip, .footer { display: none; }
-      .wrap { width: 100%; }
-      .hero, .block { padding-block: 1rem; }
-      .project, .profile { break-inside: avoid; }
-    }
-
-    .mark.brand-photo{
-        width: 48px;
-        height: 48px;
-        border-radius: 50%;
-        object-fit: cover;
-        object-position: center 35%;
-        flex-shrink: 0;
-        border: 1px solid var(--line);
-    }
-    @media (max-width: 25rem){
-        .mark.brand-photo{
-            width: 40px;
-            height: 40px;
-        }
-    }
-
-    .profile-trigger {
-    display: grid;
-    place-items: center;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    cursor: pointer;
-    }
-
-    .brand-name {
-    color: inherit;
-    text-decoration: none;
-    }
-
-    .profile-popup {
-    position: fixed;
-    inset: 0;
-    margin: auto;
-    width: min(380px, calc(100% - 32px));
-    max-height: calc(100dvh - 32px);
-    padding: 36px 24px 28px;
-    overflow: auto;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    color: var(--ink);
-    background: var(--paper);
-    text-align: center;
-    box-shadow: 0 18px 50px rgba(27, 48, 72, 0.22);
-    }
-
-    .profile-popup::backdrop {
-    background: rgba(27, 48, 72, 0.55);
-    }
-
-    .profile-portrait {
-    display: block;
-    width: 112px;
-    height: 112px;
-    margin: 0 auto 16px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center 35%;
-    }
-
-    .profile-close {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    color: var(--navy);
-    background: var(--page);
-    font-size: 24px;
-    cursor: pointer;
-    }
-
-    .profile-popup h2 { margin: 4px 0 8px; }
-    .profile-popup .actions { justify-content: center; }
-
-    .profile-popup {
-    width: min(600px, calc(100% - 32px));
-    padding: 44px 28px 28px;
-    }
-
-    .popup-layout {
-    display: grid;
-    grid-template-columns: 140px minmax(0, 1fr);
-    align-items: center;
-    gap: 24px;
-    }
-
-    .popup-identity {
-    text-align: center;
-    }
-
-    .popup-identity .profile-portrait {
-    margin-bottom: 10px;
-    }
-
-    .popup-bio {
-    text-align: left;
-    }
-
-    .popup-bio .overline {
-    margin-bottom: 8px;
-    }
-
-    .profile-popup .popup-bio .actions {
-    justify-content: flex-start;
-    }
-
-    @media (max-width: 480px) {
-    .popup-layout {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .popup-bio {
-        text-align: center;
-    }
-
-    .profile-popup .popup-bio .actions {
-        justify-content: center;
-    }
-    }
-    .profile-trigger {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-radius: 8px;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    }
-
-    .profile-trigger-text {
-    display: grid;
-    gap: 3px;
-    line-height: 1.2;
-    }
-
-    .profile-trigger-text small {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--muted);
-    }
-
-    .profile-trigger:hover small {
-    text-decoration: underline;
-    }
-  
-    /* 6. Futuristic Clean — 기존 콘텐츠/기능을 유지하는 테마 */
-    :root {
-      color-scheme: dark;
-      --page: #0b1020;
-      --ink: #eef3ff;
-      --navy: #91adff;
-      --mist: #17243a;
-      --butter: #a5b4fc;
-      --paper: #121c30;
-      --deep: #090f1e;
-      --muted: #b3c2db;
-      --line: #2d3d59;
-      --pale: #141e35;
-    }
-    body {
-      background:
-        radial-gradient(ellipse 55rem 37rem at 95% 4%, rgba(93, 74, 202, .15), transparent 72%),
-        radial-gradient(ellipse 47rem 34rem at 4% 25%, rgba(36, 110, 227, .12), transparent 75%),
-        var(--page);
-    }
-    a { color: #adc4ff; }
-    :focus-visible { outline-color: #91adff; }
-    ::selection { background: #4258a0; color: #fff; }
-    .mast {
-      background: rgba(11, 16, 32, .84);
-      border-color: rgba(136, 161, 212, .18);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-    .brand, .navlinks a, .profile-trigger { color: var(--ink); }
-    .navlinks a, .text-link, .btn, .detail-tile { transition: color .22s, border-color .22s, background .22s, transform .22s, box-shadow .22s; }
-    .navlinks a:hover { color: #a5b4fc; }
-    .btn {
-      color: var(--ink);
-      background: rgba(26, 39, 65, .9);
-      border-color: #405578;
-    }
-    .btn.primary {
-      color: #fff;
-      background: linear-gradient(115deg, #345be8, #6856d8);
-      border-color: #5e77f1;
-    }
-    .btn.primary:hover { background: linear-gradient(115deg, #456ff4, #7a65e8); }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(50, 88, 201, .17); }
-    .intro {
-      background:
-        radial-gradient(ellipse at 83% 14%, rgba(94, 75, 202, .23), transparent 53%),
-        radial-gradient(ellipse at 7% 92%, rgba(33, 107, 207, .2), transparent 55%),
-        transparent;
-      position: relative;
-      overflow: hidden;
-    }
-    .intro::before {
-      content: "";
-      position: absolute;
-      inset: -30%;
-      pointer-events: none;
-      background: radial-gradient(circle at 55% 40%, rgba(66, 130, 241, .09), transparent 40%);
-      animation: ambientDrift 18s ease-in-out infinite alternate;
-    }
-    .hero { position: relative; }
-    .hero h1 { font-weight: 800; }
-    .hero .name { color: #a7b8ff; }
-    .hero .overline::before { background: #8ea6ff; }
-    .plate {
-      --wire: #89b3e9;
-      --lit: #c0d6fa;
-      border: 1px solid #344d78;
-      background-color: #101d37;
-      box-shadow: 0 18px 55px rgba(3, 7, 22, .38), 0 0 40px rgba(73, 102, 235, .09);
-    }
-    .plate-tag { background: #a5b4fc; color: #111b32; }
-    .expertise, .tool-section { background: rgba(16, 26, 46, .72); }
-    .expert { border-color: var(--line); }
-    .section-top .overline { color: #a7b8ff; }
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.1rem;
-    }
-    .project {
-      position: relative;
-      background: linear-gradient(155deg, rgba(24, 37, 62, .97), rgba(15, 24, 43, .97));
-      border: 1px solid #314363;
-      box-shadow: 0 12px 32px rgba(3, 8, 23, .19);
-      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
-    }
-    .project:hover {
-      transform: translateY(-6px);
-      border-color: #7184e9;
-      box-shadow: 0 18px 45px rgba(2, 8, 25, .35), 0 0 25px rgba(87, 101, 229, .12);
-    }
-    .project.featured {
-      grid-column: 1 / -1;
-      border-color: #5b71c6;
-      background: linear-gradient(140deg, #182641, #101a2f 68%);
-      box-shadow: 0 16px 55px rgba(3, 7, 22, .29), 0 0 30px rgba(80, 105, 229, .08);
-    }
-    .project.featured::before {
-      content: "FEATURED / BACKEND";
-      position: absolute;
-      top: 1.2rem;
-      right: 1.4rem;
-      z-index: 1;
-      color: #c7d3ff;
-      background: rgba(83, 95, 178, .3);
-      border: 1px solid rgba(149, 163, 246, .35);
-      border-radius: 2rem;
-      padding: .24rem .7rem;
-      font: 600 .7rem/1.4 var(--mono);
-      letter-spacing: .03em;
-    }
-    .project-art { background-color: #1a2a46; }
-    .project.featured .project-art {
-      min-height: 15rem;
-      height: auto;
-      padding: 2.2rem;
-      background:
-        radial-gradient(circle at 82% 25%, rgba(111, 98, 236, .3), transparent 38%),
-        repeating-linear-gradient(90deg, transparent 0 35px, rgba(163, 188, 255, .045) 35px 36px),
-        linear-gradient(115deg, #14213c, #213a63);
-    }
-    .project.featured .art-kicker {
-      background: #a5b4fc;
-      color: #0c1430;
-      width: fit-content;
-    }
-    .project.featured .gates {
-      max-width: 52rem;
-      width: 100%;
-      margin: 1.7rem auto .7rem;
-      gap: 1.3rem;
-    }
-    .project.featured .gates li {
-      border-top: 2px solid rgba(171, 196, 250, .55);
-      font-size: clamp(.95rem, 1.5vw, 1.18rem);
-    }
-    .project.featured .gates small { color: #c0d3f7; }
-    .project.featured .project-body { padding: clamp(1.4rem, 3vw, 2.5rem); }
-    .project.featured h3 { font-size: clamp(1.8rem, 3vw, 2.55rem); }
-    .project h3 { color: #f4f7ff; }
-    .project-meta { color: #9db4e4; }
-    .project-role b { color: #dfe8ff; }
-    .art-eye { background: linear-gradient(115deg, #233251, #1a2942); }
-    .art-web { background: linear-gradient(115deg, #243957, #182a47); }
-    .art-mobile { background: linear-gradient(115deg, #273453, #1a2b48); }
-    .art-kicker, .art-label { color: #d6e4ff; }
-    .art-label small { color: #b7c9e6; }
-    .art-sketch { opacity: .8; }
-    .chips li {
-      background: rgba(85, 110, 190, .16);
-      border: 1px solid rgba(123, 148, 226, .18);
-      color: #cad9ff;
-    }
-    .contribution-heading { margin-top: 1.45rem; margin-bottom: .8rem; font-size: 1rem; }
-    .contribution-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
-    .contribution-item {
-      display: flex;
-      flex-direction: column;
-      gap: .35rem;
-      border: 1px solid #3a4e73;
-      border-radius: .75rem;
-      background: rgba(23, 37, 64, .75);
-      padding: 1rem;
-    }
-    .contribution-item span { color: #a5b4fc; font: 700 .8rem var(--mono); }
-    .contribution-item strong { color: #f0f4ff; }
-    .contribution-item p { color: #bac9e3; font-size: .85rem; }
-    .featured-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: 1.3rem; padding-top: 1.25rem; }
-    .detail-tile {
-      display: flex;
-      flex-direction: column;
-      gap: .45rem;
-      min-height: 7.2rem;
-      padding: 1.05rem 1.2rem;
-      border: 1px solid #405779;
-      border-radius: .8rem;
-      color: #f0f4ff;
-      text-decoration: none;
-      background: rgba(16, 28, 50, .72);
-    }
-    .detail-tile:hover { transform: translateY(-3px); border-color: #8b9bff; background: #233659; box-shadow: 0 8px 25px rgba(44, 68, 155, .2); }
-    .detail-icon { color: #9cafff; font: 700 .85rem var(--mono); }
-    .detail-tile small { color: #b6c5df; font-size: .8rem; }
-    .project:not(.featured) .project-body { padding: 1.25rem; }
-    .project:not(.featured) h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); }
-    .project:not(.featured) .project-art { height: 9rem; }
-    .project:not(.featured) .project-role { font-size: .9rem; }
-    .project:not(.featured) .case-links { gap: .25rem .8rem; }
-    .project:not(.featured) .case-links a { min-height: 2.1rem; font-size: .82rem; }
-    .code-note, .profile { background: linear-gradient(140deg, #182640, #121e33); border-color: #344869; }
-    .code-info pre { background: #090f1e; border: 1px solid #304366; }
-    .footer { background: #090e1b; }
-    .profile-popup { color: var(--ink); background: #142139; border: 1px solid #53688c; }
-    .profile-popup::backdrop { background: rgba(3, 7, 18, .75); backdrop-filter: blur(5px); }
-
-    /* Reveal is progressively enhanced only when JS is active. */
-    .motion-ready .reveal {
-      opacity: 0;
-      transform: translateY(23px);
-      transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);
-    }
-    .motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
-    .motion-ready .project-grid .project:nth-child(3n + 2) { transition-delay: .06s; }
-    .motion-ready .project-grid .project:nth-child(3n + 3) { transition-delay: .12s; }
-    @keyframes ambientDrift {
-      from { transform: translate3d(-3%, -1%, 0); }
-      to { transform: translate3d(3%, 2%, 0); }
-    }
-    @media (max-width: 1000px) {
-      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .project.featured { grid-column: 1 / -1; }
-    }
-    @media (max-width: 720px) {
-      .project-grid { grid-template-columns: minmax(0, 1fr); }
-      .project.featured { grid-column: auto; }
-      .contribution-grid { grid-template-columns: 1fr; }
-      .featured-links { grid-template-columns: 1fr; }
-      .project.featured::before { top: .8rem; right: .8rem; font-size: .58rem; }
-      .project.featured .project-art { min-height: 12rem; padding: 1.2rem; }
-      .project.featured .gates { gap: .45rem; }
-      .project.featured .gates li { font-size: .8rem; }
-      .project.featured .gates small { font-size: .66rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-      .motion-ready .reveal { opacity: 1; transform: none; }
-    }
-
-  
-/* ===== C Sapphire Cream : standalone palette override ===== */
-:root {
-  color-scheme: light;
-  --page:#F6F3E7; --ink:#0F1939; --navy:#26428B;
-  --mist:#E3E7F7; --butter:#E3AF64; --paper:#FFFFFF;
-  --deep:#0F1939; --muted:#586584; --line:#DADCEC; --pale:#FAEBD7;
-}
-body { color:var(--ink); background:var(--page); }
-a { color:var(--navy); }
-::selection { background:var(--butter); color:#0F1939; }
-.mast { background:rgba(246,243,231,.91); border-color:var(--line); }
-.brand, .navlinks a, .profile-trigger { color:var(--ink); }
-.navlinks a:hover, .text-link:hover { color:#516AC8; }
-.intro {
-  background:linear-gradient(115deg, #FAEBD7, #E7E8F3 53%, #ABC9FF);
-  border-bottom:1px solid var(--line);
-}
-.intro::before {
-  background:radial-gradient(circle at 60% 50%, rgba(81,106,200,.16), transparent 45%);
-}
-.hero h1, .hero h1 .name { color:var(--ink); }
-.hero .name { color:#516AC8 !important; }
-.hero .overline, .section-top .overline { color:var(--navy); }
-.hero .overline::before { background:var(--navy); }
-.intro-copy, .project-role, .project-note { color:var(--muted); }
-.btn {
-  color:var(--navy); background:var(--paper); border-color:var(--line);
-}
-.btn.primary {
-  color:#FFFFFF; background:linear-gradient(125deg, #233A79, #516AC8 65%, #8EA8E9); border-color:#516AC8;
-}
-.btn.primary:hover { background:linear-gradient(125deg, #233A79, #516AC8 65%, #8EA8E9); filter:brightness(1.12); }
-.plate {
-  --wire:#C3D9F9; --lit:#E4EDFF;
-  background:linear-gradient(125deg, #233A79, #516AC8 65%, #8EA8E9);
-  border:1px solid #516AC8;
-  box-shadow:0 20px 50px rgba(81,106,200,.16);
-  color:#FFFFFF;
-}
-.plate-tag { color:#102044; background:#C8DBFF; }
-.expertise, .tool-section { background:#F1F1FB; }
-.expert, .tools > * { border-color:var(--line); }
-.project {
-  color:var(--ink);
-  background:linear-gradient(150deg, #FFFFFF, #F9F8FF);
-  border-color:var(--line);
-  box-shadow:0 12px 32px rgba(81,106,200,.16);
-}
-.project:hover {
-  border-color:#516AC8;
-  box-shadow:0 20px 44px rgba(81,106,200,.16);
-}
-.project.featured {
-  background:linear-gradient(150deg, #FFFFFF, #F9F8FF);
-  border-color:#516AC8;
-  box-shadow:0 16px 40px rgba(81,106,200,.16);
-}
-.project.featured::before {
-  background:#ECEEFB; color:#30488D; border-color:var(--line);
-}
-.project h3, .project.featured h3, .contribution-heading {
-  color:var(--ink);
-}
-.project-meta { color:var(--navy); }
-.project-role b { color:var(--ink); }
-.project-art, .project.featured .project-art {
-  background:linear-gradient(125deg, #233A79, #516AC8 65%, #8EA8E9);
-}
-.project.featured .art-kicker, .art-dugn .art-kicker {
-  background:#DDE9FF; color:#142C54;
-}
-.project.featured .gates li, .gates li { color:#FFFFFF; }
-.project.featured .gates small, .gates small { color:#DFE9FF; }
-.art-eye { background:linear-gradient(120deg,#E3E7F7,#F1F1FB); }
-.art-web { background:linear-gradient(120deg,#F1F1FB,#E3E7F7); }
-.art-mobile { background:linear-gradient(120deg,#E3E7F7,#FAEBD7); }
-.art-label { color:var(--navy); }
-.art-label small { color:var(--muted); }
-.art-sketch { color:var(--navy); }
-.chips li {
-  color:#30488D;
-  background:#ECEEFB;
-  border-color:var(--line);
-}
-.contribution-item {
-  background:#F8F8FF; border-color:#DCE1F4;
-}
-.contribution-item strong { color:var(--ink); }
-.contribution-item p { color:var(--muted); }
-.contribution-item span { color:var(--navy); }
-.detail-tile {
-  background:#FAFAFF;
-  color:var(--ink);
-  border-color:var(--line);
-}
-.detail-tile small { color:var(--muted); }
-.detail-icon { color:var(--navy); }
-.detail-tile:hover {
-  background:#F1F1FB; border-color:#516AC8;
-  box-shadow:0 8px 24px rgba(81,106,200,.16);
-}
-.code-note, .profile {
-  background:linear-gradient(150deg, #FFFFFF, #F9F8FF); border-color:var(--line);
-}
-.code-info pre { background:#0F1939; border-color:var(--line); color:#F2F7FF; }
-.footer { background:#EAE9E9; color:#0F1939; }
-.footer a { color:var(--navy); }
-.profile-popup {
-  background:#FFFFFF; color:var(--ink); border-color:var(--line);
-}
-.profile-popup .overline { color:var(--navy); }
-@media (max-width:720px) {
-  .project-grid { grid-template-columns:1fr; }
-}
-
-
-/* Sapphire Cream Refined — 색상 비중과 대비 재설계 */
-:root {
-  --page:#F6F3E7; --ink:#0F1939; --navy:#26428B;
-  --mist:#E9EEF9; --butter:#E3AF64; --paper:#FFFEFC;
-  --deep:#0F1939; --muted:#53627A; --line:#DCDDE3; --pale:#F8ECDD;
-}
-body { background:#F6F3E7; }
-.mast { background:rgba(255,254,252,.94); border-bottom:1px solid #E4E1D9; }
-.intro {
-  background:
-    radial-gradient(ellipse at 88% 18%,rgba(171,201,255,.58),transparent 43%),
-    linear-gradient(115deg,#FAF0DE 0%,#F6F3E7 45%,#E9EEFA 100%);
-  border-bottom:1px solid #E3DFD6;
-}
-.intro::before { background:radial-gradient(circle at 50% 50%,rgba(81,106,200,.07),transparent 50%); }
-.hero .name { color:#26428B !important; }
-.hero .overline, .section-top .overline { color:#38579E; }
-.btn.primary { background:#26428B; border-color:#26428B; color:white; }
-.btn.primary:hover { background:#3455A2; filter:none; }
-.btn:not(.primary) { background:#FFFEFC; color:#26428B; border-color:#D7DDEA; }
-.plate {
-  background:linear-gradient(145deg,#13254E 0%,#26428B 62%,#516AC8 100%);
-  border-color:#4664AC; box-shadow:0 22px 50px rgba(25,47,107,.17);
-}
-.plate-tag { background:#E3AF64; color:#142243; }
-.expertise, .tool-section { background:#F1F0EC; }
-.project { background:#FFFEFC; border-color:#E0DFDC; box-shadow:0 10px 28px rgba(31,41,72,.07); }
-.project:hover { border-color:#7E93D2; box-shadow:0 16px 34px rgba(37,65,130,.14); }
-.project.featured {
-  background:#FFFEFC; border:1px solid #C8D3EB;
-  box-shadow:0 20px 52px rgba(34,59,112,.13);
-}
-.project.featured::before { background:#F2DFB8; color:#6A451D; border-color:#E9C98F; }
-.project.featured .project-art {
-  background:
-    radial-gradient(circle at 82% 10%,rgba(154,182,255,.28),transparent 45%),
-    linear-gradient(130deg,#0F1939 0%,#26428B 68%,#3D61B2 100%);
-}
-.project.featured .art-kicker { background:#E3AF64; color:#162448; }
-.project:not(.featured) .project-art { background:#E9EEF9; }
-.project:not(.featured) .art-eye { background:#EDF1FA; }
-.project:not(.featured) .art-web { background:#E4EBF8; }
-.project:not(.featured) .art-mobile { background:#F6EBD9; }
-.project:not(.featured) .art-label, .project:not(.featured) .art-sketch { color:#26428B; }
-.project:not(.featured) .art-label small { color:#53627A; }
-.chips li { background:#E9EEF9; color:#294782; border-color:#D6E0F0; }
-.contribution-item { background:#F7F8FC; border-color:#D9E0EF; }
-.contribution-item span { color:#B4772D; }
-.detail-tile { background:#F8F9FD; border-color:#D9E0EF; }
-.detail-tile:hover { background:#EEF2FC; border-color:#627BC2; }
-.detail-icon { color:#516AC8; }
-.code-note, .profile { background:#FFFEFC; border-color:#E0DFDC; }
-.footer { background:#0F1939; color:#F5F4F0; }
-.footer a { color:#C8D8FF; }
-.profile-popup { background:#FFFEFC; border-color:#D9DCE7; }
-
-
-/* ===== C Sapphire Cream / legibility corrections ===== */
-/* Light project artwork needs dark labels (dark theme previously left pale text). */
-.project:not(.featured) .project-art .art-kicker {
-  color:#294782;
-  font-weight:800;
-  opacity:1;
-  text-shadow:none;
-}
-.project:not(.featured) .project-art .art-label {
-  color:#1D3471;
-  font-weight:800;
-}
-.project:not(.featured) .project-art .art-label small {
-  color:#425571;
-  font-weight:600;
-}
-.project:not(.featured) .project-art .art-sketch { color:#47689F; opacity:.92; }
-/* Text in light cards: dark theme's older CSS must not wash it out. */
-.project h3, .project .contribution-heading { color:#0F1939; }
-.project .project-meta { color:#294782; }
-.project .project-role, .project .project-note { color:#4B5A70; }
-.project .project-role b { color:#0F1939; }
-.project .contribution-item strong { color:#0F1939; }
-.project .contribution-item p { color:#4B5A70; }
-.project .contribution-item span { color:#98611C; }
-.project .detail-tile { color:#0F1939; }
-.project .detail-tile small { color:#4B5A70; }
-.project .detail-icon { color:#26428B; }
-.project .chips li { color:#294782; }
-.project .case-links .secondary-link { color:#344E7B; }
-/* Keep the DUGN dark banner light and readable. */
-.project.featured .project-art .art-kicker { color:#162448; }
-.project.featured .project-art .gates li { color:#FFFFFF; }
-.project.featured .project-art .gates small { color:#E0E9FF; }
-/* General contrast corrections for light backgrounds. */
-a { color:#26428B; }
-.navlinks a, .brand { color:#0F1939; }
-.navlinks a:hover { color:#38579E; }
-.section-top .overline { color:#38579E; }
-.profile-popup, .profile-popup p { color:#0F1939; }
-.footer a { color:#C8D8FF; }
-
-
-/* C Sapphire Cream — information hierarchy and system architecture */
-.expertise { display:none !important; }
-.system-diagram { width:min(100%,720px); margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:0; color:#fff; }
-.system-clients { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; width:min(100%,390px); }
-.system-clients span,.system-api,.system-services span { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; border:1px solid rgba(225,235,255,.48); border-radius:.7rem; background:rgba(255,255,255,.09); padding:.7rem .8rem; font-size:.92rem; font-weight:750; color:#fff; }
-.system-clients small,.system-api small { font-size:.72rem; font-weight:500; margin-top:.22rem; color:#DFE8FF; }
-.system-connector { width:1px; height:17px; background:#B6CDFC; position:relative; }
-.system-api { background:#E3AF64; color:#17234A; border-color:#F1D39F; width:min(100%,390px); font-size:1.04rem; }
-.system-api small { color:#263E74; }
-.system-services { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; width:100%; }
-.system-services span { font-size:.79rem; padding:.7rem .35rem; }
-.project.featured .project-art { min-height:17rem; height:auto; gap:1rem; }
-.project.featured .contribution-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-@media(max-width:640px){ .project.featured .contribution-grid{grid-template-columns:1fr;} .system-services{grid-template-columns:repeat(2,minmax(0,1fr));} .system-services span{font-size:.73rem;} }
-
-
-/* DUGN clinical decision flow — compact horizontal desktop cards */
-.project.featured .project-art.art-dugn { background:linear-gradient(125deg,#111D3E,#29498D 75%,#4969B5); min-height:0; height:auto; padding:clamp(1.35rem,3vw,2.3rem); gap:.75rem; }
-.cdss-heading { width:100%; max-width:940px; margin:0 auto; color:#fff; }
-.cdss-eyebrow { color:#E3AF64; font:700 .68rem/1.5 var(--mono); letter-spacing:.08em; }
-.cdss-heading h4 { color:#fff; font-size:clamp(1.22rem,2.4vw,1.8rem); margin:.45rem 0 .35rem; letter-spacing:-.035em; }
-.cdss-heading p { color:#DCE6FF; font-size:clamp(.78rem,1.2vw,.94rem); margin:0; }
-.cdss-flow { display:flex; align-items:stretch; justify-content:center; width:100%; max-width:940px; margin:.5rem auto 0; gap:.45rem; }
-.cdss-step { flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; gap:.45rem; padding:1rem .4rem .95rem; border-radius:.85rem; border:1px solid #607EB4; background:#304D89; color:#fff; }
-.cdss-step.cdss-clinician { border-color:#E3AF64; background:#3B5488; box-shadow:inset 0 0 0 1px rgba(227,175,100,.24); }
-.cdss-num { color:#E3AF64; font:700 .7rem/1.3 var(--mono); }
-.cdss-symbol { color:#E3AF64; font-size:1.65rem; line-height:1.2; min-height:2rem; }
-.cdss-step strong { color:#fff; font-size:clamp(.82rem,1.3vw,1.03rem); line-height:1.4; }
-.cdss-step small { color:#DCE6FF; font-size:clamp(.68rem,1vw,.82rem); line-height:1.55; }
-.cdss-arrow { flex:0 0 1.2rem; align-self:center; color:#E3AF64; font-size:1.5rem; font-weight:700; text-align:center; }
-.cdss-caption { text-align:center; color:#E1EBFF; font-size:.78rem; margin:.35rem 0 0; letter-spacing:.02em; }
-@media(max-width:680px) {
-  .cdss-flow { flex-direction:column; max-width:420px; gap:.25rem; }
-  .cdss-step { padding:.8rem 1rem; flex-direction:row; text-align:left; flex-wrap:wrap; justify-content:flex-start; gap:.5rem; }
-  .cdss-step .cdss-num { width:1.5rem; }
-  .cdss-step .cdss-symbol { min-height:0; font-size:1.25rem; }
-  .cdss-step strong { flex:1; }
-  .cdss-step small { width:100%; padding-left:2rem; }
-  .cdss-step small br { display:none; }
-  .cdss-arrow { align-self:center; transform:rotate(90deg); line-height:1; }
-  .cdss-heading { text-align:left; }
-}
-
-
-/* Hero → Projects: Sapphire Cream gradient engineering bridge */
-.engineering-bridge {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, #E8EEFA 0%, #EEF0F1 43%, #F6F3E7 100%);
-}
-.engineering-bridge::before {
-  content: "";
-  position: absolute;
-  width: 34rem;
-  height: 15rem;
-  right: -10rem;
-  top: -8rem;
-  pointer-events: none;
-  background: radial-gradient(ellipse, rgba(81,106,200,.13), transparent 70%);
-}
-.engineering-inner {
-  position: relative;
-  padding-block: 2.15rem 2.45rem;
-}
-.engineering-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.2rem;
-  margin-bottom: 1.3rem;
-}
-.engineering-eyebrow {
-  color: #38579E;
-  font: 700 .74rem/1.5 ui-monospace, Consolas, monospace;
-  letter-spacing: .12em;
-}
-.engineering-head h2 {
-  margin: .32rem 0 0;
-  color: #14234A;
-  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-  line-height: 1.45;
-  letter-spacing: -.035em;
-}
-.engineering-caption { color: #65738C; font-size: .8rem; white-space: nowrap; }
-.engineering-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.2rem;
-}
-.engineering-item {
-  min-width: 0;
-  border-top: 2px solid #516AC8;
-  padding: 1rem .3rem .2rem 0;
-}
-.engineering-item-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .7rem;
-  margin-bottom: .55rem;
-}
-.engineering-number {
-  color: #516AC8;
-  font: 700 .76rem/1.4 ui-monospace, Consolas, monospace;
-}
-.engineering-item svg { width: 23px; height: 23px; color: #365BA1; }
-.engineering-item h3 {
-  margin: 0 0 .32rem;
-  color: #14234A;
-  font-size: 1rem;
-  letter-spacing: -.025em;
-}
-.engineering-item p {
-  margin: 0;
-  color: #53627A;
-  font-size: .89rem;
-  line-height: 1.65;
-}
-@media (max-width: 720px) {
-  .engineering-inner { padding-block: 1.65rem 1.8rem; }
-  .engineering-head { align-items: flex-start; }
-  .engineering-caption { display: none; }
-  .engineering-grid { gap: .75rem; }
-  .engineering-item { padding-top: .75rem; }
-  .engineering-item h3 { font-size: .88rem; }
-  .engineering-item p { font-size: .78rem; }
-}
-@media (max-width: 520px) {
-  .engineering-grid { grid-template-columns: 1fr; gap: .7rem; }
-  .engineering-item { display: grid; grid-template-columns: 4.5rem 1fr; column-gap: .75rem; align-items: start; }
-  .engineering-item-head { grid-row: span 2; margin: 0; }
-  .engineering-item h3 { margin-bottom: .1rem; }
-}
-
-
-/* Seamless shared backdrop for Hero + Engineering Focus */
-.hero-continuum {
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 88% 17%, rgba(171,201,255,.58), transparent 45%),
-    radial-gradient(ellipse at 6% 18%, rgba(250,240,222,.75), transparent 55%),
-    linear-gradient(180deg, #F8F1E5 0%, #F0F0EF 56%, #F6F3E7 100%);
-}
-.hero-continuum .intro {
-  background: transparent !important;
-  border-bottom: 0 !important;
-}
-.hero-continuum .intro::before { pointer-events:none; }
-.hero-continuum .engineering-bridge {
-  background: transparent !important;
-  border: 0;
-}
-.hero-continuum .engineering-bridge::before { display:none; }
-.hero-continuum .engineering-inner { padding-top: 1.1rem; padding-bottom: 2.6rem; }
-@media (max-width: 720px) {
-  .hero-continuum .engineering-inner { padding-top: .7rem; padding-bottom: 1.8rem; }
-}
-
-
-/* Integrated hero skill ribbon: same navy as the medical-imaging illustration */
-.intro { border-bottom: 0 !important; }
-.hero { padding-bottom: clamp(1.8rem, 3.4vw, 3.1rem); }
-.hero-skill-ribbon {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr 1.15fr 1.2fr;
-  align-items: center;
-  gap: 0;
-  margin-bottom: clamp(2rem, 3.5vw, 3.2rem);
-  background: linear-gradient(105deg, rgba(255,250,239,.80), rgba(226,235,252,.78));
-  color: #14234A;
-  border: 1px solid rgba(111,139,191,.34);
-  border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(44,69,121,.055);
-}
-.ribbon-intro { padding: 1.25rem 1.35rem; display:flex; flex-direction:column; gap:.35rem; }
-.ribbon-kicker { color:#385DA6; font:700 .68rem/1.4 ui-monospace,Consolas,monospace; letter-spacing:.12em; }
-.ribbon-intro strong { color:#14234A; font-size:.96rem; line-height:1.45; }
-.ribbon-skill {
-  min-height: 3.7rem;
-  display:flex; align-items:center; gap:.65rem;
-  padding:.65rem 1rem;
-  border-left:1px solid rgba(91,121,174,.23);
-  color:#243B6D; font-size:.83rem; line-height:1.5; font-weight:600;
-}
-.ribbon-index { color:#3B62AB; font:700 .7rem ui-monospace,Consolas,monospace; }
-@media(max-width:900px){
- .hero-skill-ribbon { grid-template-columns: repeat(3,minmax(0,1fr)); }
- .ribbon-intro { grid-column:1/-1; padding: .85rem 1rem .6rem; }
- .ribbon-skill { border-top:1px solid rgba(91,121,174,.17); }
- .ribbon-skill:first-of-type { border-left:0; }
-}
-@media(max-width:560px){
- .hero-skill-ribbon { grid-template-columns:1fr; }
- .ribbon-skill { min-height:0; padding:.75rem 1rem; border-left:0; }
-}
-
-
-/* Remove the visible horizontal color band between hero and projects */
-.intro {
-  background:
-    radial-gradient(ellipse at 86% 12%, rgba(171,201,255,.50), transparent 44%),
-    linear-gradient(180deg, rgba(250,240,222,.90) 0%, rgba(246,243,231,.92) 70%, #F6F3E7 100%) !important;
-  border-bottom: 0 !important;
-}
-.intro::before { opacity: .5; }
-.hero-skill-ribbon { margin-bottom: 0 !important; }
-#projects { padding-top: clamp(2.2rem, 4vw, 3.5rem); }
-
-
-/* Futuristic Clean: restrained, purposeful motion */
-@keyframes scanFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-@keyframes meshFloat { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(1.5deg); } }
-@keyframes flowPulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
-@keyframes softShine { from { transform: translateX(-160%) skewX(-22deg); } to { transform: translateX(340%) skewX(-22deg); } }
-.plate { position:relative; overflow:hidden; transition: box-shadow .45s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
-.plate:hover { transform:translateY(-5px); box-shadow:0 24px 52px rgba(21,43,91,.24); }
-.plate-svg > g[transform="translate(37 26)"] { transform-box:fill-box; transform-origin:center; animation:scanFloat 5.8s ease-in-out infinite; }
-.plate-svg > g[transform="translate(326 32)"] { transform-box:fill-box; transform-origin:center; animation:meshFloat 6.4s ease-in-out infinite; }
-.plate-svg > g[fill="none"][stroke="var(--wire)"] { animation:flowPulse 2.4s ease-in-out infinite; }
-.hero-skill-ribbon { position:relative; overflow:hidden; transition:box-shadow .35s ease; }
-.hero-skill-ribbon::after { content:""; position:absolute; inset:0 auto 0 0; width:18%; pointer-events:none; background:linear-gradient(90deg,transparent,rgba(255,255,255,.20),transparent); transform:translateX(-160%) skewX(-22deg); animation:softShine 9s ease-in-out infinite; }
-.ribbon-skill { transition:background .25s ease, transform .25s ease; }
-.ribbon-skill:hover { background:rgba(81,106,200,.08); transform:translateY(-2px); }
-.cdss-step { transition:transform .32s cubic-bezier(.2,.8,.2,1), box-shadow .32s ease, border-color .32s ease; }
-.cdss-step:hover { transform:translateY(-6px); box-shadow:0 13px 26px rgba(0,0,0,.17); }
-.cdss-arrow { animation:flowPulse 2.6s ease-in-out infinite; }
-.cdss-flow .cdss-arrow:nth-of-type(4) { animation-delay:.4s; }
-.cdss-flow .cdss-arrow:nth-of-type(6) { animation-delay:.8s; }
-.project { transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; }
-.project:hover { transform:translateY(-5px); box-shadow:0 22px 40px rgba(31,51,91,.12); }
-.motion-ready .reveal { transition-duration:.85s; }
-@media (prefers-reduced-motion: reduce) {
-  .plate-svg > g, .cdss-arrow, .hero-skill-ribbon::after { animation:none !important; }
-  .plate:hover,.project:hover,.cdss-step:hover,.ribbon-skill:hover { transform:none !important; }
-}
-
-
-/* Wider medical-imaging hero card, with balanced responsive columns */
-@media (min-width: 53.01rem) {
-  .hero {
-    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
-    gap: clamp(1.6rem, 3.2vw, 3.2rem);
-  }
-  .hero .plate { width: 100%; }
-  .hero .plate-svg { max-height: none; }
-}
-@media (min-width: 53.01rem) and (max-width: 72rem) {
-  .hero { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
-}
-
-
-/* Give CT and 3D diagrams breathing room inside the enlarged card */
-.plate .plate-svg {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px clamp(18px, 2.4vw, 34px) 10px;
-  overflow: visible;
-}
-@media (max-width: 560px) {
-  .plate .plate-svg { padding: 10px 14px; }
-}
-
-
-/* Hero redesign — scoped to the introductory section */
-section.intro { position:relative; background:radial-gradient(ellipse at 90% 0%,rgba(81,106,200,.35),transparent 55%),linear-gradient(125deg,#0F1939,#14254D 70%,#1D356A) !important; padding:0 0 30px; }
-section.intro::before { display:none; }
-.intro-layout { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:center; gap:clamp(28px,5vw,64px); padding-block:76px 48px; }
-.intro-main,.intro-feature { min-width:0; }
-.intro-kicker { display:flex; align-items:center; gap:12px; margin:0; color:#E3AF64; font:700 12px/1.5 Consolas,monospace; letter-spacing:.08em; }
-.intro-kicker::before { content:""; width:28px; height:2px; background:#E3AF64; flex-shrink:0; }
-.intro-main .intro-title { margin:24px 0 0; color:#fff; font-size:clamp(36px,3.7vw,58px); font-weight:850; line-height:1.25; letter-spacing:-.06em; word-break:keep-all; }
-.intro-title span { display:block; color:#B8CAFF; }
-.intro-description { max-width:490px; margin:24px 0 0; color:#CDD8EF; font-size:16px; line-height:1.9; word-break:keep-all; }
-.intro-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
-.intro-button { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:13px 22px; border:1px solid transparent; border-radius:9px; font-size:14px; font-weight:750; text-decoration:none; transition:background .2s ease,transform .2s ease; }
-.intro-primary { color:#fff; background:#516AC8; border-color:#7187D6; }
-.intro-primary:hover { color:#fff; background:#6079D8; transform:translateY(-2px); }
-.intro-secondary { color:#fff; background:transparent; border-color:#8195C4; }
-.intro-secondary:hover { color:#fff; background:rgba(255,255,255,.1); }
-.intro-feature { padding:30px; color:#fff; background:rgba(255,255,255,.055); border:1px solid rgba(184,202,255,.28); border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,.15); }
-.intro-feature-label { margin:0; color:#E3AF64; font:700 11px/1.5 Consolas,monospace; letter-spacing:.08em; }
-.intro-feature h2 { margin:10px 0 0; color:#fff; font-size:48px; font-weight:850; line-height:1.2; letter-spacing:-.05em; }
-.intro-feature-description { margin:8px 0 0; color:#D9E3FC; font-size:15px; }
-.intro-role { display:inline-block; margin-top:16px; padding:5px 10px; color:#C9D8FF; background:rgba(81,106,200,.16); border:1px solid rgba(184,202,255,.25); border-radius:5px; font-size:11px; font-weight:700; }
-.intro-feature-list { margin-top:22px; }
-.intro-feature-list > div { display:flex; align-items:center; gap:14px; padding:13px 0; border-top:1px solid rgba(255,255,255,.12); }
-.intro-feature-list span { color:#E3AF64; font:12px Consolas,monospace; }
-.intro-feature-list strong { color:#F3F6FF; font-size:14px; font-weight:650; }
-.intro-feature-link { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; margin-top:16px; padding:12px 18px; color:#0F1939; background:#E3AF64; border-radius:8px; font-size:14px; font-weight:800; text-decoration:none; transition:background .2s ease; }
-.intro-feature-link:hover { color:#0F1939; background:#F0C787; }
-.intro-button:focus-visible,.intro-feature-link:focus-visible { outline:3px solid #fff; outline-offset:4px; }
-section.intro .hero-skill-ribbon { margin-top:0; background:linear-gradient(105deg,#F9F5EB,#E3EAF8); }
-@media(max-width:900px) { .intro-layout { grid-template-columns:1fr; gap:32px; padding-block:48px 32px; } .intro-main .intro-title { font-size:clamp(34px,6vw,52px); } .intro-feature { padding:26px; } }
-@media(max-width:600px) { .intro-layout { padding-block:36px 28px; } .intro-kicker { font-size:10px; } .intro-main .intro-title { font-size:clamp(30px,7.5vw,42px); } .intro-description { font-size:14px; } .intro-actions { display:grid; grid-template-columns:1fr; } .intro-feature { padding:22px; } .intro-feature h2 { font-size:38px; } }
-@media(prefers-reduced-motion:reduce) { .intro-button,.intro-feature-link { transition:none; } .intro-primary:hover { transform:none; } }
-
-</style>
+  <link rel="stylesheet" href="./assets/portfolio.css">
+  <script defer src="./assets/portfolio.js"></script>
 </head>
+<body id="top">
+  <a class="skip-link" href="#main">본문으로 이동</a>
 
-<body>
-  <a class="skip" href="#main">본문으로 이동</a>
-
-  <header class="mast">
-    <div class="wrap mast-inner">
-        <div class="brand">
-        <button type="button" class="profile-trigger" id="profile-open"
-            aria-haspopup="dialog" aria-controls="profile-popup">
-            <img class="mark brand-photo" src="./assets/profile.png" alt="">
-            <span class="profile-trigger-text">
-            김유리
-            <small>프로필 보기</small>
-            </span>
-        </button>
-        </div>
-      <nav class="navlinks" aria-label="주 메뉴">
+  <header class="mast" id="mast">
+    <div class="shell mast-inner">
+      <button class="brand" id="profile-open" type="button" aria-label="김유리 프로필 보기"
+        aria-haspopup="dialog" aria-controls="profile-popup">
+        <img src="./assets/profile.png" alt="" width="40" height="40">
+        <span>김유리<span class="brand-role">BACKEND DEVELOPER</span></span>
+      </button>
+      <nav aria-label="주 메뉴" class="nav">
+        <a href="#demo">시연 영상</a>
+        <a href="#work">구현 사례</a>
         <a href="#projects">프로젝트</a>
-        <a href="#skills">기술</a>
-        <a href="#about">소개</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="intro" aria-labelledby="hero-title">
-      <div class="wrap intro-layout">
-        <div class="intro-main">
-          <p class="intro-kicker">BACKEND DEVELOPER · MEDICAL IT</p>
-          <h1 id="hero-title" class="intro-title">API부터 데이터까지,<span>서비스의 기반을<br>만듭니다.</span></h1>
-          <p class="intro-description">안녕하세요. 신입 백엔드 개발자 김유리입니다. Django REST Framework를 중심으로 API 설계, 데이터베이스 관리, 의료영상 및 서버 연동을 경험했습니다.</p>
-          <div class="intro-actions">
-            <a class="intro-button intro-primary" href="#projects">대표 프로젝트 보기 ↓</a>
-            <a class="intro-button intro-secondary" href="https://app.notion.com/p/3f70b387fad880f3942ffb8cb4d343b5" target="_blank" rel="noopener noreferrer">이력서 보기 ↗</a>
-          </div>
-        </div>
-        <aside class="intro-feature" aria-label="대표 프로젝트 DUGN">
-          <p class="intro-feature-label">FEATURED PROJECT / 01</p>
-          <h2>DUGN</h2>
-          <p class="intro-feature-description">심혈관 임상 의사결정 지원 시스템</p>
-          <span class="intro-role">BACKEND · 4인 팀 프로젝트</span>
-          <div class="intro-feature-list">
-            <div><span>01</span><strong>예약 충돌 방지</strong></div>
-            <div><span>02</span><strong>의료 데이터 공개 흐름 설계</strong></div>
-            <div><span>03</span><strong>의료영상 및 저장소 연동</strong></div>
-          </div>
-          <a class="intro-feature-link" href="./projects/dugn/index.html">백엔드 구현 바로 보기 <span>→</span></a>
-        </aside>
-      </div>
-      <div class="wrap hero-skill-ribbon" aria-label="백엔드 개발 핵심 역량">
-        <div class="ribbon-intro">
-          <span class="ribbon-kicker">ENGINEERING FOCUS</span>
-          <strong>서비스를 완성하는 세 가지 연결</strong>
-        </div>
-        <div class="ribbon-skill"><span class="ribbon-index">01</span><span>API · 비즈니스 로직</span></div>
-        <div class="ribbon-skill"><span class="ribbon-index">02</span><span>PostgreSQL · 데이터 관리</span></div>
-        <div class="ribbon-skill"><span class="ribbon-index">03</span><span>의료 시스템 · AI 서버 연동</span></div>
-      </div>
-    </section>
-
-    <section id="projects" class="wrap block" aria-labelledby="projects-title">
-      <div class="section-top">
-        <div>
-          <p class="overline">PROJECTS</p>
-          <h2 id="projects-title">프로젝트</h2>
-        </div>
-        <p>프로젝트별 담당 역할과 핵심 구현을 소개합니다. 화면, 코드, 데모는 각 프로젝트에서 볼 수 있습니다.</p>
-      </div>
-
-      <div class="project-grid">
-        <article class="project featured" aria-labelledby="dugn-title">
-          <div class="project-art art-dugn">
-            <p class="art-kicker">대표 프로젝트</p>
-            <div class="cdss-heading">
-              <span class="cdss-eyebrow">DUGN / CARDIOVASCULAR CDSS</span>
-              <h4>의료 데이터에서 임상 의사결정까지</h4>
-              <p>CT 영상과 AI 분석 결과를 의료진의 최종 판단, 환자 결과 조회까지 연결합니다.</p>
-            </div>
-            <div class="cdss-flow" aria-label="CDSS 흐름: CT 의료영상 확보, AI 분석 및 결과 생성, 의료진 검토와 판독, 환자 결과 공개">
-              <div class="cdss-step"><span class="cdss-num">01</span><span class="cdss-symbol" aria-hidden="true">▧</span><strong>CT 의료영상</strong><small>DICOM 영상 확보<br>및 데이터 연동</small></div>
-              <span class="cdss-arrow" aria-hidden="true">→</span>
-              <div class="cdss-step"><span class="cdss-num">02</span><span class="cdss-symbol" aria-hidden="true">✧</span><strong>AI 분석</strong><small>CT 분할·3D<br>결과 처리</small></div>
-              <span class="cdss-arrow" aria-hidden="true">→</span>
-              <div class="cdss-step cdss-clinician"><span class="cdss-num">03</span><span class="cdss-symbol" aria-hidden="true">✚</span><strong>의료진 판독</strong><small>결과 검토 및<br>최종 서명</small></div>
-              <span class="cdss-arrow" aria-hidden="true">→</span>
-              <div class="cdss-step"><span class="cdss-num">04</span><span class="cdss-symbol" aria-hidden="true">▣</span><strong>환자 결과</strong><small>공개 조건 충족 후<br>환자 앱 조회</small></div>
-            </div>
-            <p class="cdss-caption">DJANGO REST API <span aria-hidden="true">·</span> 의료 데이터 및 결과 연동</p>
-          </div>
-          <div class="project-body">
-            <p class="project-meta">
-              <time datetime="2026-08-10">2026.08.10</time>–<time datetime="2026-10-02">10.02</time> · 팀 4명
-            </p>
-            <h3 id="dugn-title">DUGN <span class="project-subtitle">심혈관 CDSS</span></h3>
-            <p>의료진 웹과 환자 앱을 연결하는 심혈관 진료 지원 시스템으로, 팀 프로젝트에서 백엔드 전반의 API와 데이터 연동을 담당했습니다.</p>
-            <h4 class="contribution-heading">백엔드 전담 구현 범위</h4>
-            <div class="contribution-grid">
-              <div class="contribution-item"><span aria-hidden="true">01</span><strong>REST API · 업무 로직</strong><p>예약 일정·충돌 검사, 의료진 판독·서명 후 결과 공개 흐름 구현</p></div>
-              <div class="contribution-item"><span aria-hidden="true">02</span><strong>데이터베이스 · 상태 관리</strong><p>PostgreSQL 기반 서비스 데이터 처리 및 예약·결과 상태 검증</p></div>
-              <div class="contribution-item"><span aria-hidden="true">03</span><strong>의료 시스템 · 저장소 연동</strong><p>Orthanc 영상, RustFS 결과파일, FastAPI 분석 서버 연결</p></div>
-              <div class="contribution-item"><span aria-hidden="true">04</span><strong>의료영상 · 3D 데이터</strong><p>CT·분할 마스크 좌표 정렬과 3D 데이터 생성·전달 연계</p></div>
-            </div>
-            <div class="project-foot">
-              <ul class="chips" aria-label="사용 기술">
-                <li>Django REST Framework</li>
-                <li>PostgreSQL</li>
-                <li>Orthanc</li>
-                <li>RustFS</li>
-              </ul>
-              <div class="case-links featured-links">
-                <a class="detail-tile" href="https://app.notion.com/p/3f60b387fad8816191acdb1eb0f7ac36" target="_blank" rel="noopener noreferrer">
-                  <span class="detail-icon" aria-hidden="true">↗</span>
-                  <strong>프로젝트 결과물</strong>
-                  <small>Notion · 실제 화면, 담당 기능, 시연 자료</small>
-                </a>
-                <a class="detail-tile" href="./projects/dugn/index.html">
-                  <span class="detail-icon" aria-hidden="true">&lt;/&gt;</span>
-                  <strong>백엔드 구현 상세</strong>
-                  <small>프로젝트 요약 · 담당 역할과 핵심 구현</small>
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="project" aria-labelledby="eye-title">
-          <div class="project-art art-eye">
-            <svg class="art-sketch" viewBox="0 0 244 132" aria-hidden="true">
-              <g fill="none" stroke="currentColor" stroke-width="1.6">
-                <path d="M28 32h39l48 34m-87 0h87m-87 34h39l48-34m0 0 43-26h55m-98 26 43 26h55" opacity=".5" />
-                <circle cx="119" cy="66" r="19" fill="#F5F7FA" />
-                <circle cx="119" cy="66" r="7" fill="#D3DFEC" />
-                <rect x="166" y="29" width="61" height="22" rx="5" fill="#F5F7FA" />
-                <rect x="166" y="81" width="61" height="22" rx="5" fill="#F5F7FA" />
-                <path d="M179 40h34m-34 52h24" opacity=".45" />
-                <rect x="24" y="26" width="12" height="12" rx="2" fill="#CCDCE9" />
-                <rect x="24" y="60" width="12" height="12" rx="2" fill="#CCDCE9" />
-                <rect x="24" y="94" width="12" height="12" rx="2" fill="#CCDCE9" />
-              </g>
-            </svg>
-            <p class="art-kicker">ML · DJANGO</p>
-            <p class="art-label">안구 데이터<small>분류 실험과 권한 설계</small></p>
-          </div>
-          <div class="project-body">
-            <p class="project-meta">팀 5명</p>
-            <h3 id="eye-title">EYE TO AI</h3>
-            <p>안구 데이터를 활용해 당뇨·고혈압 예측을 실험하고 Django 웹 서비스에 연결했습니다.</p>
-            <p class="project-role">
-              <b>담당</b> Logistic Regression·XGBoost 평가, 로그인과 의료진 승인, 관리자 기능
-            </p>
-            <p class="project-note">의료 진단용 검증을 거치지 않은 모델 실험입니다.</p>
-            <div class="project-foot">
-              <ul class="chips" aria-label="사용 기술">
-                <li>scikit-learn</li>
-                <li>XGBoost</li>
-                <li>Django</li>
-              </ul>
-              <div class="case-links">
-                <a class="text-link" href="https://app.notion.com/p/3f60b387fad8810cbd0bfe8e7f02b650" target="_blank" rel="noopener noreferrer">ML·서비스 결과물 ↗</a>
-                <a class="text-link secondary-link" href="./projects/eye-to-ai/index.html">분석 및 구현 내용 ↗</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="project" aria-labelledby="viewer-title">
-          <div class="project-art art-web">
-            <svg class="art-sketch" viewBox="0 0 244 132" aria-hidden="true">
-              <rect x="42" y="17" width="176" height="100" rx="8" fill="#263B52"
-                stroke="currentColor" stroke-width="1.5" />
-              <path d="M42 36h176" stroke="#A6BDD1" opacity=".55" />
-              <circle cx="54" cy="27" r="2" fill="#A6BDD1" />
-              <circle cx="62" cy="27" r="2" fill="#A6BDD1" />
-              <circle cx="70" cy="27" r="2" fill="#A6BDD1" />
-              <path d="M68 90c34-8 24-29 46-32 14-2 24 12 54 11m-54-11c5-7 6-13 2-18m-9 22c8 8 8 19 18 23 11 5 24-6 35 4"
-                fill="none" stroke="#9DBED3" stroke-width="2" stroke-linecap="round" />
-              <rect x="97" y="48" width="40" height="33" rx="2" fill="none"
-                stroke="#C8D4E5" stroke-width="1.4" stroke-dasharray="3 3" />
-              <path d="M67 103h124" stroke="#7892AD" stroke-width="2" stroke-linecap="round" />
-              <path d="M67 103h42" stroke="#E4EBF3" stroke-width="2" stroke-linecap="round" />
-              <circle cx="109" cy="103" r="3.5" fill="#E4EBF3" />
-            </svg>
-            <p class="art-kicker">REACT · MEDICAL WEB</p>
-            <p class="art-label">영상 뷰어<small>재생·배속·확대 제어</small></p>
-          </div>
-          <div class="project-body">
-            <p class="project-meta">팀 5명</p>
-            <h3 id="viewer-title">ANGIO XAI</h3>
-            <p>딥러닝 기반 관상동맥 협착 탐지 및 XAI 판독 지원 시스템입니다.</p>
-            <p class="project-role">
-              <b>담당</b> 환자 ID 검색 대시보드, 영상 재생·배속·구간 반복·확대 제어, 다크 모드
-            </p>
-            <p class="project-note">
-              확대·이동할 때 영상과 병변 박스의 좌표를 함께 관리하는 뷰어 구조를 다뤘습니다.
-            </p>
-            <div class="project-foot">
-              <ul class="chips" aria-label="사용 기술"><li>React</li></ul>
-              <div class="case-links">
-                <a class="text-link" href="https://app.notion.com/p/3f60b387fad88166a5fadcc74d35c28f" target="_blank" rel="noopener noreferrer">웹 화면 및 기능 ↗</a>
-                <a class="text-link secondary-link" href="./projects/react-web/index.html">상세 구현 및 기술 문서 ↗</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="project" aria-labelledby="vena-title">
-          <div class="project-art art-mobile">
-            <svg class="art-sketch" viewBox="0 0 244 132" aria-hidden="true">
-              <g transform="translate(69 10) rotate(-7 44 62)">
-                <rect width="83" height="115" rx="13" fill="#304B6A" />
-                <rect x="6" y="7" width="71" height="101" rx="8" fill="#F5F7FA" />
-                <rect x="29" y="11" width="26" height="4" rx="2" fill="#8BA5BE" />
-                <rect x="13" y="25" width="52" height="19" rx="4" fill="#DBE5EF" />
-                <path d="M20 32h25m-25 6h34" stroke="#496983" stroke-width="1.5" stroke-linecap="round" />
-                <rect x="20" y="52" width="48" height="18" rx="4" fill="#D6DFE9" />
-                <path d="M27 59h29m-29 5h17" stroke="#496983" stroke-width="1.5" stroke-linecap="round" />
-                <path d="M15 81h53m-53 7h48m-48 7h43" stroke="#8BA5BE" stroke-width="1.4" stroke-linecap="round" />
-              </g>
-              <g transform="translate(139 51)">
-                <rect width="65" height="55" rx="7" fill="#F5F7FA" stroke="#748DA6" stroke-width="1.5" />
-                <path d="M0 15h65M16 0v7m33-7v7" fill="none" stroke="#748DA6" stroke-width="1.5" stroke-linecap="round" />
-                <path d="M12 25h6m8 0h6m8 0h6m8 0h2M12 35h6m8 0h6m8 0h6m8 0h2M12 45h6m8 0h6m8 0h6"
-                  stroke="#91A9BF" stroke-width="3" stroke-linecap="round" />
-              </g>
-            </svg>
-            <p class="art-kicker">FLUTTER · STAFF APP</p>
-            <p class="art-label">의료진 모바일 앱<small>환자 조회·협진·일정</small></p>
-          </div>
-          <div class="project-body">
-            <p class="project-meta">팀 4명</p>
-            <h3 id="vena-title">VENA</h3>
-
-            <p>환자 정보 조회부터 의료진 간 소통, 협진, 일정 관리 및 진료 기록까지 연결하는 의료진 모바일 업무 지원 플랫폼입니다.</p>
-
-            <p class="project-role">
-              <b>담당</b> 환자 정보 API 연동, 채팅·협진 상태 관리, 캘린더·To-do, 텍스트·음성 메모 및 대시보드 구현
-            </p>
-
-            <div class="project-foot">
-              <ul class="chips" aria-label="사용 기술">
-                <li>Flutter</li>
-                <li>Dart</li>
-                <li>REST API</li>
-                <li>Provider</li>
-              </ul>
-
-              <div class="case-links">
-                <a class="text-link"
-                  href="https://app.notion.com/p/3f60b387fad881a6ac01e8f2871eb6a2"
-                  target="_blank"
-                  rel="noopener noreferrer">앱 화면 및 시연 ↗</a>
-
-                <a class="text-link secondary-link"
-                  href="./projects/vena/index.html">상세 구현 및 기술 문서 ↗</a>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <details class="code-note" id="dugn-code">
-        <summary>기술 구현 사례 · 예약 충돌 방지 코드</summary>
-        <div class="code-info">
-          <div>
-            <p class="overline">appointments/services.py</p>
-            <p>
-              일정이 바뀌면 트랜잭션 안에서 대상 날짜의 기존 슬롯을 먼저 잠급니다.
-              변경된 일정에 포함되지 않는 활성 예약이 있으면 일정 변경에 오류를 반환합니다.
-            </p>
-          </div>
-          <pre><code>(DoctorAvailabilitySlot.objects
-    .<span class="code-call">select_for_update</span>()
-    .filter(
-        doctor=doctor,
-        starts_at__gte=day_start,
-        starts_at__lt=day_end,
-    )
-)</code></pre>
-        </div>
-      </details>
-    </section>
-
-    <section id="skills" class="tool-section block" aria-labelledby="skills-title">
-      <div class="wrap">
-        <div class="section-top">
-          <div>
-            <p class="overline">TECH STACK</p>
-            <h2 id="skills-title">프로젝트에서 사용한 기술</h2>
-          </div>
-        </div>
-        <dl class="tools">
-          <div>
-            <dt>백엔드 · 데이터베이스</dt>
-            <dd>Python · Django · Django REST Framework · PostgreSQL</dd>
-          </div>
-          <div>
-            <dt>의료영상 · 파일 처리</dt>
-            <dd>DICOM · Orthanc · RustFS · SimpleITK · NumPy · trimesh</dd>
-          </div>
-          <div>
-            <dt>웹 · 모바일</dt>
-            <dd>React · Flutter</dd>
-          </div>
-          <div>
-            <dt>머신러닝 · 딥러닝</dt>
-            <dd><strong>머신러닝 모델 실험·평가</strong> · scikit-learn, XGBoost</dd>
-            <dd><strong>딥러닝 모델 실험·평가</strong> · SegResNet, U-Net</dd>
-            <dd><strong>딥러닝 결과 연동</strong> · CT 분할 마스크 정렬, 3D GLB 생성</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <section id="about" class="wrap block" aria-labelledby="about-title">
-      <div class="profile">
-        <div>
-          <p class="overline">ABOUT ME</p>
-          <h2 id="about-title">실내디자인에서<span>백엔드 개발로</span></h2>
-        </div>
-        <div>
-          <p>
-            실내디자인 분야에서 1년 3개월 동안 고객 상담과 실측, 도면·3D 설계, 시공과 현장 관리를 맡았습니다.
-            상담에서 확인한 예산과 요구사항을 도면에 옮기고, 변경 요청에 맞춰 설계안을 조정했습니다.
-          </p>
-          <p>
-            이후 의료 IT 전공을 살려 데이터 분석 교육을 이수했습니다.
-            DUGN 프로젝트에서는 Django API, PostgreSQL, 의료영상 및 파일 저장소 연동 등 백엔드 전반을 담당했습니다.
-          </p>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="accent-line"></span>BACKEND DEVELOPER · MEDICAL IT</p>
+          <h1 id="hero-title">의료 데이터가<br><mark>필요한 곳에 닿도록.</mark></h1>
+          <p class="hero-intro">백엔드 개발자 김유리입니다. 의료영상과 분석 데이터를 연결하고, 의료진 웹과 환자 앱에서 필요한 정보를 조회할 수 있도록 API를 구현했습니다.</p>
           <div class="actions">
-            <a class="btn primary" href="https://app.notion.com/p/3f70b387fad880f3942ffb8cb4d343b5">이력서·Notion 포트폴리오</a>
+            <a class="button button-ink" href="#projects">프로젝트 보기</a>
+            <a class="underlink" href="#demo">DUGN 시연 보기 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <figure class="collage" aria-labelledby="collage-label">
+          <div class="collage-grid" aria-hidden="true"></div>
+          <div class="floating clinic-card" aria-hidden="true">
+            <div class="float-head">
+              <span class="float-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M9 21h6m-3-3v3M6 13h3l2-4 2 5 2-3h3"/></svg></span>
+              <div><strong>의료진 웹</strong><span>영상과 분석 결과 검토</span></div>
+              <small>DUGN</small>
+            </div>
+            <div class="clinic-row"><b>01</b><span>의료영상 확인</span><i></i></div>
+            <div class="clinic-row clinic-selected"><b>02</b><span>분석 결과 조회</span><i></i></div>
+            <div class="clinic-row"><b>03</b><span>최종 결과 작성</span><i></i></div>
+          </div>
+
+          <div class="floating patient-card" aria-hidden="true">
+            <span class="float-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-4 5h2"/></svg></span>
+            <div><strong>환자 앱</strong><span>검사 결과 확인</span></div>
+          </div>
+
+          <div class="floating imaging-card" aria-hidden="true">
+            <svg class="layers-art" viewBox="0 0 100 80" fill="none">
+              <path d="M10 53 50 34 90 53 50 72Z" fill="#283a51" stroke="#a6b8ca"/>
+              <path d="M10 40 50 21 90 40 50 59Z" fill="#334961" stroke="#a6b8ca"/>
+              <path d="M10 27 50 8 90 27 50 46Z" fill="#415b74" stroke="#a6b8ca"/>
+              <path d="m33 25 13-7 20 4 5 8-18 8-20-7Z" fill="#f3d978" fill-opacity=".27" stroke="#f3d978" stroke-width="2"/>
+            </svg>
+            <div><strong>CT · 분할 마스크</strong><span>좌표 정렬과 3D 데이터</span></div>
+          </div>
+          <figcaption id="collage-label"><span></span>DUGN 백엔드 구현 예시</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="shell demo-grid" data-reveal>
+        <div class="demo-copy">
+          <p class="eyebrow"><span class="accent-line"></span>DUGN · DEMO</p>
+          <h2 id="demo-title">의료진 웹에서<br>환자 앱까지</h2>
+          <p>팀이 개발한 심혈관 진료 지원 시스템의 두 화면입니다.</p>
+          <ol class="demo-flow" role="list">
+            <li><span class="demo-step" aria-hidden="true">01</span><div><strong>의료진 웹</strong><p>의료영상과 분석 결과를 한 화면에서 검토합니다.</p></div></li>
+            <li><span class="demo-step" aria-hidden="true">02</span><div><strong>환자 앱</strong><p>환자가 본인의 공개된 검사 결과를 확인합니다.</p></div></li>
+          </ol>
+          <a class="underlink" href="./projects/dugn/index.html">DUGN 상세 보기 <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="demo-player" data-demo-src="" aria-labelledby="demo-caption">
+          <div class="demo-player-bar"><strong>DUGN <span>· 팀 시연</span></strong><span>WEB / APP</span></div>
+          <div class="demo-screen">
+            <img class="demo-cover" src="./assets/dugn-demo-cover.svg" alt="" width="960" height="540">
+            <video class="demo-video" aria-label="DUGN 의료진 웹과 환자 앱 시연 영상" poster="./assets/dugn-demo-cover.svg"
+              controls muted loop playsinline preload="metadata" hidden></video>
+          </div>
+          <figcaption id="demo-caption"><span>의료진 웹 · 환자 앱</span><span data-demo-status>팀 시연 영상은 공개용 편집본 준비 중</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="work dark-section" id="work" aria-labelledby="work-title" data-dark-section>
+      <div class="shell">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="accent-line"></span>DUGN · BACKEND</p>
+          <h2 id="work-title">두근에서 맡은 백엔드 개발</h2>
+          <p>진료 업무와 검사 데이터를 웹과 앱에서 사용할 수 있도록 구현했습니다.</p>
+        </div>
+
+        <div class="case-browser" data-cases data-reveal>
+          <div class="case-tabs" aria-label="DUGN 구현 사례" hidden>
+            <button class="case-tab" type="button" id="tab-booking" data-case="case-booking">예약과 일정</button>
+            <button class="case-tab" type="button" id="tab-release" data-case="case-release">결과 공개</button>
+            <button class="case-tab" type="button" id="tab-imaging" data-case="case-imaging">의료영상 연동</button>
+          </div>
+
+          <div class="case-panels">
+            <section class="case-panel" id="case-booking" aria-labelledby="case-booking-title">
+              <div class="case-copy">
+                <h3 id="case-booking-title">일정이 바뀌어도<br>기존 예약은 지켜야 하니까.</h3>
+                <p>근무 일정과 휴무로 30분 슬롯을 만들고, 일정 변경으로 기존 예약이 범위 밖으로 밀리면 변경을 막았습니다.</p>
+              </div>
+              <div class="sample sample-booking" aria-label="예약과 일정 변경 예시">
+                <div class="sample-top"><span>진료 일정</span><span>예시</span></div>
+                <div class="time-grid">
+                  <div><time>09:30</time><span>예약 가능</span></div>
+                  <div class="chosen"><time>10:00</time><span>예약 완료</span></div>
+                  <div><time>10:30</time><span>예약 가능</span></div>
+                </div>
+                <p class="sample-result"><span>변경 제한</span> 10:00 예약과 충돌</p>
+              </div>
+            </section>
+
+            <section class="case-panel" id="case-release" aria-labelledby="case-release-title">
+              <div class="case-copy">
+                <h3 id="case-release-title">결과를 언제,<br>누가 볼 수 있을까.</h3>
+                <p>의료진의 최종 서명과 공개 상태를 나눴습니다. 두 조건을 충족한 뒤 환자 본인에게만 검사 결과를 제공했습니다.</p>
+              </div>
+              <div class="sample sample-release" aria-label="검사 결과 공개 과정 예시">
+                <div class="sample-top"><span>검사 결과</span><span>예시</span></div>
+                <ol class="status-list">
+                  <li><span class="status-dot"></span><span>분석 결과 준비</span><small>의료진 검토 대상</small></li>
+                  <li><span class="status-dot"></span><span>의료진 최종 서명</span><small>검토 완료</small></li>
+                  <li><span class="status-dot"></span><span>환자 앱 공개</span><small>본인만 조회</small></li>
+                </ol>
+              </div>
+            </section>
+
+            <section class="case-panel" id="case-imaging" aria-labelledby="case-imaging-title">
+              <div class="case-copy">
+                <h3 id="case-imaging-title">의료영상과 분석 결과를<br>화면에서 쓰기까지.</h3>
+                <p>Orthanc의 DICOM 영상과 FastAPI 분석 서버를 연결했습니다. CT와 분할 마스크의 좌표를 맞추고 3D 결과를 생성해 RustFS에 저장하고 API로 제공했습니다.</p>
+              </div>
+              <div class="sample sample-imaging" aria-label="의료영상과 3D 데이터 연결 예시">
+                <div class="sample-top"><span>의료 데이터 연결</span><span>예시</span></div>
+                <div class="data-flow">
+                  <div><strong>Orthanc</strong><span>DICOM 영상</span></div>
+                  <span class="flow-line" aria-hidden="true"></span>
+                  <div><strong>FastAPI</strong><span>분석 결과</span></div>
+                  <span class="flow-line" aria-hidden="true"></span>
+                  <div><strong>RustFS</strong><span>3D 파일</span></div>
+                </div>
+                <p class="sample-result"><span>좌표 정렬</span> CT와 분할 마스크를 같은 공간으로</p>
+              </div>
+            </section>
           </div>
         </div>
       </div>
     </section>
+
+    <section class="projects section-light" id="projects" aria-labelledby="projects-title">
+      <div class="shell">
+        <div class="section-head section-head-split" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="accent-line"></span>SELECTED PROJECTS</p>
+            <h2 id="projects-title">프로젝트</h2>
+          </div>
+          <p>백엔드에서 의료진 웹·모바일 화면까지,<br class="desktop-break"> 팀 프로젝트에서 제가 구현한 부분입니다.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card featured" data-reveal>
+            <div class="project-art art-dugn" aria-hidden="true">
+              <span class="art-label">CARDIOVASCULAR CDSS</span>
+              <svg viewBox="0 0 310 116" fill="none" preserveAspectRatio="xMidYMid meet">
+                <path d="M8 64h63m44 0h78m44 0h65" stroke="#b4c9df" stroke-width="1.5" stroke-dasharray="4 6"/>
+                <path d="M52 71 92 49l40 22-40 22Z" fill="#283d58" stroke="#a4b9cf"/>
+                <path d="M52 56 92 34l40 22-40 22Z" fill="#364f6c" stroke="#a4b9cf"/>
+                <path d="M52 41 92 19l40 22-40 22Z" fill="#496681" stroke="#a4b9cf"/>
+                <path d="m73 40 15-10 20 4 6 8-18 10-23-6Z" fill="#fae68d" fill-opacity=".24" stroke="#fae68d" stroke-width="2"/>
+                <rect x="193" y="28" width="46" height="69" rx="7" fill="#2b405b" stroke="#c4d3e5" stroke-width="1.5"/>
+                <path d="M205 47h23m-23 8h17m-17 8h16" stroke="#c4d3e5" stroke-width="2" stroke-linecap="round"/>
+                <path d="m207 78 5 5 11-12" stroke="#fae68d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="project-info">
+              <p class="project-role">백엔드 전담</p>
+              <h3>DUGN</h3>
+              <p class="project-desc">심혈관 진료 지원 시스템. 예약 충돌 검사, 검사 결과 공개 API, 의료영상과 저장소 연동을 담당했습니다.</p>
+              <ul class="tags" aria-label="DUGN 사용 기술"><li>Django REST</li><li>PostgreSQL</li><li>Orthanc</li></ul>
+              <a class="project-link" href="./projects/dugn/index.html" aria-label="DUGN 프로젝트 상세 보기">상세 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal>
+            <div class="project-art art-angio" aria-hidden="true">
+              <span class="art-label">MEDICAL WEB · REACT</span>
+              <svg viewBox="0 0 310 116" fill="none" preserveAspectRatio="xMidYMid meet">
+                <rect x="59" y="14" width="192" height="89" rx="8" fill="#26353a" stroke="#758b89" stroke-width="1.5"/>
+                <path d="M155 26c5 17-21 23-11 39 6 10 32 13 26 27m-21-51c-17-4-26 1-39 17m34 7c-16 5-22 14-24 25m29-25c24 1 35-5 43-17" stroke="#c2d4cf" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="125" y="36" width="45" height="42" rx="2" stroke="#f4df7f" stroke-width="1.7" stroke-dasharray="4 3"/>
+                <path d="M69 90h38m81 0h52" stroke="#758b89" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="project-info">
+              <p class="project-role">의료진 웹 화면</p>
+              <h3>ANGIO XAI</h3>
+              <p class="project-desc">환자 검색 대시보드와 관상동맥 영상 뷰어를 맡았습니다. 확대·이동과 병변 표시를 연결하고 다크 모드를 구현했습니다.</p>
+              <ul class="tags" aria-label="ANGIO XAI 사용 기술"><li>React</li><li>영상 뷰어</li></ul>
+              <a class="project-link" href="./projects/react-web/index.html" aria-label="ANGIO XAI 프로젝트 상세 보기">상세 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal>
+            <div class="project-art art-vena" aria-hidden="true">
+              <span class="art-label">STAFF APP · FLUTTER</span>
+              <svg viewBox="0 0 310 116" fill="none" preserveAspectRatio="xMidYMid meet">
+                <rect x="94" y="11" width="70" height="98" rx="11" fill="#f7f0fc" stroke="#ad98c4" stroke-width="1.5"/>
+                <rect x="155" y="22" width="65" height="87" rx="10" fill="#eaddf4" stroke="#ad98c4" stroke-width="1.5"/>
+                <path d="M119 20h20m41 10h15" stroke="#8d7da4" stroke-width="2" stroke-linecap="round"/>
+                <rect x="105" y="33" width="47" height="19" rx="5" fill="#d9cae9"/>
+                <rect x="105" y="59" width="47" height="16" rx="5" fill="#e8dbf1"/>
+                <rect x="105" y="82" width="47" height="16" rx="5" fill="#e8dbf1"/>
+                <path d="M114 42h27m-27 25h25m-25 23h21m57-48h17m-35 21h35" stroke="#736385" stroke-width="2" stroke-linecap="round"/>
+                <rect x="166" y="74" width="42" height="20" rx="6" fill="#fcf6ff"/>
+                <path d="M173 84h26" stroke="#736385" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="project-info">
+              <p class="project-role">의료진 모바일 화면</p>
+              <h3>VENA</h3>
+              <p class="project-desc">환자 조회, 채팅·협진, 일정·할 일, 텍스트·음성 메모 기능을 의료진 모바일 앱에 구현했습니다.</p>
+              <ul class="tags" aria-label="VENA 사용 기술"><li>Flutter</li><li>Dart</li><li>REST API</li></ul>
+              <a class="project-link" href="./projects/vena/index.html" aria-label="VENA 프로젝트 상세 보기">상세 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="stack" id="skills" aria-labelledby="skills-title" data-reveal>
+          <h3 id="skills-title">사용 기술</h3>
+          <dl class="stack-list">
+            <div><dt>백엔드·데이터</dt><dd>Python · Django REST Framework · PostgreSQL</dd></div>
+            <div><dt>의료영상·딥러닝</dt><dd>Orthanc · RustFS · SimpleITK · SegResNet · U-Net</dd></div>
+            <div><dt>웹·모바일</dt><dd>React · Flutter</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="footer">
-    <div class="wrap">
-      <span>김유리 · 백엔드 개발 포트폴리오</span>
-      <a class="text-link" href="https://github.com/Kimyuri420/cdss-portfolio">포트폴리오 저장소</a>
+    <div class="shell footer-inner">
+      <a href="#top" class="footer-brand">김유리 <span>백엔드 개발 포트폴리오</span></a>
+      <a href="https://github.com/Kimyuri420/cdss-portfolio" class="underlink" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>
     </div>
   </footer>
-    <dialog class="profile-popup" id="profile-popup" aria-labelledby="profile-title">
+
+  <dialog class="profile-popup" id="profile-popup" aria-labelledby="profile-title">
     <form method="dialog">
-        <button class="profile-close" type="submit" aria-label="프로필 닫기" autofocus>×</button>
+      <button type="submit" class="profile-close" aria-label="프로필 닫기" autofocus>×</button>
     </form>
-
     <div class="popup-layout">
-    <!-- 왼쪽: 사진, 전공, 이름 -->
-    <div class="popup-identity">
-        <img class="profile-portrait" src="./assets/profile.png" alt="김유리 프로필 사진">
-        <p class="overline">의료 IT 융합 전공</p>
+      <div class="popup-identity">
+        <img src="./assets/profile.png" alt="김유리 프로필 사진" width="104" height="104">
         <h2 id="profile-title">김유리</h2>
+        <p>의료 IT 융합 전공</p>
+      </div>
+      <div class="popup-copy">
+        <p class="eyebrow">BACKEND DEVELOPER</p>
+        <p>의료 IT를 전공했습니다. DUGN에서 Django REST API, PostgreSQL과 의료영상·결과 저장소 연동을 담당했습니다.</p>
+        <a class="underlink" href="https://github.com/Kimyuri420" target="_blank" rel="noopener noreferrer">GitHub 프로필</a>
+      </div>
     </div>
-
-    <!-- 오른쪽: 소개와 링크 -->
-    <div class="popup-bio">
-        <p class="overline">신입 백엔드 개발자</p>
-        <p>
-        실내디자인 현장에서는 고객의 요구를 듣고 도면에 반영했습니다.
-        의료 IT 프로젝트에서는 의료진과 환자의 업무 흐름을 살펴
-        예약과 검사 결과 공개에 필요한 규칙을 API로 구현했습니다.
-        </p>
-        <div class="actions">
-        <a class="btn primary" href="https://github.com/Kimyuri420">GitHub</a>
-        </div>
-    </div>
-    </div>
-    </dialog>
-
-    <script>
-    const profileButton = document.getElementById("profile-open");
-    const profilePopup = document.getElementById("profile-popup");
-
-    profileButton.addEventListener("click", () => {
-        profilePopup.showModal();
-    });
-    </script>
-
-    <script>
-    // 스크롤 등장 효과: 지원하지 않는 브라우저에서는 콘텐츠가 그대로 표시됩니다.
-    if ("IntersectionObserver" in window &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const revealTargets = document.querySelectorAll(
-        ".hero > *, .hero-skill-ribbon, .section-top, .project, .code-note, .tools > div, .profile"
-      );
-      const observer = new IntersectionObserver((entries, instance) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            instance.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08, rootMargin: "0px 0px 40px 0px" });
-      revealTargets.forEach(element => {
-        element.classList.add("reveal");
-        observer.observe(element);
-      });
-      document.documentElement.classList.add("motion-ready");
-    }
-    </script>
+  </dialog>
 </body>
 </html>
