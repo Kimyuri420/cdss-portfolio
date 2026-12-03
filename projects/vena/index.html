@@ -57,36 +57,30 @@
           </div>
         </aside>
         <section class="detail-examples" aria-labelledby="detail-resources">
-          <h2 id="detail-resources">체험과 구현</h2>
+          <h2 id="detail-resources">시연과 구현</h2>
           <details class="detail-example" name="vena-examples">
-            <summary>환자 조회 체험 <span class="example-indicator" aria-hidden="true"></span></summary>
-            <div class="example-panel" data-patient-demo>
-              <p>샘플 ID <strong>DEMO-001</strong>을 입력하면 조회 결과를 볼 수 있습니다.</p>
-              <form class="example-actions" data-patient-query hidden>
-                <label><span>환자 ID</span> <input type="search" name="patient" placeholder="DEMO-001" autocomplete="off" required></label>
-                <button type="submit">검색</button>
-              </form>
-              <p class="example-status" role="status" data-patient-status></p>
-              <dl class="example-facts example-result" data-patient-record>
-                <div><dt>환자</dt><dd>가상 환자 A · DEMO-001</dd></div>
-                <div><dt>협진 요청</dt><dd>검토 대기 1건</dd></div>
-              </dl>
-            </div>
-          </details>
-          <details class="detail-example" name="vena-examples">
-            <summary>협진 흐름 체험 <span class="example-indicator" aria-hidden="true"></span></summary>
-            <div class="example-panel" data-consultation-demo>
-              <p>가상 협진 요청의 상태가 검토와 답변에 따라 어떻게 바뀌는지 확인할 수 있습니다.</p>
-              <p class="example-result" role="status">검사 결과 검토 요청 · <strong data-consultation-status>검토 대기</strong></p>
-              <div class="example-actions" data-demo-controls hidden>
-                <button type="button" data-consultation-next>검토 시작</button>
-                <button type="button" data-consultation-reset>처음으로</button>
+            <summary>의료진 앱 시연 · 22초 <span class="example-indicator" aria-hidden="true"></span></summary>
+            <div class="example-panel app-demo-layout">
+              <video class="app-demo-video" src="../../assets/vena-demo.mp4" poster="../../assets/vena-demo-poster.jpg"
+                aria-label="VENA 의료진 앱 시연: 캘린더, 음성 메모, 협진 요청" controls playsinline preload="metadata"></video>
+              <div class="app-demo-copy">
+                <h3>의료진의 일상 업무</h3>
+                <ol>
+                  <li>캘린더에서 일정과 할 일을 확인합니다.</li>
+                  <li>텍스트 입력 대신 음성으로 메모를 남깁니다.</li>
+                  <li>협진을 요청할 진료과와 요청 내용을 선택합니다.</li>
+                </ol>
+                <p>팀 시연 중 제가 맡은 기능을 발췌했으며, 화면의 식별 정보는 가렸습니다.</p>
               </div>
             </div>
           </details>
           <details class="detail-example" name="vena-examples">
-            <summary>앱 구현 방법 <span class="example-indicator" aria-hidden="true"></span></summary>
-            <div class="example-panel"><p>REST API로 조회·답변을 요청하고, 응답을 받은 뒤 Provider 상태를 갱신해 목록과 상세에 같은 진행 상태가 표시되도록 구현했습니다.</p></div>
+            <summary>화면과 데이터 연결 <span class="example-indicator" aria-hidden="true"></span></summary>
+            <dl class="example-panel example-facts">
+              <div><dt>환자 조회</dt><dd>REST API로 환자 목록과 상세 정보를 조회했습니다. 응답을 Flutter 데이터 모델로 변환해 대시보드와 상세 화면에서 사용할 수 있게 했습니다.</dd></div>
+              <div><dt>협진·메시지</dt><dd>협진 요청과 답변을 서로 다른 상태로 표시했습니다. 답변이 저장되면 API 응답을 바탕으로 Provider 상태를 갱신해 상세 화면과 목록에 같은 상태가 보이게 했습니다.</dd></div>
+              <div><dt>일정·기록</dt><dd>날짜별 일정과 할 일을 한 화면에 배치했습니다. 환자 관련 기록은 텍스트 메모와 음성 메모 중 선택해 남길 수 있도록 화면을 구성했습니다.</dd></div>
+            </dl>
           </details>
         </section>
       </div>

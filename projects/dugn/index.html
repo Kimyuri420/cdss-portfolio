@@ -68,15 +68,19 @@
           <details class="detail-example" name="dugn-examples">
             <summary>백엔드 API <span class="example-indicator" aria-hidden="true"></span></summary>
             <dl class="example-panel example-facts">
-              <div><dt>진료 일정</dt><dd>근무 일정에서 30분 예약 슬롯을 만들고, 일정 변경 시 기존 예약과 겹치는지 확인했습니다.</dd></div>
-              <div><dt>검사 결과</dt><dd>의료진의 서명과 공개를 별도 단계로 관리해, 공개된 결과를 환자 본인에게만 제공했습니다.</dd></div>
+              <div><dt>예약 가능 시간</dt><dd>의료진 근무 일정에서 휴무일과 점심시간을 제외하고 30분 단위로 예약 시간을 만들었습니다.</dd></div>
+              <div><dt>기존 예약 보호</dt><dd>일정 변경 시 기존 슬롯을 행 단위로 잠근 뒤, 접수·확정된 예약을 새 일정에서도 유지할 수 있는지 검사했습니다. 유지할 수 없는 예약이 있으면 변경을 중단하고, 새 일정에서 제외된 슬롯은 삭제 대신 예약 불가로 표시했습니다.</dd></div>
+              <div><dt>검사 결과 공개</dt><dd>의료진의 최종 서명과 환자 공개를 별도 단계로 관리했습니다. 환자 본인의 결과인지, 최종 서명과 공개가 모두 완료됐는지, 공개가 철회되지 않았는지 확인한 뒤 제공했습니다.</dd></div>
+              <div><dt>보고서 버전</dt><dd>분석 결과가 나중에 바뀌어도 환자에게 전달되는 내용이 달라지지 않도록, 의료진이 서명한 시점의 보고서 버전을 조회 기준으로 삼았습니다.</dd></div>
             </dl>
           </details>
           <details class="detail-example" name="dugn-examples">
             <summary>의료영상과 3D 데이터 <span class="example-indicator" aria-hidden="true"></span></summary>
             <dl class="example-panel example-facts">
-              <div><dt>저장소 연결</dt><dd>원본 DICOM은 Orthanc, 분석 결과와 3D 파일은 RustFS에 저장했습니다. PostgreSQL의 검사 기록이 각 파일을 참조하도록 연결했습니다.</dd></div>
-              <div><dt>좌표 정렬</dt><dd>CT와 분할 마스크의 원점·간격·방향을 맞춘 뒤, 같은 물리 공간에서 뷰어용 GLB를 생성했습니다.</dd></div>
+              <div><dt>데이터 연결</dt><dd>원본 DICOM은 Orthanc, 결과 이미지·보고서·3D 파일은 RustFS에 저장했습니다. PostgreSQL의 검사 기록에는 파일 참조를 남겨 같은 검사에서 원본과 분석 결과를 찾을 수 있게 했습니다.</dd></div>
+              <div><dt>좌표 불일치 해결</dt><dd>분할 마스크와 기준 CT는 원점·복셀 간격·방향이 다를 수 있습니다. 마스크를 기준 CT 격자로 다시 배치할 때 최근접 보간을 사용해 구조별 분할 값이 섞이지 않도록 했습니다.</dd></div>
+              <div><dt>3D 파일 생성</dt><dd>Marching Cubes로 마스크의 표면을 추출했습니다. 배열의 Z·Y·X 좌표를 X·Y·Z로 바꾸고 원점과 방향을 반영해 실제 영상 좌표로 변환한 뒤, 뷰어용 GLB 파일로 저장했습니다.</dd></div>
+              <div><dt>정렬 확인</dt><dd>마스크를 CT 단면에 겹친 확인 이미지와 생성된 GLB를 함께 확인해 구조물의 위치가 어긋나는지 점검할 수 있게 했습니다.</dd></div>
             </dl>
           </details>
         </section>

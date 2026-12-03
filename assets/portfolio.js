@@ -68,56 +68,11 @@
     }
   });
 
-  document.querySelectorAll("[data-inline-viewer]").forEach((viewer) => {
-    const layer = viewer.querySelector("[data-viewer-layer]");
-    const overlay = viewer.querySelector("[data-viewer-overlay]");
-    const toggle = viewer.querySelector("[data-viewer-overlay-toggle]");
-    const scale = viewer.querySelector("[data-viewer-scale]");
-    const zoomIn = viewer.querySelector('[data-viewer-zoom="in"]');
-    const zoomOut = viewer.querySelector('[data-viewer-zoom="out"]');
-    let step = 0;
-    const update = () => {
-      const zoom = (1 + step * .2).toFixed(1);
-      layer.setAttribute("transform", `translate(210 110) scale(${zoom}) translate(-210 -110)`);
-      scale.textContent = `${zoom}×`;
-      zoomOut.disabled = step === 0;
-      zoomIn.disabled = step === 4;
-    };
-    zoomIn.addEventListener("click", () => { step += 1; update(); });
-    zoomOut.addEventListener("click", () => { step -= 1; update(); });
-    toggle.addEventListener("change", () => overlay.toggleAttribute("hidden", !toggle.checked));
-    update();
-    viewer.querySelector("[data-demo-controls]").hidden = false;
-  });
-
-  document.querySelectorAll("[data-patient-demo]").forEach((demo) => {
-    const form = demo.querySelector("[data-patient-query]");
-    const record = demo.querySelector("[data-patient-record]");
-    const status = demo.querySelector("[data-patient-status]");
-    form.hidden = false;
-    record.hidden = true;
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const found = form.elements.patient.value.trim().toUpperCase() === "DEMO-001";
-      record.hidden = !found;
-      status.textContent = found ? "조회 결과 1건" : "찾은 환자가 없습니다. DEMO-001을 입력해 보세요.";
+  document.querySelectorAll(".app-demo-video").forEach((video) => {
+    const disclosure = video.closest("details");
+    disclosure?.addEventListener("toggle", () => {
+      if (!disclosure.open) video.pause();
     });
-  });
-
-  document.querySelectorAll("[data-consultation-demo]").forEach((demo) => {
-    const states = ["검토 대기", "검토 중", "답변 완료"];
-    const nextLabels = ["검토 시작", "답변 등록", "답변 등록"];
-    const status = demo.querySelector("[data-consultation-status]");
-    const next = demo.querySelector("[data-consultation-next]");
-    let step = 0;
-    const update = () => {
-      status.textContent = states[step];
-      next.textContent = nextLabels[step];
-      next.disabled = step === states.length - 1;
-    };
-    next.addEventListener("click", () => { step += 1; update(); });
-    demo.querySelector("[data-consultation-reset]").addEventListener("click", () => { step = 0; update(); });
-    demo.querySelector("[data-demo-controls]").hidden = false;
   });
 
   document.querySelectorAll("[data-cases]").forEach((group) => {

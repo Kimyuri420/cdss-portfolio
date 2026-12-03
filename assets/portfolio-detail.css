@@ -46,20 +46,24 @@
 .example-panel > p { max-width: 47rem; }
 .example-note { margin: 0 auto .65rem; }
 .example-player { width: min(100%, 40rem); margin: 0 auto; }
-.example-facts { display: grid; gap: .45rem; margin: 0; }
-.example-facts > div { display: grid; grid-template-columns: minmax(5.5rem, auto) 1fr; gap: .25rem .7rem; }
+.example-facts { display: grid; gap: .72rem; margin: 0; }
+.example-facts > div { display: grid; grid-template-columns: 8.25rem minmax(0, 1fr); gap: .25rem .7rem; }
 .example-facts dt { font-weight: 760; color: var(--ink); }
 .example-facts dd { margin: 0; }
-.example-viewer { display: block; width: min(100%, 29rem); margin-top: .65rem; border-radius: .5rem; background: var(--navy); }
-.example-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .6rem; margin-top: .65rem; }
-.example-actions button, .example-actions input[type="search"] { min-height: 2.55rem; padding: .35rem .58rem; border: 1px solid #aeb4bb; border-radius: .38rem; background: var(--white); color: var(--ink); font: inherit; }
-.example-actions button { cursor: pointer; font-weight: 700; }
-.example-actions button:disabled { cursor: default; opacity: .55; }
-.example-actions input[type="search"] { width: min(100%, 11rem); }
-.example-result { width: min(100%, 28rem); margin-top: .65rem; padding: .65rem .75rem; border-radius: .45rem; background: #f4f2ec; }
-.example-status:not(:empty) { margin-top: .48rem; }
+.example-panel > .media-note { max-width: 49rem; margin: 0 auto .8rem; }
+.angio-host { display: block; max-width: 49rem; margin-inline: auto; }
+.app-demo-layout { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 25rem); gap: 1rem 1.5rem; align-items: center; justify-content: center; }
+.app-demo-video { width: 100%; display: block; aspect-ratio: 432 / 830; border-radius: .65rem; background: #101820; }
+.app-demo-copy h3 { margin-top: 0; color: var(--ink); }
+.app-demo-copy ol { margin: .7rem 0; padding-left: 1.3rem; }
+.app-demo-copy li + li { margin-top: .35rem; }
+.app-demo-copy p { font-size: .89rem; }
 
 @media (max-width: 47rem) {
   .detail-grid { grid-template-columns: minmax(0, 1fr); }
   .detail-highlights { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 36rem) {
+  .example-facts > div, .app-demo-layout { grid-template-columns: minmax(0, 1fr); }
+  .app-demo-video { width: min(100%, 15rem); justify-self: center; }
 }

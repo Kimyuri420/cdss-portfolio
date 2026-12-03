@@ -41,7 +41,7 @@
 **제 역할:** 의료진 대시보드 · 영상 뷰어 제어 · 다크 모드  
 `React` `Video UI`
 
-의료진이 환자 ID를 검색하면 의료정보를 카드로 보여주고, 영상 재생·0.5배속·구간 반복·확대 기능을 맡았습니다. 확대·이동 시 영상과 병변 박스의 좌표가 함께 움직이도록 뷰어 구조를 다뤘습니다.
+의료진이 환자 ID를 검색하면 의료정보를 카드로 보여주고, 선택한 환자의 영상과 분석 결과를 뷰어에 연결했습니다. 확대·이동 시 영상과 병변 박스의 좌표가 함께 움직이도록 뷰어 구조를 다뤘습니다.
 
 [React 화면과 뷰어 사례 보기 →](projects/coronary-web-react.md)
 
@@ -64,6 +64,10 @@ ANGIO XAI의 React 웹과 VENA의 Flutter 앱은 관상동맥 협착 탐지 주�
 
 > 발표 자료와 영상은 공유드라이브 링크이므로 계정별 접근 권한이 필요할 수 있습니다. 이 저장소는 개인 포트폴리오 문서이며 팀 전체 소스의 복제본은 아닙니다.
 
-### 시연 영상 연결
+### 시연 자료
 
-공개 가능한 짧은 MP4를 `assets/dugn-demo.mp4`에 둡니다. `data-demo-src`는 홈에서 `./assets/dugn-demo.mp4`, `projects/dugn/index.html`에서 `../../assets/dugn-demo.mp4`로 설정합니다. 홈은 영상이 보이면 음소거 상태로 반복 재생합니다. 움직임 줄이기가 켜져 있거나 상세 페이지에서 보는 경우에는 직접 재생합니다. 영상 경로가 비어 있으면 커버를 표시합니다.
+ANGIO XAI 상세에서는 팀 저장소 `yuri` 브랜치의 [React 뷰어 컴포넌트](https://github.com/hyunkyung31/React_DL/blob/yuri/src/Components/Main_viewer.jsx)와 예제 영상 한 장을 사용합니다. 확대·이동·주석은 컴포넌트에서 동작하며, 환자 API에 연결하지 않습니다. 정적 사이트용 번들과 출처 표기는 `assets/angio-viewer.js`, `assets/angio-viewer-notices.txt`에 있습니다.
+
+VENA 상세의 `assets/vena-demo.mp4`는 팀 앱 시연에서 일정·할 일, 음성 메모, 협진 요청 화면을 발췌한 22초 영상입니다. 영상의 식별 정보와 음성은 제거했습니다.
+
+DUGN에 공개 가능한 MP4를 연결할 때는 `assets/dugn-demo.mp4`에 두고 `data-demo-src`를 홈에서 `./assets/dugn-demo.mp4`, 상세에서 `../../assets/dugn-demo.mp4`로 설정합니다. 영상 경로가 비어 있으면 커버를 표시합니다.
