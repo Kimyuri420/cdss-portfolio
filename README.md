@@ -15,7 +15,7 @@
 ## 포트폴리오
 
 [GitHub Pages에서 포트폴리오 한 페이지로 보기](https://kimyuri420.github.io/cdss-portfolio/)
-홈에서 대표 프로젝트 세 가지와 제 역할을 훑어볼 수 있습니다. 시연, 체험, 구현 설명은 각 프로젝트의 상세 페이지 안에서 펼쳐 볼 수 있습니다.
+홈에서 대표 프로젝트 세 가지와 제 역할을 훑어볼 수 있습니다. 상세 페이지에서는 시연 영역을 바로 볼 수 있고, 구현 설명과 뷰어 체험은 같은 페이지에서 펼쳐 볼 수 있습니다.
 
 | Backend · API | Medical Data | Web · Mobile |
 | --- | --- | --- |
@@ -68,6 +68,6 @@ ANGIO XAI의 React 웹과 VENA의 Flutter 앱은 관상동맥 협착 탐지 주�
 
 ANGIO XAI 상세에서는 팀 저장소 `yuri` 브랜치의 [React 뷰어 컴포넌트](https://github.com/hyunkyung31/React_DL/blob/yuri/src/Components/Main_viewer.jsx)와 예제 영상 한 장을 사용합니다. 확대·이동·주석은 컴포넌트에서 동작하며, 환자 API에 연결하지 않습니다. 정적 사이트용 번들과 출처 표기는 `assets/angio-viewer.js`, `assets/angio-viewer-notices.txt`에 있습니다.
 
-VENA 상세의 `assets/vena-demo.mp4`는 팀 앱 시연에서 일정·할 일, 음성 메모, 협진 요청 화면을 발췌한 22초 영상입니다. 영상의 식별 정보와 음성은 제거했습니다.
+VENA 상세의 `assets/vena-demo.mp4`는 팀 앱 시연에서 일정·할 일, 음성 메모, 협진 요청 화면을 발췌한 22초 영상입니다. 영상 속 인물과 환자 정보는 가상이며 음성은 제거했습니다.
 
 DUGN에 공개 가능한 MP4를 연결할 때는 `assets/dugn-demo.mp4`에 두고 `data-demo-src`를 홈에서 `./assets/dugn-demo.mp4`, 상세에서 `../../assets/dugn-demo.mp4`로 설정합니다. 영상 경로가 비어 있으면 커버를 표시합니다.
