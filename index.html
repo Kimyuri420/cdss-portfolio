@@ -77,7 +77,7 @@
         <div class="demo-copy">
           <p class="eyebrow"><span class="accent-line"></span>DUGN · DEMO</p>
           <h2 id="demo-title">의료진 웹에서<br>환자 앱까지</h2>
-          <p>팀이 개발한 심혈관 진료 지원 시스템의 두 화면입니다.</p>
+          <p>팀은 심혈관 위험도, 관상동맥 조영영상의 협착 분석, CT의 석회화 분석을 한 진료 흐름으로 연결했습니다.</p>
           <ol class="demo-flow" role="list">
             <li><span class="demo-step" aria-hidden="true">01</span><div><strong>의료진 웹</strong><p>의료영상과 분석 결과를 한 화면에서 검토합니다.</p></div></li>
             <li><span class="demo-step" aria-hidden="true">02</span><div><strong>환자 앱</strong><p>환자가 본인의 공개된 검사 결과를 확인합니다.</p></div></li>
@@ -101,63 +101,49 @@
         <div class="section-head" data-reveal>
           <p class="eyebrow"><span class="accent-line"></span>DUGN · BACKEND</p>
           <h2 id="work-title">두근에서 맡은 백엔드 개발</h2>
-          <p>진료 업무와 검사 데이터를 웹과 앱에서 사용할 수 있도록 구현했습니다.</p>
+          <p>검사 기록을 기준으로 원본 영상과 분석 결과를 연결하고, 의료진 뷰어에 3D 데이터를 제공했습니다.</p>
         </div>
 
         <div class="case-browser" data-cases data-reveal>
           <div class="case-tabs" aria-label="DUGN 구현 사례" hidden>
-            <button class="case-tab" type="button" id="tab-booking" data-case="case-booking">예약과 일정</button>
-            <button class="case-tab" type="button" id="tab-release" data-case="case-release">결과 공개</button>
-            <button class="case-tab" type="button" id="tab-imaging" data-case="case-imaging">의료영상 연동</button>
+            <button class="case-tab" type="button" id="tab-imaging" data-case="case-imaging">의료영상·AI 결과 연동</button>
+            <button class="case-tab" type="button" id="tab-alignment" data-case="case-alignment">CT 좌표 정렬과 3D</button>
           </div>
 
           <div class="case-panels">
-            <section class="case-panel" id="case-booking" aria-labelledby="case-booking-title">
-              <div class="case-copy">
-                <h3 id="case-booking-title">일정이 바뀌어도<br>기존 예약은 지켜야 하니까.</h3>
-                <p>근무 일정과 휴무로 30분 슬롯을 만들고, 일정 변경으로 기존 예약이 범위 밖으로 밀리면 변경을 막았습니다.</p>
-              </div>
-              <div class="sample sample-booking" aria-label="예약과 일정 변경 예시">
-                <div class="sample-top"><span>진료 일정</span><span>예시</span></div>
-                <div class="time-grid">
-                  <div><time>09:30</time><span>예약 가능</span></div>
-                  <div class="chosen"><time>10:00</time><span>예약 완료</span></div>
-                  <div><time>10:30</time><span>예약 가능</span></div>
-                </div>
-                <p class="sample-result"><span>변경 제한</span> 10:00 예약과 충돌</p>
-              </div>
-            </section>
-
-            <section class="case-panel" id="case-release" aria-labelledby="case-release-title">
-              <div class="case-copy">
-                <h3 id="case-release-title">결과를 언제,<br>누가 볼 수 있을까.</h3>
-                <p>의료진의 최종 서명과 공개 상태를 나눴습니다. 두 조건을 충족한 뒤 환자 본인에게만 검사 결과를 제공했습니다.</p>
-              </div>
-              <div class="sample sample-release" aria-label="검사 결과 공개 과정 예시">
-                <div class="sample-top"><span>검사 결과</span><span>예시</span></div>
-                <ol class="status-list">
-                  <li><span class="status-dot"></span><span>분석 결과 준비</span><small>의료진 검토 대상</small></li>
-                  <li><span class="status-dot"></span><span>의료진 최종 서명</span><small>검토 완료</small></li>
-                  <li><span class="status-dot"></span><span>환자 앱 공개</span><small>본인만 조회</small></li>
-                </ol>
-              </div>
-            </section>
-
             <section class="case-panel" id="case-imaging" aria-labelledby="case-imaging-title">
               <div class="case-copy">
-                <h3 id="case-imaging-title">의료영상과 분석 결과를<br>화면에서 쓰기까지.</h3>
-                <p>Orthanc의 DICOM 영상과 FastAPI 분석 서버를 연결했습니다. CT와 분할 마스크의 좌표를 맞추고 3D 결과를 생성해 RustFS에 저장하고 API로 제공했습니다.</p>
+                <h3 id="case-imaging-title">원본 영상과 분석 결과를<br>하나의 검사 기록으로</h3>
+                <p>Orthanc의 DICOM 원본과 RustFS의 분석 결과·3D 파일을 PostgreSQL 검사 기록에 연결했습니다. 의료진 화면에서 같은 검사의 자료를 함께 조회할 수 있도록 API를 구현했습니다.</p>
               </div>
-              <div class="sample sample-imaging" aria-label="의료영상과 3D 데이터 연결 예시">
-                <div class="sample-top"><span>의료 데이터 연결</span><span>예시</span></div>
+              <div class="sample" aria-label="의료영상과 분석 결과를 연결하는 구조">
+                <div class="sample-top"><span>검사 기록과 파일 연결</span></div>
                 <div class="data-flow">
-                  <div><strong>Orthanc</strong><span>DICOM 영상</span></div>
+                  <div><strong>Orthanc</strong><span>DICOM 원본</span></div>
                   <span class="flow-line" aria-hidden="true"></span>
-                  <div><strong>FastAPI</strong><span>분석 결과</span></div>
+                  <div><strong>PostgreSQL</strong><span>검사 기록</span></div>
                   <span class="flow-line" aria-hidden="true"></span>
-                  <div><strong>RustFS</strong><span>3D 파일</span></div>
+                  <div><strong>RustFS</strong><span>분석 결과·3D</span></div>
                 </div>
-                <p class="sample-result"><span>좌표 정렬</span> CT와 분할 마스크를 같은 공간으로</p>
+                <p class="sample-result"><span>조회 기준</span> 같은 검사의 원본과 결과</p>
+              </div>
+            </section>
+
+            <section class="case-panel" id="case-alignment" aria-labelledby="case-alignment-title">
+              <div class="case-copy">
+                <h3 id="case-alignment-title">CT와 분할 마스크를<br>같은 좌표에 맞춰 3D로</h3>
+                <p>원점·복셀 간격·방향이 다른 분할 마스크를 기준 CT의 격자에 맞췄습니다. 실제 영상 좌표를 반영한 GLB 파일을 생성해 의료진 뷰어에 연결했습니다.</p>
+              </div>
+              <div class="sample" aria-label="CT와 분할 마스크를 정렬해 3D 파일을 만드는 과정">
+                <div class="sample-top"><span>좌표 정렬과 3D 파일 생성</span></div>
+                <div class="data-flow">
+                  <div><strong>기준 CT</strong><span>원점·간격·방향</span></div>
+                  <span class="flow-line" aria-hidden="true"></span>
+                  <div><strong>마스크 정렬</strong><span>기준 격자에 맞춤</span></div>
+                  <span class="flow-line" aria-hidden="true"></span>
+                  <div><strong>GLB 생성</strong><span>3D 뷰어 연동</span></div>
+                </div>
+                <p class="sample-result"><span>검증</span> CT 단면에 마스크를 겹쳐 위치 확인</p>
               </div>
             </section>
           </div>
@@ -193,7 +179,7 @@
             <div class="project-info">
               <p class="project-role">백엔드 전담</p>
               <h3>DUGN</h3>
-              <p class="project-desc">심혈관 진료 지원 시스템. 예약 충돌 검사, 검사 결과 공개 API, 의료영상과 저장소 연동을 담당했습니다.</p>
+              <p class="project-desc">심혈관 진료 지원 시스템에서 원본 의료영상과 AI 분석 결과, 3D 파일을 같은 검사 기록에 연결했습니다.</p>
               <ul class="tags" aria-label="DUGN 사용 기술"><li>Django REST</li><li>PostgreSQL</li><li>Orthanc</li></ul>
               <a class="project-link" href="./projects/dugn/index.html" aria-label="DUGN 프로젝트 상세 보기">상세 보기 <span aria-hidden="true">↗</span></a>
             </div>
