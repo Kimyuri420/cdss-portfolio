@@ -11,6 +11,14 @@
         event.clientY < bounds.top || event.clientY > bounds.bottom) profile.close();
   });
 
+  const pauseWhenOffscreen = (video) => {
+    if (!("IntersectionObserver" in window)) return;
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.pause();
+    });
+    visibility.observe(video);
+  };
+
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   document.querySelectorAll("[data-demo-src]").forEach((demo) => {
     if (!demo.dataset.demoSrc) return;
@@ -35,19 +43,8 @@
     };
 
     if (demo.hasAttribute("data-demo-manual")) {
-      const disclosure = demo.closest("details");
-      const sync = () => {
-        if (!disclosure?.open) player.pause();
-        else if (!failed && !player.hasAttribute("src")) openPlayer();
-      };
-      disclosure?.addEventListener("toggle", sync);
-      sync();
-      if ("IntersectionObserver" in window) {
-        const visibility = new IntersectionObserver(([entry]) => {
-          if (!entry.isIntersecting) player.pause();
-        });
-        visibility.observe(demo);
-      }
+      openPlayer();
+      pauseWhenOffscreen(player);
       return;
     }
 
@@ -68,12 +65,7 @@
     }
   });
 
-  document.querySelectorAll(".app-demo-video").forEach((video) => {
-    const disclosure = video.closest("details");
-    disclosure?.addEventListener("toggle", () => {
-      if (!disclosure.open) video.pause();
-    });
-  });
+  document.querySelectorAll(".app-demo-video").forEach(pauseWhenOffscreen);
 
   document.querySelectorAll("[data-cases]").forEach((group) => {
     const tabList = group.querySelector(".case-tabs");
