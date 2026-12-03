@@ -15,10 +15,7 @@
 ## 포트폴리오
 
 [GitHub Pages에서 포트폴리오 한 페이지로 보기](https://kimyuri420.github.io/cdss-portfolio/)
-
-담당 기능, 문제 해결 과정, 화면 미리보기와 발표·시연 자료를 정리했습니다.
-
-[김유리의 Notion 포트폴리오 보기](https://app.notion.com/p/Yuri-Portfolio-3f70b387fad880f3942ffb8cb4d343b5?source=copy_link)
+대표 프로젝트 세 가지와 각 프로젝트에서 맡은 역할을 GitHub Pages 한 페이지에 정리했습니다.
 
 | Backend · API | Medical Data | Web · Mobile |
 | --- | --- | --- |
