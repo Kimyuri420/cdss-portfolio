@@ -15,7 +15,7 @@
 ## 포트폴리오
 
 [GitHub Pages에서 포트폴리오 한 페이지로 보기](https://kimyuri420.github.io/cdss-portfolio/)
-홈에서 대표 프로젝트 세 가지와 제 역할을 훑어볼 수 있습니다. 상세 페이지에서는 시연 영역을 바로 볼 수 있고, 구현 설명과 뷰어 체험은 같은 페이지에서 펼쳐 볼 수 있습니다.
+홈에서 대표 프로젝트 세 가지와 제 역할을 훑어볼 수 있습니다. 상세 페이지에서 시연 영상과 ANGIO XAI 뷰어를 바로 볼 수 있습니다.
 
 | Backend · API | Medical Data | Web · Mobile |
 | --- | --- | --- |
@@ -69,7 +69,9 @@ ANGIO XAI의 React 웹과 VENA의 Flutter 앱은 관상동맥 협착 탐지 주�
 
 ### 시연 자료
 
-ANGIO XAI 상세에서는 팀 저장소 `yuri` 브랜치의 [React 뷰어 컴포넌트](https://github.com/hyunkyung31/React_DL/blob/yuri/src/Components/Main_viewer.jsx)와 예제 영상 한 장을 사용합니다. 확대·이동·주석은 컴포넌트에서 동작하며, 환자 API에 연결하지 않습니다. 정적 사이트용 번들과 출처 표기는 `assets/angio-viewer.js`, `assets/angio-viewer-notices.txt`에 있습니다.
+ANGIO XAI 상세에서는 [팀 프로젝트의 React 뷰어](https://github.com/hyunkyung31/React_DL/blob/yuri/src/Components/Main_viewer.jsx)에 구현한 영상 조작과 주석을 정적 페이지에서 체험할 수 있습니다. `assets/angio-sample.mp4`와 `assets/angio-sample-result.json`은 포트폴리오용 가상 영상과 미리 지정한 표시 데이터이며, AI 추론으로 만든 결과가 아닙니다. MP4·WebM·PNG·JPEG 영상 또는 이미지와 그에 맞는 결과 JSON을 브라우저에서 직접 열 수 있습니다. 파일을 전송하거나 추론 서버를 호출하지 않습니다.
+
+결과 JSON은 예제와 동일한 `version: 1` 구조를 사용합니다. `media`의 파일명·픽셀 크기가 열린 파일과 일치해야 합니다. `findings`의 `x`, `y`, `width`, `height`는 영상 크기에 대한 0~1 상대 좌표입니다. 동영상의 `start`, `end`는 표시 구간을 가리키는 초 단위 값입니다. `heat`는 히트맵으로 표시할 항목에만 `true`로 지정합니다.
 
 VENA 상세의 `assets/vena-demo.mp4`는 팀 앱 시연에서 일정·할 일, 음성 메모, 협진 요청 화면을 발췌한 22초 영상입니다. 영상 속 인물과 환자 정보는 가상이며 음성은 제거했습니다.
 
