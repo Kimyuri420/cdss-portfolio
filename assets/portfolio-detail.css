@@ -72,7 +72,6 @@
 .example-facts dt { font-weight: 760; color: var(--ink); }
 .example-facts dd { margin: 0; }
 .example-panel > .media-note { max-width: 49rem; margin: 0 auto .8rem; }
-.angio-host { display: block; max-width: 49rem; margin-inline: auto; }
 
 @media (max-width: 47rem) {
   .detail-grid { grid-template-columns: minmax(0, 1fr); }
