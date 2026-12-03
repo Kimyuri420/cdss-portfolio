@@ -134,8 +134,6 @@ mark { color: inherit; background: linear-gradient(transparent 67%, var(--accent
 .demo-screen { position: relative; aspect-ratio: 16 / 9; background: #101822; }
 .demo-screen > * { display: block; width: 100%; height: 100%; object-fit: contain; }
 .demo-player figcaption { color: #d6e0eb; }
-.demo-player figcaption a { color: var(--white); font-weight: 720; text-underline-offset: .24em; }
-.demo-player figcaption a:focus-visible { outline-color: var(--accent); }
 .demo-video:focus-visible { outline-color: var(--accent); outline-offset: -4px; }
 
 .dark-section { background: var(--navy); color: var(--white); }

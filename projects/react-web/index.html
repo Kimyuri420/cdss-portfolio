@@ -8,6 +8,7 @@
   <title>ANGIO XAI | 김유리 백엔드 개발 포트폴리오</title>
   <link rel="stylesheet" href="../../assets/portfolio.css">
   <link rel="stylesheet" href="../../assets/portfolio-detail.css">
+  <script defer src="../../assets/portfolio.js"></script>
 </head>
 <body class="detail-page">
   <a class="skip-link" href="#main">본문으로 이동</a>
@@ -55,18 +56,46 @@
             <p class="detail-context">영상을 확대하거나 끌어 옮겨도 병변 박스가 같은 위치에 붙어 있어야 했습니다. 두 요소를 같은 컨테이너에 놓고 확대 배율과 이동 값을 공통으로 적용했습니다.</p>
           </div>
         </aside>
-        <nav class="detail-resources" aria-labelledby="detail-resources">
-          <h2 id="detail-resources">직접 보기</h2>
-          <ul class="detail-resource-list" role="list">
-            <li><a href="./engineering.html#viewer"><strong>영상 뷰어 체험</strong><span>샘플 영상 확대·이동과 병변 표시</span></a></li>
-            <li><a href="./engineering.html#dashboard"><strong>환자 검색 화면</strong><span>검색 결과를 대시보드에 표시하는 흐름</span></a></li>
-            <li><a href="./engineering.html#documentation"><strong>구현 문서</strong><span>웹 화면 구조와 담당 기능</span></a></li>
-          </ul>
-        </nav>
-        <nav class="detail-related" aria-label="다른 프로젝트">
-          <a class="underlink" href="../dugn/index.html"><span aria-hidden="true">←</span> DUGN</a>
-          <a class="underlink" href="../vena/index.html">VENA <span aria-hidden="true">→</span></a>
-        </nav>
+        <section class="detail-examples" aria-labelledby="detail-resources">
+          <h2 id="detail-resources">체험과 구현</h2>
+          <details class="detail-example" name="angio-examples">
+            <summary>영상 뷰어 체험 <span class="example-indicator" aria-hidden="true"></span></summary>
+            <div class="example-panel" data-inline-viewer>
+              <p>가상의 영상입니다. 확대하면 병변 표시도 함께 움직입니다.</p>
+              <svg class="example-viewer" viewBox="0 0 420 220" role="img" aria-label="혈관 그림과 병변 위치를 표시한 모식도">
+                <g data-viewer-layer fill="none">
+                  <path d="M121 42c52 11 40 46 78 61 48 19 50 44 38 73m-39-72c23-20 54-28 89-24m-75 32c30 6 63 16 84 42m-122-68c-22 2-48 23-62 41m122 31c17 3 30 9 41 21" stroke="#acc3d8" stroke-width="5" stroke-linecap="round"/>
+                  <rect x="174" y="83" width="73" height="55" rx="4" stroke="#f5db76" stroke-width="2.5" stroke-dasharray="5 4" data-viewer-overlay/>
+                </g>
+              </svg>
+              <div class="example-actions" data-demo-controls hidden>
+                <button type="button" data-viewer-zoom="out" aria-label="축소">−</button>
+                <output aria-label="현재 배율" data-viewer-scale>1.0×</output>
+                <button type="button" data-viewer-zoom="in" aria-label="확대">＋</button>
+                <label><input type="checkbox" data-viewer-overlay-toggle checked> 병변 표시</label>
+              </div>
+            </div>
+          </details>
+          <details class="detail-example" name="angio-examples">
+            <summary>환자 검색 화면 <span class="example-indicator" aria-hidden="true"></span></summary>
+            <div class="example-panel" data-patient-demo>
+              <p>샘플 ID <strong>DEMO-001</strong>을 입력하면 조회 결과를 볼 수 있습니다.</p>
+              <form class="example-actions" data-patient-query hidden>
+                <label><span>환자 ID</span> <input type="search" name="patient" placeholder="DEMO-001" autocomplete="off" required></label>
+                <button type="submit">검색</button>
+              </form>
+              <p class="example-status" role="status" data-patient-status></p>
+              <dl class="example-facts example-result" data-patient-record>
+                <div><dt>환자</dt><dd>가상 환자 A · DEMO-001</dd></div>
+                <div><dt>영상 기록</dt><dd>관상동맥 영상 1건</dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="detail-example" name="angio-examples">
+            <summary>재생과 구간 반복 구현 <span class="example-indicator" aria-hidden="true"></span></summary>
+            <div class="example-panel"><p>재생 상태와 프레임 위치를 분리해 일시정지와 0.5배속을 제어했습니다. 지정한 구간의 끝에 닿으면 시작 지점으로 돌아가도록 했습니다.</p></div>
+          </details>
+        </section>
       </div>
     </section>
   </main>

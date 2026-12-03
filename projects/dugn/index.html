@@ -8,6 +8,7 @@
   <title>DUGN | 김유리 백엔드 개발 포트폴리오</title>
   <link rel="stylesheet" href="../../assets/portfolio.css">
   <link rel="stylesheet" href="../../assets/portfolio-detail.css">
+  <script defer src="../../assets/portfolio.js"></script>
 </head>
 <body class="detail-page">
   <a class="skip-link" href="#main">본문으로 이동</a>
@@ -48,25 +49,37 @@
           <li><h3>의료영상과 분석 결과 연동</h3><p>Orthanc의 DICOM 영상과 분석 결과를 연결하고, RustFS에 저장된 파일을 API로 제공했습니다.</p></li>
           <li><h3>3D 데이터 처리</h3><p>CT와 분할 마스크의 물리 좌표를 맞춰 3D 파일(GLB)을 생성하고 의료진 뷰어에 연결했습니다.</p></li>
         </ul>
-        <aside class="detail-spotlight" aria-labelledby="spotlight-title">
-          <div>
-            <p class="eyebrow">TEAM DEMO</p>
-            <h3 id="spotlight-title">의료진 웹·환자 앱 시연</h3>
-            <p class="detail-context">시연은 팀 전체 서비스입니다. 저는 두 화면에서 사용하는 API와 데이터 처리·연동을 담당했습니다.</p>
-          </div>
-        </aside>
-        <nav class="detail-resources" aria-labelledby="detail-resources">
-          <h2 id="detail-resources">시연과 구현 자료</h2>
-          <ul class="detail-resource-list" role="list">
-            <li><a href="../../index.html#demo"><strong>의료진 웹·환자 앱 시연</strong><span>팀 서비스 흐름 보기</span></a></li>
-            <li><a href="./engineering.html#backend"><strong>백엔드 API</strong><span>진료 업무와 결과 데이터 처리</span></a></li>
-            <li><a href="./engineering.html#medical-data"><strong>의료영상·3D</strong><span>저장소 연동과 좌표 정렬</span></a></li>
-          </ul>
-        </nav>
-        <nav class="detail-related" aria-label="다른 프로젝트">
-          <a class="underlink" href="../react-web/index.html">ANGIO XAI <span aria-hidden="true">→</span></a>
-          <a class="underlink" href="../vena/index.html">VENA <span aria-hidden="true">→</span></a>
-        </nav>
+        <section class="detail-examples" aria-labelledby="detail-resources">
+          <h2 id="detail-resources">시연과 구현</h2>
+          <details class="detail-example" name="dugn-examples">
+            <summary>의료진 웹과 환자 앱 시연 <span class="example-indicator" aria-hidden="true"></span></summary>
+            <div class="example-panel">
+              <p class="example-note">팀 전체 서비스를 담은 시연입니다. 저는 두 화면에서 사용하는 API와 데이터 연동을 담당했습니다.</p>
+              <figure class="demo-player example-player" data-demo-src="" data-demo-manual aria-label="DUGN 팀 시연">
+                <div class="demo-screen">
+                  <img class="demo-cover" src="../../assets/dugn-demo-cover.svg" alt="의료진 웹의 검사 정보가 환자 앱으로 이어지는 흐름" width="960" height="540">
+                  <video class="demo-video" aria-label="DUGN 의료진 웹과 환자 앱 시연" poster="../../assets/dugn-demo-cover.svg"
+                    controls muted loop playsinline preload="metadata" hidden></video>
+                </div>
+                <figcaption data-demo-status>팀 시연 영상은 공개용 편집본 준비 중</figcaption>
+              </figure>
+            </div>
+          </details>
+          <details class="detail-example" name="dugn-examples">
+            <summary>백엔드 API <span class="example-indicator" aria-hidden="true"></span></summary>
+            <dl class="example-panel example-facts">
+              <div><dt>진료 일정</dt><dd>근무 일정에서 30분 예약 슬롯을 만들고, 일정 변경 시 기존 예약과 겹치는지 확인했습니다.</dd></div>
+              <div><dt>검사 결과</dt><dd>의료진의 서명과 공개를 별도 단계로 관리해, 공개된 결과를 환자 본인에게만 제공했습니다.</dd></div>
+            </dl>
+          </details>
+          <details class="detail-example" name="dugn-examples">
+            <summary>의료영상과 3D 데이터 <span class="example-indicator" aria-hidden="true"></span></summary>
+            <dl class="example-panel example-facts">
+              <div><dt>저장소 연결</dt><dd>원본 DICOM은 Orthanc, 분석 결과와 3D 파일은 RustFS에 저장했습니다. PostgreSQL의 검사 기록이 각 파일을 참조하도록 연결했습니다.</dd></div>
+              <div><dt>좌표 정렬</dt><dd>CT와 분할 마스크의 원점·간격·방향을 맞춘 뒤, 같은 물리 공간에서 뷰어용 GLB를 생성했습니다.</dd></div>
+            </dl>
+          </details>
+        </section>
       </div>
     </section>
   </main>

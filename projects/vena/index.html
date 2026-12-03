@@ -8,6 +8,7 @@
   <title>VENA | 김유리 백엔드 개발 포트폴리오</title>
   <link rel="stylesheet" href="../../assets/portfolio.css">
   <link rel="stylesheet" href="../../assets/portfolio-detail.css">
+  <script defer src="../../assets/portfolio.js"></script>
 </head>
 <body class="detail-page">
   <a class="skip-link" href="#main">본문으로 이동</a>
@@ -55,18 +56,39 @@
             <p class="detail-context">받은 협진 요청 중 미확인 건과 답변 완료 건을 구분해야 했습니다. 진행 상태를 화면에 표시하고, 답변 등록 후 서버가 반환한 상태를 목록에 반영했습니다.</p>
           </div>
         </aside>
-        <nav class="detail-resources" aria-labelledby="detail-resources">
-          <h2 id="detail-resources">직접 보기</h2>
-          <ul class="detail-resource-list" role="list">
-            <li><a href="./engineering.html#patientSearchDemo"><strong>환자 조회 체험</strong><span>가상 환자 검색과 정보 확인</span></a></li>
-            <li><a href="./engineering.html#consultationDemo"><strong>협진 흐름 체험</strong><span>요청 확인과 답변 상태 변경</span></a></li>
-            <li><a href="./engineering.html#documentation"><strong>구현 문서</strong><span>모바일 화면과 상태 관리</span></a></li>
-          </ul>
-        </nav>
-        <nav class="detail-related" aria-label="다른 프로젝트">
-          <a class="underlink" href="../dugn/index.html"><span aria-hidden="true">←</span> DUGN</a>
-          <a class="underlink" href="../react-web/index.html"><span aria-hidden="true">←</span> ANGIO XAI</a>
-        </nav>
+        <section class="detail-examples" aria-labelledby="detail-resources">
+          <h2 id="detail-resources">체험과 구현</h2>
+          <details class="detail-example" name="vena-examples">
+            <summary>환자 조회 체험 <span class="example-indicator" aria-hidden="true"></span></summary>
+            <div class="example-panel" data-patient-demo>
+              <p>샘플 ID <strong>DEMO-001</strong>을 입력하면 조회 결과를 볼 수 있습니다.</p>
+              <form class="example-actions" data-patient-query hidden>
+                <label><span>환자 ID</span> <input type="search" name="patient" placeholder="DEMO-001" autocomplete="off" required></label>
+                <button type="submit">검색</button>
+              </form>
+              <p class="example-status" role="status" data-patient-status></p>
+              <dl class="example-facts example-result" data-patient-record>
+                <div><dt>환자</dt><dd>가상 환자 A · DEMO-001</dd></div>
+                <div><dt>협진 요청</dt><dd>검토 대기 1건</dd></div>
+              </dl>
+            </div>
+          </details>
+          <details class="detail-example" name="vena-examples">
+            <summary>협진 흐름 체험 <span class="example-indicator" aria-hidden="true"></span></summary>
+            <div class="example-panel" data-consultation-demo>
+              <p>가상 협진 요청의 상태가 검토와 답변에 따라 어떻게 바뀌는지 확인할 수 있습니다.</p>
+              <p class="example-result" role="status">검사 결과 검토 요청 · <strong data-consultation-status>검토 대기</strong></p>
+              <div class="example-actions" data-demo-controls hidden>
+                <button type="button" data-consultation-next>검토 시작</button>
+                <button type="button" data-consultation-reset>처음으로</button>
+              </div>
+            </div>
+          </details>
+          <details class="detail-example" name="vena-examples">
+            <summary>앱 구현 방법 <span class="example-indicator" aria-hidden="true"></span></summary>
+            <div class="example-panel"><p>REST API로 조회·답변을 요청하고, 응답을 받은 뒤 Provider 상태를 갱신해 목록과 상세에 같은 진행 상태가 표시되도록 구현했습니다.</p></div>
+          </details>
+        </section>
       </div>
     </section>
   </main>

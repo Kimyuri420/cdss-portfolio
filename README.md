@@ -15,7 +15,7 @@
 ## 포트폴리오
 
 [GitHub Pages에서 포트폴리오 한 페이지로 보기](https://kimyuri420.github.io/cdss-portfolio/)
-홈에서 대표 프로젝트 세 가지와 제 역할을 훑어볼 수 있습니다. 각 상세 페이지에서 DUGN 시연과 데이터 처리, ANGIO XAI 영상 뷰어, VENA 환자 조회·협진 같은 구현 자료로 이동할 수 있습니다.
+홈에서 대표 프로젝트 세 가지와 제 역할을 훑어볼 수 있습니다. 시연, 체험, 구현 설명은 각 프로젝트의 상세 페이지 안에서 펼쳐 볼 수 있습니다.
 
 | Backend · API | Medical Data | Web · Mobile |
 | --- | --- | --- |
@@ -66,4 +66,4 @@ ANGIO XAI의 React 웹과 VENA의 Flutter 앱은 관상동맥 협착 탐지 주�
 
 ### 시연 영상 연결
 
-공개 가능한 짧은 MP4를 `assets/dugn-demo.mp4`에 두고 `index.html`의 `data-demo-src` 값을 `./assets/dugn-demo.mp4`로 설정합니다. 영상이 화면에 들어오면 음소거 상태로 반복 재생하며, 재생 제어와 전체 화면을 지원합니다. 움직임 줄이기 설정이 켜져 있으면 직접 재생할 수 있습니다. 영상 경로가 비어 있으면 커버만 표시합니다.
+공개 가능한 짧은 MP4를 `assets/dugn-demo.mp4`에 둡니다. `data-demo-src`는 홈에서 `./assets/dugn-demo.mp4`, `projects/dugn/index.html`에서 `../../assets/dugn-demo.mp4`로 설정합니다. 홈은 영상이 보이면 음소거 상태로 반복 재생합니다. 움직임 줄이기가 켜져 있거나 상세 페이지에서 보는 경우에는 직접 재생합니다. 영상 경로가 비어 있으면 커버를 표시합니다.
