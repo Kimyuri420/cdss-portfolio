@@ -4,9 +4,8 @@
 
 <p align="center">
   <a href="projects/cdss-backend.md">DUGN 백엔드</a> ·
-  <a href="projects/eye-to-ai.md">EYE TO AI</a> ·
-  <a href="projects/coronary-web-react.md">React 웹</a> ·
-  <a href="projects/macgyver-flutter.md">Flutter 앱</a>
+  <a href="projects/coronary-web-react.md">ANGIO XAI</a> ·
+  <a href="projects/macgyver-flutter.md">VENA</a>
 </p>
 
 ## 안녕하세요, 김유리입니다
@@ -14,6 +13,8 @@
 의료 데이터를 다루는 팀 프로젝트에서 **백엔드 업무 규칙과 데이터 연결**, 그리고 **의료진이 사용하는 웹·모바일 화면**을 개발했습니다. 이 포트폴리오는 **제가 맡은 기능과 해결한 문제**를 중심으로 정리했습니다.
 
 ## 포트폴리오
+
+[GitHub Pages에서 포트폴리오 한 페이지로 보기](https://kimyuri420.github.io/cdss-portfolio/)
 
 담당 기능, 문제 해결 과정, 화면 미리보기와 발표·시연 자료를 정리했습니다.
 
@@ -38,18 +39,7 @@
 
 ---
 
-### 02 · EYE TO AI — 안구 데이터 기반 만성질환 위험 분석
-
-**제 역할:** 모델 실험·평가 · Django 로그인·의료진 승인·관리자 기능  
-`Python` `scikit-learn` `XGBoost` `Django`
-
-당뇨·고혈압 예측 실험에서 클래스 불균형, 정밀도·재현율의 균형, 낮은 판별력이라는 한계를 함께 기록했습니다. 웹 서비스에서는 사용자 인증과 역할별 접근을 담당했습니다.
-
-[실험 결과와 담당 기능 보기 →](projects/eye-to-ai.md)
-
----
-
-### 03 · 관상동맥 협착 판독 지원 웹 — React
+### 02 · ANGIO XAI — 관상동맥 협착 판독 지원 웹
 
 **제 역할:** 의료진 대시보드 · 영상 뷰어 제어 · 다크 모드  
 `React` `Video UI`
@@ -60,7 +50,7 @@
 
 ---
 
-### 04 · 관상동맥 판독 지원 앱 — Flutter 의료진 앱
+### 03 · VENA — 의료진 모바일 업무 지원 앱
 
 **제 역할:** 의료진 대시보드·환자 조회 · 채팅·협진 · 일정·할 일 · 텍스트·음성 메모  
 `Flutter` `Mobile UI`
@@ -73,6 +63,6 @@
 
 ### 프로젝트를 읽는 기준
 
-React 웹과 맥(脈)가이버 Flutter 앱은 관상동맥 협착 탐지 주제의 **각각 다른 의료진용 팀 프로젝트 단계**입니다. DUGN은 이후의 통합 CDSS 프로젝트이며, 이때 제 담당은 백엔드였습니다. 최종 DUGN의 Flutter 앱은 환자용 팀 구현 범위입니다. 각 상세 페이지에는 제 구현 범위와 팀 전체 시연 범위, 발표 자료와 확인 가능한 한계를 구분했습니다.
+ANGIO XAI의 React 웹과 VENA의 Flutter 앱은 관상동맥 협착 탐지 주제의 **각각 다른 의료진용 팀 프로젝트 단계**입니다. DUGN은 이후의 통합 CDSS 프로젝트이며, 이때 제 담당은 백엔드였습니다. 최종 DUGN의 Flutter 앱은 환자용 팀 구현 범위입니다. 각 상세 페이지에는 제 구현 범위와 팀 전체 시연 범위, 발표 자료와 확인 가능한 한계를 구분했습니다.
 
 > 발표 자료와 영상은 공유드라이브 링크이므로 계정별 접근 권한이 필요할 수 있습니다. 이 저장소는 개인 포트폴리오 문서이며 팀 전체 소스의 복제본은 아닙니다.
