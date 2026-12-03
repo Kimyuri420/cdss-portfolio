@@ -75,4 +75,6 @@ VENA 상세의 `assets/vena-demo.mp4`는 팀 앱 시연에서 일정·할 일, �
 
 DUGN 메인과 상세에는 팀 시연 원본의 3D 모델 회전과 석회화 표시를 담은 연속 12초 구간(`assets/dugn-demo.mp4`)을 연결했습니다. 뷰어 영역만 잘라내고 음성을 제외했습니다.
 
+DUGN 상세의 환자 앱 시연(`assets/dugn-patient-result.mp4`)은 검사 목록에서 공개된 혈관 CT 결과를 여는 장면입니다. 식별 정보와 음성은 제외했습니다. 환자 본인 여부와 의료진 서명·공개 상태를 확인하는 결과 조회 API를 담당했습니다.
+
 메인의 CT 좌표 정렬과 3D 탭에는 [팀 최종 발표 자료](https://drive.google.com/file/d/1jagyOOrqoHlLhwOtsjSue_Fl1Vzs5IBd/view?usp=drivesdk) 10쪽의 3D 렌더링 결과 화면을 넣었습니다.
