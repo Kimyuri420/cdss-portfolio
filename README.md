@@ -73,4 +73,6 @@ ANGIO XAI 상세에서는 팀 저장소 `yuri` 브랜치의 [React 뷰어 컴포
 
 VENA 상세의 `assets/vena-demo.mp4`는 팀 앱 시연에서 일정·할 일, 음성 메모, 협진 요청 화면을 발췌한 22초 영상입니다. 영상 속 인물과 환자 정보는 가상이며 음성은 제거했습니다.
 
-DUGN에 공개 가능한 MP4를 연결할 때는 `assets/dugn-demo.mp4`에 두고 `data-demo-src`를 홈에서 `./assets/dugn-demo.mp4`, 상세에서 `../../assets/dugn-demo.mp4`로 설정합니다. 영상 경로가 비어 있으면 커버를 표시합니다.
+DUGN 메인과 상세에는 팀 시연의 의료진 CT 영상 검토와 환자 앱 결과 안내를 발췌한 12초 무음 편집본(`assets/dugn-demo.mp4`)을 연결했습니다. 공개본에는 개인을 식별할 수 있는 화면을 포함하지 않았습니다.
+
+메인의 CT 좌표 정렬과 3D 탭에는 [팀 최종 발표 자료](https://drive.google.com/file/d/1jagyOOrqoHlLhwOtsjSue_Fl1Vzs5IBd/view?usp=drivesdk) 10쪽의 3D 렌더링 결과 화면을 넣었습니다.
