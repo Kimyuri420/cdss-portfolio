@@ -101,52 +101,33 @@
         <div class="section-head" data-reveal>
           <p class="eyebrow"><span class="accent-line"></span>DUGN · BACKEND</p>
           <h2 id="work-title">두근에서 맡은 백엔드 개발</h2>
-          <p>검사 기록을 기준으로 원본 영상과 분석 결과를 연결하고, 의료진 뷰어에 3D 데이터를 제공했습니다.</p>
+          <p>원본 영상과 AI 분석 결과를 한 검사 기록에서 찾고, 의료진 뷰어에서 3D로 확인할 수 있게 했습니다.</p>
         </div>
 
-        <div class="case-browser" data-cases data-reveal>
-          <div class="case-tabs" aria-label="DUGN 구현 사례" hidden>
-            <button class="case-tab" type="button" id="tab-imaging" data-case="case-imaging">의료영상·AI 결과 연동</button>
-            <button class="case-tab" type="button" id="tab-alignment" data-case="case-alignment">CT 좌표 정렬과 3D</button>
-          </div>
+        <div class="contribution-grid" data-reveal>
+          <article class="contribution-card" id="case-imaging" aria-labelledby="case-imaging-title">
+            <h3 id="case-imaging-title">의료영상·AI 결과 연동</h3>
+            <p>Orthanc의 DICOM 원본과 RustFS의 분석 결과·3D 파일을 PostgreSQL 검사 기록에 연결해, 의료진 화면에서 같은 검사의 자료를 함께 조회할 수 있게 했습니다.</p>
+            <div class="data-flow" role="group" aria-label="검사 기록과 파일 연결">
+              <div><strong>Orthanc</strong><span>DICOM 원본</span></div>
+              <span class="flow-line" aria-hidden="true"></span>
+              <div><strong>PostgreSQL</strong><span>검사 기록</span></div>
+              <span class="flow-line" aria-hidden="true"></span>
+              <div><strong>RustFS</strong><span>분석 결과·3D</span></div>
+            </div>
+          </article>
 
-          <div class="case-panels">
-            <section class="case-panel" id="case-imaging" aria-labelledby="case-imaging-title">
-              <div class="case-copy">
-                <h3 id="case-imaging-title">원본 영상과 분석 결과를<br>하나의 검사 기록으로</h3>
-                <p>Orthanc의 DICOM 원본과 RustFS의 분석 결과·3D 파일을 PostgreSQL 검사 기록에 연결했습니다. 의료진 화면에서 같은 검사의 자료를 함께 조회할 수 있도록 API를 구현했습니다.</p>
-              </div>
-              <div class="sample" aria-label="의료영상과 분석 결과를 연결하는 구조">
-                <div class="sample-top"><span>검사 기록과 파일 연결</span></div>
-                <div class="data-flow">
-                  <div><strong>Orthanc</strong><span>DICOM 원본</span></div>
-                  <span class="flow-line" aria-hidden="true"></span>
-                  <div><strong>PostgreSQL</strong><span>검사 기록</span></div>
-                  <span class="flow-line" aria-hidden="true"></span>
-                  <div><strong>RustFS</strong><span>분석 결과·3D</span></div>
-                </div>
-                <p class="sample-result"><span>조회 기준</span> 같은 검사의 원본과 결과</p>
-              </div>
-            </section>
-
-            <section class="case-panel" id="case-alignment" aria-labelledby="case-alignment-title">
-              <div class="case-copy">
-                <h3 id="case-alignment-title">CT와 분할 마스크를<br>같은 좌표에 맞춰 3D로</h3>
-                <p>원점·복셀 간격·방향이 다른 분할 마스크를 기준 CT의 격자에 맞췄습니다. 실제 영상 좌표를 반영한 GLB 파일을 생성해 의료진 뷰어에 연결했습니다.</p>
-              </div>
-              <div class="sample" aria-label="CT와 분할 마스크를 정렬해 3D 파일을 만드는 과정">
-                <div class="sample-top"><span>좌표 정렬과 3D 파일 생성</span></div>
-                <div class="data-flow">
-                  <div><strong>기준 CT</strong><span>원점·간격·방향</span></div>
-                  <span class="flow-line" aria-hidden="true"></span>
-                  <div><strong>마스크 정렬</strong><span>기준 격자에 맞춤</span></div>
-                  <span class="flow-line" aria-hidden="true"></span>
-                  <div><strong>GLB 생성</strong><span>3D 뷰어 연동</span></div>
-                </div>
-                <p class="sample-result"><span>검증</span> CT 단면에 마스크를 겹쳐 위치 확인</p>
-              </div>
-            </section>
-          </div>
+          <article class="contribution-card" id="case-alignment" aria-labelledby="case-alignment-title">
+            <h3 id="case-alignment-title">CT 좌표 정렬과 3D 생성</h3>
+            <p>원점·간격·방향이 다른 분할 마스크를 기준 CT 격자에 맞췄습니다. CT 단면에 겹쳐 위치를 확인하고, GLB로 변환해 의료진 뷰어에 연결했습니다.</p>
+            <div class="data-flow" role="group" aria-label="좌표 정렬과 3D 파일 생성">
+              <div><strong>기준 CT</strong><span>원점·간격·방향</span></div>
+              <span class="flow-line" aria-hidden="true"></span>
+              <div><strong>마스크 정렬</strong><span>CT 격자 기준</span></div>
+              <span class="flow-line" aria-hidden="true"></span>
+              <div><strong>GLB 생성</strong><span>3D 뷰어 연동</span></div>
+            </div>
+          </article>
         </div>
       </div>
     </section>

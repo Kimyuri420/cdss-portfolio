@@ -67,53 +67,6 @@
 
   document.querySelectorAll(".app-demo-video").forEach(pauseWhenOffscreen);
 
-  document.querySelectorAll("[data-cases]").forEach((group) => {
-    const tabList = group.querySelector(".case-tabs");
-    const tabs = Array.from(tabList.querySelectorAll("[data-case]"));
-    const panels = tabs.map((tab) => document.getElementById(tab.dataset.case));
-    if (!tabs.length || panels.some((panel) => !panel)) return;
-
-    const narrow = window.matchMedia("(max-width: 47rem)");
-    const syncOrientation = () => tabList.setAttribute("aria-orientation", narrow.matches ? "horizontal" : "vertical");
-    tabList.setAttribute("role", "tablist");
-    syncOrientation();
-    narrow.addEventListener?.("change", syncOrientation);
-
-    const select = (index, moveFocus = false) => {
-      tabs.forEach((tab, i) => {
-        const selected = i === index;
-        tab.setAttribute("aria-selected", String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        panels[i].hidden = !selected;
-      });
-      if (moveFocus) tabs[index].focus();
-    };
-
-    tabs.forEach((tab, i) => {
-      tab.setAttribute("role", "tab");
-      tab.setAttribute("aria-controls", panels[i].id);
-      panels[i].setAttribute("role", "tabpanel");
-      panels[i].setAttribute("aria-labelledby", tab.id);
-      panels[i].tabIndex = 0;
-      tab.addEventListener("click", () => select(i));
-      tab.addEventListener("keydown", (event) => {
-        let next;
-        const prevKey = narrow.matches ? "ArrowLeft" : "ArrowUp";
-        const nextKey = narrow.matches ? "ArrowRight" : "ArrowDown";
-        if (event.key === prevKey) next = (i + tabs.length - 1) % tabs.length;
-        else if (event.key === nextKey) next = (i + 1) % tabs.length;
-        else if (event.key === "Home") next = 0;
-        else if (event.key === "End") next = tabs.length - 1;
-        else return;
-        event.preventDefault();
-        select(next, true);
-      });
-    });
-    select(0);
-    group.classList.add("is-enhanced");
-    tabList.hidden = false;
-  });
-
   const mast = document.getElementById("mast");
   const darkSection = document.querySelector("[data-dark-section]");
   if (mast && darkSection) {
