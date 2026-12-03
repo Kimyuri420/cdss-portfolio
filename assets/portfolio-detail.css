@@ -22,6 +22,7 @@
 .detail-demo-note { font-size: .89rem; }
 .detail-demo-player { width: min(100%, 42rem); margin: 0; }
 .app-demo-video { width: 100%; display: block; aspect-ratio: 432 / 830; border-radius: .65rem; background: #101820; }
+.patient-result-video { height: auto; aspect-ratio: 398 / 606; }
 
 .detail-body { padding-block: clamp(1.9rem, 4vw, 3.25rem); background: var(--white); border-top: 1px solid var(--line); }
 .detail-body h2 { font-size: clamp(1.6rem, 3.2vw, 2.05rem); }
