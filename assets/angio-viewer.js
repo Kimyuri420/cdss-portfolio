@@ -7,6 +7,7 @@
   const tools = Array.from(root.querySelectorAll("button[data-tool]"));
   const { video, image, stage, layer, overlay, boxes, heat, notes, seek } = nodes;
   const sampleUrl = video.src;
+  const sampleName = new URL(sampleUrl).pathname.split("/").pop();
   const svgNS = "http://www.w3.org/2000/svg";
   const number = Number.isFinite;
   const clamp = (value, min, max) => Math.min(max, Math.max(value, min));
@@ -141,7 +142,7 @@
       nodes.findings.append(f.row);
     }
     nodes["result-description"].textContent = isSample
-      ? "예제 영상에 미리 지정한 관심 영역입니다."
+      ? "박스와 히트맵은 뷰어 체험을 위해 지정한 예시입니다."
       : findings.length ? "불러온 결과 파일의 관심 영역입니다." : "영상에 맞는 결과 JSON을 선택하면 표시 영역이 나타납니다.";
     updateControls();
     drawFrame();
@@ -203,7 +204,7 @@
     ++resultId;
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     objectUrl = file ? URL.createObjectURL(file) : null;
-    media = {name: file?.name ?? "angio-sample.mp4", kind, sample: !file, src: objectUrl ?? sampleUrl};
+    media = {name: file?.name ?? sampleName, kind, sample: !file, src: objectUrl ?? sampleUrl};
     drawings = [];
     gesture = null;
     notes.replaceChildren();
@@ -221,9 +222,9 @@
     video.hidden = kind !== "video";
     image.hidden = kind !== "image";
     actions["preview-play"].hidden = kind !== "video";
-    nodes["source-type"].textContent = file ? "로컬 파일" : "가상 시연";
-    nodes["source-name"].textContent = file?.name ?? "관상동맥 조영 예제";
-    video.setAttribute("aria-label", file ? "불러온 영상" : "가상 관상동맥 조영 예제 영상");
+    nodes["source-type"].textContent = file ? "로컬 파일" : "실제 촬영";
+    nodes["source-name"].textContent = file?.name ?? "공개 관상동맥 조영 영상";
+    video.setAttribute("aria-label", file ? "불러온 영상" : "공개된 실제 관상동맥 조영 영상");
     if (kind === "video") {
       image.removeAttribute("src");
       video.src = media.src;

@@ -1,8 +1,0 @@
-{
-  "version": 1,
-  "media": {"name": "angio-sample.mp4", "width": 576, "height": 360},
-  "findings": [
-    {"label": "혈관 갈림 예시", "start": 0, "end": 3.6, "x": 0.50, "y": 0.34, "width": 0.23, "height": 0.26, "heat": true},
-    {"label": "아래쪽 가지 예시", "start": 3.6, "end": 7.2, "x": 0.35, "y": 0.56, "width": 0.25, "height": 0.28, "heat": true}
-  ]
-}

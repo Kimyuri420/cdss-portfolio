@@ -69,7 +69,9 @@ ANGIO XAI의 React 웹과 VENA의 Flutter 앱은 관상동맥 협착 탐지 주�
 
 ### 시연 자료
 
-ANGIO XAI 상세에서는 [팀 프로젝트의 React 뷰어](https://github.com/hyunkyung31/React_DL/blob/yuri/src/Components/Main_viewer.jsx)에 구현한 영상 조작과 주석을 정적 페이지에서 체험할 수 있습니다. `assets/angio-sample.mp4`와 `assets/angio-sample-result.json`은 포트폴리오용 가상 영상과 미리 지정한 표시 데이터이며, AI 추론으로 만든 결과가 아닙니다. MP4·WebM·PNG·JPEG 영상 또는 이미지와 그에 맞는 결과 JSON을 브라우저에서 직접 열 수 있습니다. 파일을 전송하거나 추론 서버를 호출하지 않습니다.
+ANGIO XAI 상세에서는 [팀 프로젝트의 React 뷰어](https://github.com/hyunkyung31/React_DL/blob/yuri/src/Components/Main_viewer.jsx)에 구현한 영상 조작과 주석을 정적 페이지에서 체험할 수 있습니다. 예제 `assets/angio-coronary-example.mp4`는 Separham과 Aliakbarzadeh가 [공개 논문](https://doi.org/10.1186/1752-1947-6-12)에 발표한 실제 관상동맥 조영 영상입니다. [Wikimedia Commons 원본](https://commons.wikimedia.org/wiki/File:Anomalous-left-coronary-artery-from-the-pulmonary-artery-presenting-with-aborted-sudden-death-in-an-1752-1947-6-12-S1.ogv)을 [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) 조건에 따라 발췌하고 여백을 제거해 MP4로 변환했습니다. `assets/angio-coronary-example-result.json`의 좌표는 체험용이며 AI 추론이나 논문의 판독 결과가 아닙니다.
+
+MP4·WebM·PNG·JPEG 영상 또는 이미지와 그에 맞는 결과 JSON을 브라우저에서 직접 열 수 있습니다. 파일을 전송하거나 추론 서버를 호출하지 않습니다.
 
 결과 JSON은 예제와 동일한 `version: 1` 구조를 사용합니다. `media`의 파일명·픽셀 크기가 열린 파일과 일치해야 합니다. `findings`의 `x`, `y`, `width`, `height`는 영상 크기에 대한 0~1 상대 좌표입니다. 동영상의 `start`, `end`는 표시 구간을 가리키는 초 단위 값입니다. `heat`는 히트맵으로 표시할 항목에만 `true`로 지정합니다.
 

@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../assets/portfolio.css">
   <link rel="stylesheet" href="../../assets/portfolio-detail.css">
   <link rel="stylesheet" href="../../assets/angio-viewer.css">
-  <script defer src="../../assets/angio-viewer.js"></script>
+  <script defer src="../../assets/angio-viewer.js?v=coronary"></script>
 </head>
 <body class="detail-page">
   <a class="skip-link" href="#main">본문으로 이동</a>
@@ -47,18 +47,18 @@
         <div class="angio-intro">
           <p class="eyebrow"><span class="accent-line"></span>INTERACTIVE DEMO</p>
           <h2 id="angio-demo-title">관상동맥 영상 뷰어 체험</h2>
-          <p>예제 영상을 재생하면서 표시 영역을 켜고 끄거나, 영상을 확대해 직접 주석을 남겨 보세요.</p>
+          <p>실제 관상동맥 조영 영상을 재생하고, 표시를 켜고 끄거나 영상을 확대해 직접 주석을 남겨 보세요.</p>
         </div>
         <div class="angio-workbench" data-angio-viewer>
           <div class="angio-player" id="angio-player">
             <header class="angio-player-head">
-              <span class="angio-badge" data-role="source-type">가상 시연</span>
-              <strong data-role="source-name">관상동맥 조영 예제</strong>
+              <span class="angio-badge" data-role="source-type">실제 촬영</span>
+              <strong data-role="source-name">공개 관상동맥 조영 영상</strong>
               <button type="button" data-action="fullscreen" hidden>전체화면</button>
             </header>
             <div class="angio-stage" data-role="stage" data-tool="pan" tabindex="0" aria-label="영상 화면. 확대 후 방향키로 위치 이동">
               <div class="angio-media" data-role="layer">
-                <video data-role="video" src="../../assets/angio-sample.mp4" playsinline muted preload="auto" aria-label="가상 관상동맥 조영 예제 영상"></video>
+                <video data-role="video" src="../../assets/angio-coronary-example.mp4" playsinline muted preload="auto" aria-label="공개된 실제 관상동맥 조영 영상"></video>
                 <img data-role="image" alt="불러온 뷰어 이미지" draggable="false" hidden>
                 <svg data-role="overlay" aria-hidden="true" preserveAspectRatio="none">
                   <defs>
@@ -113,19 +113,20 @@
                 <button class="angio-link" type="button" data-action="sample">예제로 돌아가기</button>
               </div>
               <p class="angio-file-types">MP4 · WebM · PNG · JPEG</p>
-              <p class="angio-downloads"><a href="../../assets/angio-sample.mp4" download>예제 영상</a><a data-role="sample-result" href="../../assets/angio-sample-result.json" download>예제 JSON</a></p>
+              <p class="angio-downloads"><a href="../../assets/angio-coronary-example.mp4" download>예제 영상</a><a data-role="sample-result" href="../../assets/angio-coronary-example-result.json" download>예제 JSON</a></p>
+              <p>예제 영상: <a href="https://commons.wikimedia.org/wiki/File:Anomalous-left-coronary-artery-from-the-pulmonary-artery-presenting-with-aborted-sudden-death-in-an-1752-1947-6-12-S1.ogv">Separham &amp; Aliakbarzadeh (2012)</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · 발췌, 여백 제거 및 MP4 변환</p>
               <p data-role="status" class="angio-status" role="status" hidden></p>
             </section>
             <section class="angio-card angio-results" aria-labelledby="angio-results-title">
               <h3 id="angio-results-title">분석 결과 보기</h3>
-              <p data-role="result-description">예제 영상에 미리 지정한 관심 영역입니다.</p>
+              <p data-role="result-description">박스와 히트맵은 뷰어 체험을 위해 지정한 예시입니다.</p>
               <div class="angio-overlays">
                 <label><input type="checkbox" data-role="show-boxes" checked> 박스</label>
                 <label><input type="checkbox" data-role="show-heat" checked> 히트맵</label>
               </div>
-              <label class="angio-opacity">히트맵 강도 <input type="range" min="0" max="100" value="65" data-role="heat-opacity"></label>
+              <label class="angio-opacity">히트맵 강도 <input type="range" min="0" max="100" value="45" data-role="heat-opacity"></label>
               <ul data-role="findings" class="angio-findings" aria-label="표시 구간"></ul>
-              <p class="angio-limit">히트맵은 결과 파일의 지정 영역을 색으로 강조합니다. 새 AI 분석은 실행하지 않습니다.</p>
+              <p class="angio-limit">결과 파일의 좌표를 표시합니다. 이 화면에서 새 AI 분석은 실행하지 않습니다.</p>
             </section>
           </aside>
         </div>
