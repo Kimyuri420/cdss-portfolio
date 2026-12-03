@@ -22,6 +22,25 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   document.querySelectorAll(".demo-video, .app-demo-video").forEach(pauseWhenOffscreen);
 
+  document.querySelectorAll("[data-demo-chapters]").forEach((chapters) => {
+    const video = document.getElementById(chapters.dataset.demoChapters);
+    if (!(video instanceof HTMLVideoElement)) return;
+
+    chapters.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target?.closest?.("[data-demo-start]");
+      if (!link || video.readyState < 1) return;
+      const start = Number(link.dataset.demoStart);
+      if (!Number.isFinite(start) || start < 0 || start >= video.duration) return;
+
+      event.preventDefault();
+      video.currentTime = start;
+      video.scrollIntoView({ block: "center", behavior: "instant" });
+      video.focus({ preventScroll: true });
+      video.play().catch(() => {});
+    });
+  });
+
   document.querySelectorAll("[data-cases]").forEach((group) => {
     const tabList = group.querySelector(".case-tabs");
     const tabs = Array.from(tabList.querySelectorAll("[data-case]"));
