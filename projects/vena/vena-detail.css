@@ -1,0 +1,71 @@
+.vena-demo { background: #f6f4ee; }
+.vena-demo-heading {
+  display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap;
+  gap: .65rem 1.5rem; margin-bottom: clamp(1rem, 2.8vw, 1.65rem);
+}
+.vena-demo-heading > p { max-width: 27rem; color: var(--muted); }
+.vena-demo-layout {
+  display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(1.1rem, 3vw, 2.35rem);
+}
+.vena-video-frame {
+  display: grid; align-content: center; justify-items: center; gap: .65rem;
+  margin: 0; padding: clamp(.85rem, 2vw, 1.4rem);
+  border: 1px solid #40536b; border-radius: .9rem;
+  background: radial-gradient(ellipse at 55% 35%, #253e55, #111a27 74%);
+}
+.vena-video-frame .app-demo-video {
+  width: min(100%, 12.25rem); object-fit: contain; scroll-margin-top: 6rem;
+  border: 1px solid #71829a; border-radius: .65rem; box-shadow: 0 .65rem 1.5rem #09101970;
+}
+.vena-video-frame figcaption { color: #e2e9f2; font-size: .875rem; text-align: center; }
+.vena-chapters { align-self: center; min-width: 0; }
+.vena-chapters h3 { font-size: 1.2rem; }
+.vena-chapters > p { margin-top: .24rem; color: var(--muted); font-size: .94rem; }
+.vena-chapters ul { display: grid; gap: .55rem; list-style: none; padding: 0; margin: .7rem 0 0; }
+.vena-chapter {
+  display: grid; grid-template-columns: 2.9rem minmax(0, 1fr) auto;
+  align-items: center; gap: clamp(.55rem, 1.6vw, 1rem); padding: .44rem .8rem .44rem .48rem;
+  border: 1px solid var(--line); border-radius: .72rem; background: var(--white);
+  text-decoration: none;
+}
+.vena-chapter:hover { border-color: #9c884b; background: #fdf8e8; }
+.vena-chapter img {
+  display: block; width: 100%; height: auto;
+  border-radius: .28rem; background: #e5eaf1;
+}
+.vena-chapter-copy { display: grid; gap: .15rem; }
+.vena-chapter-copy strong { font-size: 1.06rem; line-height: 1.35; }
+.vena-chapter-copy span { color: var(--muted); font-size: .94rem; line-height: 1.48; }
+.vena-chapter time {
+  padding: .22rem .38rem; border-radius: .32rem; background: #eeeae0; color: #443b29;
+  font: 700 .84rem/1.35 var(--mono);
+}
+.vena-scope .detail-highlights { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.vena-flow {
+  flex: 1 1 22rem; min-width: 0; margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem;
+}
+.vena-flow li {
+  display: grid; gap: .18rem; padding: .62rem .38rem;
+  border: 1px solid #52647e; border-radius: .5rem; background: #1b293b; text-align: center;
+}
+.vena-flow strong { color: var(--accent); font-size: .91rem; }
+.vena-flow span { color: var(--navy-muted); font-size: .84rem; line-height: 1.45; }
+
+@media (max-width: 60rem) {
+  .vena-scope .detail-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 47rem) {
+  .vena-demo-layout { grid-template-columns: minmax(0, 1fr); }
+  .vena-demo-heading { align-items: start; }
+  .vena-video-frame .app-demo-video { width: min(100%, 11rem); }
+}
+@media (max-width: 32rem) {
+  .vena-scope .detail-highlights { grid-template-columns: minmax(0, 1fr); }
+  .vena-flow { grid-template-columns: minmax(0, 1fr); }
+  .vena-flow li {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    align-items: center; gap: .35rem; text-align: left; padding-inline: .65rem;
+  }
+}
