@@ -64,49 +64,15 @@ section[id], .stack { scroll-margin-top: 6rem; }
 .eyebrow { display: flex; align-items: center; gap: .55rem; color: var(--muted); font: 700 .79rem/1.4 var(--mono); letter-spacing: .045em; }
 .accent-line { width: 1.3rem; height: 3px; background: #ab8120; flex: 0 0 auto; }
 
-.hero { overflow: clip; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4.1vw, 4rem); padding-block: clamp(4.7rem, 8vw, 7.5rem) clamp(4rem, 7.3vw, 7rem); }
-.hero-copy { position: relative; z-index: 1; }
-.hero h1 { font-size: clamp(2.5rem, 5.1vw, 4.65rem); font-weight: 850; line-height: 1.09; letter-spacing: -.075em; margin-top: 1.1rem; }
+.hero {
+  overflow: clip;
+  background: radial-gradient(ellipse at 85% 15%, #f5db7645 0%, transparent 57%), var(--paper);
+}
+.hero-inner { padding-block: clamp(2.85rem, 5.4vw, 4.6rem); }
+.hero h1 { font-size: clamp(2.1rem, 4.55vw, 3.8rem); font-weight: 850; line-height: 1.09; letter-spacing: -.075em; margin-top: 1.1rem; }
 mark { color: inherit; background: linear-gradient(transparent 67%, var(--accent) 67% 96%, transparent 96%); padding-inline: .04em .1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.hero-intro { max-width: 31rem; margin-top: 1.65rem; font-size: clamp(1.02rem, 1.47vw, 1.17rem); color: var(--muted); font-weight: 510; }
-.collage { position: relative; isolation: isolate; min-height: 29rem; }
-.collage-grid {
-  position: absolute; inset: 1% -5% 8% 0; z-index: -1; border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 50%, #e4e1d7 12%, transparent 70%);
-}
-.collage-grid::after {
-  content: ""; position: absolute; inset: 5% 0; border-radius: 50%;
-  background: radial-gradient(circle, #56636f44 1px, transparent 1.5px) 0 0/17px 17px;
-  mask-image: radial-gradient(ellipse at center, #000 22%, transparent 67%);
-}
-.floating {
-  position: absolute; display: flex; border-radius: 1rem;
-  box-shadow: 0 1.25rem 2.6rem rgba(28, 42, 55, .15), 0 .2rem .65rem rgba(28, 42, 55, .085);
-  animation: settle .58s both;
-}
-.clinic-card { inset: 9% auto auto 10%; width: 75%; display: block; background: #fffffd; padding: .92rem; border: 1px solid #deded8; rotate: -5deg; z-index: 1; }
-.float-head { display: flex; align-items: center; gap: .62rem; padding-bottom: .7rem; }
-.float-head > div, .patient-card > div, .imaging-card > div { display: grid; line-height: 1.45; min-width: 0; }
-.float-head strong, .patient-card strong, .imaging-card strong { font-size: .97rem; }
-.float-head div span, .patient-card div span, .imaging-card div span { font-size: .82rem; color: #4e5d6d; }
-.float-head small { margin-left: auto; padding: .2rem .43rem; border-radius: .3rem; color: #48596c; background: #edf0f4; font: 700 .7rem/1.3 var(--mono); }
-.float-icon { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; flex: 0 0 auto; border-radius: .66rem; background: #e9eef3; color: #375674; }
-.float-icon svg { width: 1.35rem; height: 1.35rem; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
-.clinic-row { display: grid; grid-template-columns: 1.8rem 1fr auto; align-items: center; gap: .4rem; padding: .37rem .6rem; border-radius: .38rem; font-size: .87rem; color: #45556a; }
-.clinic-row b { font: 680 .86rem/1.3 var(--mono); }
-.clinic-row i { width: .42rem; height: .42rem; border-radius: 50%; background: #50765f; }
-.clinic-selected { background: #f8eed1; color: #41391f; font-weight: 730; }
-.clinic-selected i { background: #94742b; }
-.patient-card { inset: 48% 0 auto auto; width: 61%; padding: .85rem; align-items: center; gap: .62rem; background: #fffcf0; border: 1px solid #ebe0b9; rotate: 5deg; z-index: 3; animation-delay: .1s; }
-.patient-card .float-icon { background: #f2d97f; color: #443610; }
-.imaging-card { inset: 63% auto auto 1%; width: 61%; padding: .65rem .75rem; align-items: center; gap: .15rem; color: #f8f7f1; background: #24364e; border: 1px solid #3a526d; rotate: -4deg; z-index: 2; animation-delay: .18s; }
-.imaging-card div span { color: #c1cfdd; }
-.layers-art { width: 4.8rem; height: 4.65rem; flex: 0 0 auto; }
-.collage figcaption { position: absolute; inset: auto 0 1% auto; display: flex; align-items: center; gap: .4rem; font-size: .8rem; color: var(--muted); font-weight: 650; }
-.collage figcaption span { width: .8rem; height: 1px; background: #8a7950; }
-@keyframes settle { from { opacity: .55; translate: 0 .8rem; } to { opacity: 1; translate: 0; } }
-
+.hero-intro { max-width: 36rem; margin-top: 1rem; font-size: clamp(1.02rem, 1.47vw, 1.17rem); color: var(--muted); font-weight: 510; }
+.hero .actions { margin-top: 1.35rem; }
 
 .demo-section { padding-block: clamp(2.65rem, 5.7vw, 4.5rem); background: var(--white); }
 .demo-grid { display: grid; grid-template-columns: minmax(0, .59fr) minmax(0, 1fr); gap: clamp(1.25rem, 5vw, 4rem); align-items: center; }
@@ -242,26 +208,11 @@ mark { color: inherit; background: linear-gradient(transparent 67%, var(--accent
 .revealed { animation: appear .46s both; }
 @keyframes appear { from { opacity: .65; translate: 0 .6rem; } to { opacity: 1; translate: 0; } }
 
-@media (max-width: 62rem) {
-  .hero-grid { gap: 1.2rem; }
-  .collage { min-height: 24.5rem; }
-  .patient-card { width: 68%; }
-  .imaging-card { width: 67%; }
-}
 @media (max-width: 47rem) {
   .shell { width: calc(100% - 2.2rem); }
   .mast-inner { grid-template-columns: 1fr auto; min-height: 3.8rem; gap: .7rem; }
   .nav { gap: .85rem; }
   .nav a { font-size: .86rem; }
-  .hero-grid { display: block; padding-block: 3.35rem 1.85rem; }
-  .hero h1 { font-size: clamp(2.25rem, 8.1vw, 4.25rem); }
-  .hero-intro { margin-top: 1.2rem; }
-  .hero .actions { margin-top: 1.15rem; }
-  .collage { width: min(100%, 28rem); min-height: 21rem; margin: 1.1rem auto 0; }
-  .clinic-card { top: 6%; }
-  .patient-card { top: 48%; width: 65%; }
-  .imaging-card { top: 66%; width: 63%; }
-  .collage figcaption { bottom: 0; }
   .demo-grid { grid-template-columns: 1fr; gap: 1rem; }
   .case-browser { display: block; }
   .case-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .7rem 0; border-right: 0; border-bottom: 1px solid var(--navy-line); gap: .35rem; }
@@ -280,14 +231,6 @@ mark { color: inherit; background: linear-gradient(transparent 67%, var(--accent
   .brand-role { display: none; }
   .brand img { width: 2.1rem; height: 2.1rem; }
   .brand { gap: .42rem; white-space: nowrap; }
-  .hero h1 { font-size: clamp(2rem, 8.9vw, 2.9rem); }
-  .collage { min-height: 19.1rem; }
-  .clinic-card { width: 78%; }
-  .patient-card { width: 70%; padding: .62rem; }
-  .imaging-card { width: 68%; top: 67%; }
-  .layers-art { width: 3.7rem; height: 3.65rem; }
-  .float-head strong, .patient-card strong, .imaging-card strong { font-size: .9rem; }
-  .float-head div span, .patient-card div span, .imaging-card div span { font-size: .77rem; }
   .project-grid { grid-template-columns: 1fr; }
   .stack-list { grid-template-columns: 1fr; }
   .footer-inner { flex-wrap: wrap; }

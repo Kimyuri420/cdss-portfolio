@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f1eee7">
   <meta name="description" content="김유리의 백엔드 개발 포트폴리오. 심혈관 진료 지원 시스템 DUGN과 의료진 웹·모바일 프로젝트에서 맡은 역할을 소개합니다.">
   <title>김유리 | 백엔드 개발 포트폴리오</title>
-  <link rel="stylesheet" href="./assets/portfolio.css">
+  <link rel="stylesheet" href="./assets/portfolio.css?v=home-hero">
   <script defer src="./assets/portfolio.js"></script>
 </head>
 <body id="top">
@@ -29,45 +29,15 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="shell hero-grid">
+      <div class="shell hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="accent-line"></span>BACKEND DEVELOPER · MEDICAL IT</p>
-          <h1 id="hero-title">의료 데이터가<br><mark>필요한 곳에 닿도록.</mark></h1>
-          <p class="hero-intro">백엔드 개발자 김유리입니다. 의료영상과 분석 데이터를 연결하고, 의료진 웹과 환자 앱에서 필요한 정보를 조회할 수 있도록 API를 구현했습니다.</p>
+          <p class="eyebrow"><span class="accent-line"></span>BACKEND DEVELOPER</p>
+          <h1 id="hero-title">백엔드 개발자 <mark>김유리</mark></h1>
+          <p class="hero-intro">Django와 PostgreSQL로 서비스 API를 개발했습니다. 예약 충돌을 검사하고, 사용자 권한에 따라 조회할 수 있는 데이터의 범위를 나눴습니다.</p>
           <div class="actions">
             <a class="button button-ink" href="#projects">프로젝트 보기</a>
           </div>
         </div>
-
-        <figure class="collage" aria-labelledby="collage-label">
-          <div class="collage-grid" aria-hidden="true"></div>
-          <div class="floating clinic-card" aria-hidden="true">
-            <div class="float-head">
-              <span class="float-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M9 21h6m-3-3v3M6 13h3l2-4 2 5 2-3h3"/></svg></span>
-              <div><strong>의료진 웹</strong><span>영상과 분석 결과 검토</span></div>
-              <small>DUGN</small>
-            </div>
-            <div class="clinic-row"><b>01</b><span>의료영상 확인</span><i></i></div>
-            <div class="clinic-row clinic-selected"><b>02</b><span>분석 결과 조회</span><i></i></div>
-            <div class="clinic-row"><b>03</b><span>최종 결과 작성</span><i></i></div>
-          </div>
-
-          <div class="floating patient-card" aria-hidden="true">
-            <span class="float-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-4 5h2"/></svg></span>
-            <div><strong>환자 앱</strong><span>검사 결과 확인</span></div>
-          </div>
-
-          <div class="floating imaging-card" aria-hidden="true">
-            <svg class="layers-art" viewBox="0 0 100 80" fill="none">
-              <path d="M10 53 50 34 90 53 50 72Z" fill="#283a51" stroke="#a6b8ca"/>
-              <path d="M10 40 50 21 90 40 50 59Z" fill="#334961" stroke="#a6b8ca"/>
-              <path d="M10 27 50 8 90 27 50 46Z" fill="#415b74" stroke="#a6b8ca"/>
-              <path d="m33 25 13-7 20 4 5 8-18 8-20-7Z" fill="#f3d978" fill-opacity=".27" stroke="#f3d978" stroke-width="2"/>
-            </svg>
-            <div><strong>CT · 분할 마스크</strong><span>좌표 정렬과 3D 데이터</span></div>
-          </div>
-          <figcaption id="collage-label"><span></span>DUGN 백엔드 구현 예시</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -98,7 +68,7 @@
       <div class="shell">
         <div class="section-head" data-reveal>
           <p class="eyebrow"><span class="accent-line"></span>DUGN · BACKEND</p>
-          <h2 id="work-title">두근에서 맡은 백엔드 개발</h2>
+          <h2 id="work-title">DUGN 백엔드 전체 설계·개발</h2>
           <p>검사 기록을 기준으로 원본 영상과 분석 결과를 연결하고, 의료진 뷰어에 3D 데이터를 제공했습니다.</p>
         </div>
 
