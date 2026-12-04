@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f1eee7">
   <meta name="description" content="김유리의 백엔드 개발 포트폴리오. 심혈관 진료 지원 시스템 DUGN과 의료진 웹·모바일 프로젝트에서 맡은 역할을 소개합니다.">
   <title>김유리 | 백엔드 개발 포트폴리오</title>
-  <link rel="stylesheet" href="./assets/portfolio.css?v=home-hero">
-  <script defer src="./assets/portfolio.js"></script>
+  <link rel="stylesheet" href="./assets/portfolio.css?v=dugn-home">
+  <script defer src="./assets/portfolio.js?v=dugn-home"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">본문으로 이동</a>
@@ -20,8 +20,7 @@
         <span>김유리<span class="brand-role">BACKEND DEVELOPER</span></span>
       </button>
       <nav aria-label="주 메뉴" class="nav">
-        <a href="#demo">시연 영상</a>
-        <a href="#work">구현 사례</a>
+        <a href="#work">DUGN 시연·구현</a>
         <a href="#projects">프로젝트</a>
       </nav>
     </div>
@@ -41,89 +40,77 @@
       </div>
     </section>
 
-    <section class="demo-section" id="demo" aria-labelledby="demo-title">
-      <div class="shell demo-grid" data-reveal>
-        <div class="demo-copy">
-          <p class="eyebrow"><span class="accent-line"></span>DUGN · DEMO</p>
-          <h2 id="demo-title">의료진 웹의<br>심장·혈관 3D 시연</h2>
-          <p>팀은 심혈관 위험도, 관상동맥 조영영상의 협착 분석, CT의 석회화 분석을 한 진료 흐름으로 연결했습니다.</p>
-          <ol class="demo-flow" role="list">
-            <li><span class="demo-step" aria-hidden="true">01</span><div><strong>3D 모델 회전</strong><p>심장과 혈관 구조를 여러 각도에서 봅니다.</p></div></li>
-            <li><span class="demo-step" aria-hidden="true">02</span><div><strong>석회화만 표시</strong><p>분할 결과에서 석회화 위치를 따로 확인합니다.</p></div></li>
-          </ol>
-          <a class="underlink" href="./projects/dugn/index.html">DUGN 상세 보기 <span aria-hidden="true">→</span></a>
-        </div>
-        <figure class="demo-player" aria-labelledby="demo-caption">
-          <div class="demo-player-bar"><strong>DUGN <span>· 팀 시연</span></strong><span>WEB / 3D</span></div>
-          <div class="demo-screen">
-            <video class="demo-video" aria-label="DUGN 의료진 웹 3D 뷰어 시연 영상" poster="./assets/dugn-demo-cover.svg"
-              src="./assets/dugn-demo.mp4?v=3d" width="848" height="432" controls playsinline preload="metadata"></video>
-          </div>
-          <figcaption id="demo-caption"><span>3D 모델 회전 · 석회화 보기</span><span>12초 · 무음</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
     <section class="work dark-section" id="work" aria-labelledby="work-title" data-dark-section>
       <div class="shell">
         <div class="section-head" data-reveal>
-          <p class="eyebrow"><span class="accent-line"></span>DUGN · BACKEND</p>
+          <p class="eyebrow"><span class="accent-line"></span>대표 프로젝트</p>
           <h2 id="work-title">DUGN 백엔드 전체 설계·개발</h2>
-          <p>검사 기록을 기준으로 원본 영상과 분석 결과를 연결하고, 의료진 뷰어에 3D 데이터를 제공했습니다.</p>
+          <p>심혈관 진료 지원 시스템의 백엔드를 전담했습니다. 원본 의료영상과 AI 분석 결과를 같은 검사 기록에 연결하고, 의료진 뷰어에 3D 데이터를 제공했습니다.</p>
         </div>
 
-        <div class="case-browser" data-cases data-reveal>
-          <div class="case-tabs" aria-label="DUGN 구현 사례" hidden>
-            <button class="case-tab" type="button" id="tab-imaging" data-case="case-imaging">의료영상·AI 결과 연동</button>
-            <button class="case-tab" type="button" id="tab-alignment" data-case="case-alignment">CT 좌표 정렬과 3D</button>
+        <div class="dugn-grid">
+          <div id="demo">
+            <h3 class="dugn-subtitle" id="demo-title">의료진 웹 3D 시연</h3>
+            <figure class="demo-player" aria-labelledby="demo-title" aria-describedby="demo-caption">
+              <div class="demo-screen">
+                <video class="demo-video" aria-label="DUGN 의료진 웹 3D 뷰어 시연 영상" poster="./assets/dugn-demo-cover.svg"
+                  src="./assets/dugn-demo.mp4?v=3d" width="848" height="432" controls playsinline preload="metadata"></video>
+              </div>
+              <figcaption id="demo-caption"><span>3D 모델 회전 · 석회화 보기</span><span>팀 시연 · 12초 · 무음</span></figcaption>
+            </figure>
           </div>
 
-          <div class="case-panels">
-            <section class="case-panel" id="case-imaging" aria-labelledby="case-imaging-title">
-              <div class="case-copy">
-                <h3 id="case-imaging-title">원본 영상과 분석 결과를<br>하나의 검사 기록으로</h3>
-                <p>Orthanc의 DICOM 원본과 RustFS의 분석 결과·3D 파일을 PostgreSQL 검사 기록에 연결했습니다. 의료진 화면에서 같은 검사의 자료를 함께 조회할 수 있도록 API를 구현했습니다.</p>
-              </div>
-              <div class="sample" aria-label="의료영상과 분석 결과를 연결하는 구조">
-                <div class="sample-top"><span>검사 기록과 파일 연결</span></div>
-                <div class="data-flow">
-                  <div><strong>Orthanc</strong><span>DICOM 원본</span></div>
-                  <span class="flow-line" aria-hidden="true"></span>
-                  <div><strong>PostgreSQL</strong><span>검사 기록</span></div>
-                  <span class="flow-line" aria-hidden="true"></span>
-                  <div><strong>RustFS</strong><span>분석 결과·3D</span></div>
-                </div>
-                <p class="sample-result"><span>조회 기준</span> 같은 검사의 원본과 결과</p>
-              </div>
-            </section>
+          <div class="case-browser" data-cases>
+            <h3 class="dugn-subtitle">구현 사례</h3>
+            <div class="case-tabs" aria-label="DUGN 구현 사례" hidden>
+              <button class="case-tab" type="button" id="tab-imaging" data-case="case-imaging">의료영상·AI 결과 연동</button>
+              <button class="case-tab" type="button" id="tab-alignment" data-case="case-alignment">CT 좌표 정렬과 3D</button>
+            </div>
 
-            <section class="case-panel" id="case-alignment" aria-labelledby="case-alignment-title">
-              <div class="case-copy">
-                <h3 id="case-alignment-title">CT와 분할 마스크를<br>같은 좌표에 맞춰 3D로</h3>
-                <p>원점·복셀 간격·방향이 다른 분할 마스크를 기준 CT의 격자에 맞췄습니다. 실제 영상 좌표를 반영한 GLB 파일을 생성해 의료진 뷰어에 연결했습니다.</p>
-              </div>
-              <div class="sample" aria-label="CT와 분할 마스크를 정렬해 3D 파일을 만드는 과정">
-                <div class="sample-top"><span>좌표 정렬과 3D 파일 생성</span></div>
-                <div class="data-flow">
-                  <div><strong>기준 CT</strong><span>원점·간격·방향</span></div>
-                  <span class="flow-line" aria-hidden="true"></span>
-                  <div><strong>마스크 정렬</strong><span>기준 격자에 맞춤</span></div>
-                  <span class="flow-line" aria-hidden="true"></span>
-                  <div><strong>GLB 생성</strong><span>3D 뷰어 연동</span></div>
+            <div class="case-panels">
+              <section class="case-panel" id="case-imaging" aria-labelledby="case-imaging-title">
+                <div class="case-copy">
+                  <h4 id="case-imaging-title">원본 영상과 분석 결과를 같은 검사 기록으로</h4>
+                  <p>Orthanc의 DICOM 원본과 RustFS의 분석 결과·3D 파일을 PostgreSQL 검사 기록에 연결했습니다. 의료진이 한 화면에서 같은 검사의 자료를 함께 조회하도록 API를 구현했습니다.</p>
                 </div>
-                <p class="sample-result"><span>검증</span> CT 단면에 마스크를 겹쳐 위치 확인</p>
-                <figure class="sample-render">
-                  <img src="./assets/dugn-3d-result.webp" width="163" height="156" alt="심장, 대동맥, 관상동맥과 석회화 위치를 함께 표시한 DUGN 3D 결과" loading="lazy">
-                  <figcaption>
-                    <strong>실제 3D 렌더링 결과</strong>
-                    <p>혈관 구조와 석회화 위치를 한 화면에서 확인할 수 있습니다.</p>
-                    <a href="https://drive.google.com/file/d/1jagyOOrqoHlLhwOtsjSue_Fl1Vzs5IBd/view?usp=drivesdk">팀 최종 발표 자료 · 10쪽</a>
-                  </figcaption>
-                </figure>
-              </div>
-            </section>
+                <div class="sample" aria-label="의료영상과 분석 결과를 연결하는 구조">
+                  <div class="data-flow">
+                    <div><strong>Orthanc</strong><span>DICOM 원본</span></div>
+                    <span class="flow-line" aria-hidden="true"></span>
+                    <div><strong>PostgreSQL</strong><span>검사 기록</span></div>
+                    <span class="flow-line" aria-hidden="true"></span>
+                    <div><strong>RustFS</strong><span>분석 결과·3D</span></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="case-panel" id="case-alignment" aria-labelledby="case-alignment-title">
+                <div class="case-copy">
+                  <h4 id="case-alignment-title">CT와 분할 마스크를 같은 좌표에 맞춰 3D로</h4>
+                  <p>원점·복셀 간격·방향이 다른 분할 마스크를 기준 CT의 격자에 맞췄습니다. CT 단면에 마스크를 겹쳐 위치를 확인한 뒤, 실제 영상 좌표를 반영한 GLB 파일을 생성해 의료진 뷰어에 연결했습니다.</p>
+                </div>
+                <div class="sample" aria-label="CT와 분할 마스크를 정렬해 3D 파일을 만드는 과정">
+                  <div class="data-flow">
+                    <div><strong>기준 CT</strong><span>원점·간격·방향</span></div>
+                    <span class="flow-line" aria-hidden="true"></span>
+                    <div><strong>마스크 정렬</strong><span>기준 격자에 맞춤</span></div>
+                    <span class="flow-line" aria-hidden="true"></span>
+                    <div><strong>GLB 생성</strong><span>3D 뷰어 연동</span></div>
+                  </div>
+                  <figure class="sample-render">
+                    <img src="./assets/dugn-3d-result.webp" width="163" height="156" alt="심장, 대동맥, 관상동맥과 석회화 위치를 함께 표시한 DUGN 3D 결과" loading="lazy">
+                    <figcaption>
+                      <strong>실제 3D 렌더링 결과</strong>
+                      <p>혈관 구조와 석회화 위치를 한 화면에서 확인할 수 있습니다.</p>
+                      <a href="https://drive.google.com/file/d/1jagyOOrqoHlLhwOtsjSue_Fl1Vzs5IBd/view?usp=drivesdk">팀 최종 발표 자료 · 10쪽</a>
+                    </figcaption>
+                  </figure>
+                </div>
+              </section>
+            </div>
           </div>
         </div>
+        <a class="underlink dugn-detail-link" href="./projects/dugn/index.html">DUGN 상세 보기</a>
       </div>
     </section>
 

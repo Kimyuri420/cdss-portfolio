@@ -47,11 +47,8 @@
     const panels = tabs.map((tab) => document.getElementById(tab.dataset.case));
     if (!tabs.length || panels.some((panel) => !panel)) return;
 
-    const narrow = window.matchMedia("(max-width: 47rem)");
-    const syncOrientation = () => tabList.setAttribute("aria-orientation", narrow.matches ? "horizontal" : "vertical");
     tabList.setAttribute("role", "tablist");
-    syncOrientation();
-    narrow.addEventListener?.("change", syncOrientation);
+    tabList.setAttribute("aria-orientation", "horizontal");
 
     const select = (index, moveFocus = false) => {
       tabs.forEach((tab, i) => {
@@ -72,10 +69,8 @@
       tab.addEventListener("click", () => select(i));
       tab.addEventListener("keydown", (event) => {
         let next;
-        const prevKey = narrow.matches ? "ArrowLeft" : "ArrowUp";
-        const nextKey = narrow.matches ? "ArrowRight" : "ArrowDown";
-        if (event.key === prevKey) next = (i + tabs.length - 1) % tabs.length;
-        else if (event.key === nextKey) next = (i + 1) % tabs.length;
+        if (event.key === "ArrowLeft") next = (i + tabs.length - 1) % tabs.length;
+        else if (event.key === "ArrowRight") next = (i + 1) % tabs.length;
         else if (event.key === "Home") next = 0;
         else if (event.key === "End") next = tabs.length - 1;
         else return;
