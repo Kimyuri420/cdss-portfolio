@@ -8,6 +8,7 @@
   <title>VENA | 김유리 백엔드 개발 포트폴리오</title>
   <link rel="stylesheet" href="../../assets/portfolio.css">
   <link rel="stylesheet" href="../../assets/portfolio-detail.css">
+  <link rel="stylesheet" href="./vena-detail.css">
   <script defer src="../../assets/portfolio.js"></script>
 </head>
 <body class="detail-page">
@@ -34,52 +35,82 @@
           <p class="detail-lead">의료진이 한 앱에서 환자 정보를 조회하고, 협진과 진료 일정을 관리할 수 있도록 만든 프로젝트입니다.</p>
         </div>
         <dl class="detail-facts">
-          <div><dt>내 역할</dt><dd>Flutter 의료진 앱 업무 화면 · API 연동</dd></div>
+          <div><dt>내 역할</dt><dd>의료진 Flutter 앱 화면 구현 · REST API 연동</dd></div>
           <div><dt>팀·기간</dt><dd>4인 팀 · 개인 개발 1주</dd></div>
           <div><dt>사용 기술</dt><dd>Flutter · Dart · REST API · Provider</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="detail-demo" aria-labelledby="detail-demo-title">
-      <div class="shell detail-demo-grid detail-demo-grid-portrait">
-        <div class="detail-demo-copy">
-          <p class="eyebrow"><span class="accent-line"></span>TEAM DEMO · 22초</p>
-          <h2 id="detail-demo-title">의료진 앱 시연</h2>
-          <p>팀 시연에서 제가 맡은 일정·할 일, 음성 메모, 협진 요청 화면을 발췌했습니다.</p>
-          <p class="detail-demo-note">영상 속 인물과 환자 정보는 가상입니다.</p>
+    <section class="detail-demo vena-demo" aria-labelledby="detail-demo-title">
+      <div class="shell">
+        <div class="vena-demo-heading">
+          <div class="detail-demo-copy">
+            <p class="eyebrow"><span class="accent-line"></span>TEAM DEMO · 22초</p>
+            <h2 id="detail-demo-title">의료진 앱 시연</h2>
+          </div>
+          <p>팀 시연에서 제가 구현한 화면을 골랐습니다. 영상 속 환자 정보는 가상입니다.</p>
         </div>
-        <video class="app-demo-video" src="../../assets/vena-demo.mp4?v=2" poster="../../assets/vena-demo-poster.jpg"
-          aria-label="VENA 의료진 앱 시연: 캘린더, 음성 메모, 협진 요청" controls playsinline preload="metadata"></video>
+        <div class="vena-demo-layout">
+          <figure class="vena-video-frame">
+            <video class="app-demo-video" id="vena-demo-video" src="../../assets/vena-demo.mp4?v=2"
+              poster="../../assets/vena-demo-poster.jpg"
+              aria-label="VENA 의료진 앱 시연: 캘린더, 음성 메모, 협진 요청" controls playsinline preload="metadata"></video>
+            <figcaption>VENA 의료진 앱 · 팀 시연 발췌</figcaption>
+          </figure>
+
+          <div class="vena-chapters" data-demo-chapters="vena-demo-video" aria-labelledby="vena-chapters-title">
+            <h3 id="vena-chapters-title">시연 구간</h3>
+            <p>각 화면을 선택하면 해당 장면부터 재생됩니다.</p>
+            <ul role="list">
+              <li>
+                <a class="vena-chapter" href="#vena-demo-video" data-demo-start="0">
+                  <img src="../../assets/vena-calendar-frame.webp" width="432" height="830" alt="">
+                  <span class="vena-chapter-copy"><strong>일정·할 일</strong><span>캘린더에서 날짜별 일정과 할 일을 확인합니다.</span></span>
+                  <time datetime="PT0S">00:00</time>
+                </a>
+              </li>
+              <li>
+                <a class="vena-chapter" href="#vena-demo-video" data-demo-start="5">
+                  <img src="../../assets/vena-memo-frame.webp" width="432" height="830" alt="">
+                  <span class="vena-chapter-copy"><strong>음성 메모</strong><span>환자 메모 화면에서 음성을 녹음합니다.</span></span>
+                  <time datetime="PT5S">00:05</time>
+                </a>
+              </li>
+              <li>
+                <a class="vena-chapter" href="#vena-demo-video" data-demo-start="14">
+                  <img src="../../assets/vena-consultation-frame.webp" width="432" height="830" alt="">
+                  <span class="vena-chapter-copy"><strong>협진 요청</strong><span>의료진을 선택하고 협진 요청을 작성합니다.</span></span>
+                  <time datetime="PT14S">00:14</time>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="detail-body" aria-labelledby="scope-title">
+    <section class="detail-body vena-scope" aria-labelledby="scope-title">
       <div class="shell">
         <h2 id="scope-title">제가 맡은 구현</h2>
         <ul class="detail-highlights" role="list">
-          <li><h3>환자 조회</h3><p>환자 검색과 상세 정보 조회를 의료진 대시보드에 연결했습니다.</p></li>
-          <li><h3>채팅과 협진</h3><p>의료진 간 채팅과 협진 요청·답변 상태를 볼 수 있는 화면을 구현했습니다.</p></li>
-          <li><h3>일정과 메모</h3><p>캘린더, 할 일, 텍스트·음성 메모를 앱에서 관리할 수 있게 했습니다.</p></li>
+          <li><h3>환자 조회</h3><p>환자 목록과 상세 정보를 API로 조회해 Flutter 데이터 모델로 변환하고 대시보드에 연결했습니다.</p></li>
+          <li><h3>채팅과 협진</h3><p>채팅 읽음 상태와 협진 요청·답변 상태를 화면에 표시했습니다.</p></li>
+          <li><h3>일정과 할 일</h3><p>캘린더에서 날짜별 일정과 할 일을 확인하고, 할 일의 완료 상태를 바꾸도록 했습니다.</p></li>
+          <li><h3>텍스트·음성 메모</h3><p>환자별 메모를 남길 수 있게 했습니다. 음성 녹음은 미리 듣고 파일로 업로드할 수 있습니다.</p></li>
         </ul>
         <aside class="detail-spotlight" aria-labelledby="spotlight-title">
           <div>
             <p class="eyebrow">PROBLEM SOLVING</p>
-            <h3 id="spotlight-title">협진 답변 상태를 목록에서 바로 확인</h3>
-            <p class="detail-context">받은 협진 요청 중 미확인 건과 답변 완료 건을 구분해야 했습니다. 진행 상태를 화면에 표시하고, 답변 등록 후 서버가 반환한 상태를 목록에 반영했습니다.</p>
+            <h3 id="spotlight-title">협진에 답변하면 목록도 함께 갱신</h3>
+            <p class="detail-context">답변을 등록한 뒤 서버가 반환한 상태를 Provider에 반영했습니다. 상세 화면에서 목록으로 돌아왔을 때도 답변 완료 여부를 바로 확인할 수 있습니다.</p>
           </div>
+          <ol class="vena-flow" role="list" aria-label="협진 상태 갱신 흐름">
+            <li><strong>답변 등록</strong><span>협진 상세 화면</span></li>
+            <li><strong>상태 반영</strong><span>API 응답 · Provider</span></li>
+            <li><strong>화면 갱신</strong><span>협진 목록과 상세</span></li>
+          </ol>
         </aside>
-        <section class="detail-examples" aria-labelledby="detail-resources">
-          <h2 id="detail-resources">구현 상세</h2>
-          <details class="detail-example" name="vena-examples">
-            <summary>화면과 데이터 연결 <span class="example-indicator" aria-hidden="true"></span></summary>
-            <dl class="example-panel example-facts">
-              <div><dt>환자 조회</dt><dd>REST API로 환자 목록과 상세 정보를 조회했습니다. 응답을 Flutter 데이터 모델로 변환해 대시보드와 상세 화면에서 사용할 수 있게 했습니다.</dd></div>
-              <div><dt>협진·메시지</dt><dd>협진 요청과 답변을 서로 다른 상태로 표시했습니다. 답변이 저장되면 API 응답을 바탕으로 Provider 상태를 갱신해 상세 화면과 목록에 같은 상태가 보이게 했습니다.</dd></div>
-              <div><dt>일정·기록</dt><dd>날짜별 일정과 할 일을 한 화면에 배치했습니다. 환자 관련 기록은 텍스트 메모와 음성 메모 중 선택해 남길 수 있도록 화면을 구성했습니다.</dd></div>
-            </dl>
-          </details>
-        </section>
       </div>
     </section>
   </main>
