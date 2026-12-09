@@ -26,7 +26,7 @@ Backend API, 비동기 Worker, AI Service 및
 | Docker | 서비스별 실행 환경 구성 |
 | Docker Compose | 다중 컨테이너 서비스 구성 |
 | Caddy | Reverse Proxy |
-| Google Cloud VM | 프로젝트 서버 실행 환경 |
+| GCP Compute Engine | 프로젝트 서버 및 AI 분석 실행 환경 |
 
 ---
 
@@ -364,56 +364,14 @@ Volume을 통한 데이터 지속성과
 
 ## 4.9 Cloud Infrastructure & Troubleshooting
 
-### GCP VM Memory Bottleneck
+### GCP VM Analysis Environment
 
-프로젝트 실행 환경으로
-Google Cloud Platform의 VM을 활용했습니다.
+GCP Compute Engine VM에서 프로젝트를 운영했습니다.
+기존 VM의 메모리와 디스크 용량을 확장했고, 서울 리전에 NVIDIA GPU를
+사용할 수 있는 분석 서버 환경을 새로 구성했습니다.
 
-초기에는 4GB 메모리 환경에서
-여러 서비스와 의료영상 처리 작업을 실행하면서
-서비스 응답 및 작업 처리 지연을 경험했습니다.
-
-<details>
-<summary><strong>Troubleshooting — VM 메모리 자원 부족 대응</strong></summary>
-
-### Problem
-
-Backend, 데이터 저장소, AI 관련 서비스 및
-의료영상 처리 작업을 실행하는 과정에서
-전체적인 처리 속도가 저하되었습니다.
-
-### Investigation
-
-애플리케이션 코드뿐 아니라
-서버의 실행 환경과 자원 용량도
-처리 속도에 영향을 줄 수 있다고 판단했습니다.
-
-특히 여러 서비스가 동일한 VM의
-메모리 자원을 공유하는 환경에서
-초기 4GB 메모리 용량의 제약을 확인했습니다.
-
-### Resolution
-
-GCP VM의 메모리 사양을 상향하여
-서비스 실행에 필요한 자원을 확보했습니다.
-
-### Outcome
-
-VM 사양 변경 이후
-프로젝트 실행 환경의 처리 지연이 완화되었습니다.
-
-### Engineering Takeaway
-
-서비스 성능 문제를 분석할 때
-애플리케이션 로직뿐 아니라
-서버 자원과 실행 환경을 함께 고려해야 한다는
-점을 경험했습니다.
-
-> 별도의 부하 테스트나 정량적인 성능 측정은
-> 수행하지 않았으므로 개선율 및 처리량 수치는
-> 기재하지 않습니다.
-
-</details>
+- [조사와 대응 과정](./troubleshooting.md#case-04-gcp-vm-analysis-delay)
+- [프로젝트 진행 당시 확인한 분석 시간 비교](https://kimyuri420.github.io/cdss-portfolio/projects/dugn/index.html#gcp-performance)
 
 ---
 

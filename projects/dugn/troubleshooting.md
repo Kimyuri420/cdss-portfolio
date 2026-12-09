@@ -20,7 +20,7 @@
 | 01 | CT와 Mask의 공간 좌표 정합성 | Resampling 및 물리적 좌표 변환 | Medical Data |
 | 02 | 의료진 일정 변경과 기존 예약 충돌 | Transaction, Row Lock, 충돌 검사 | Data Integrity |
 | 03 | 환자 검사 결과 공개 조건 관리 | 서명 및 공개 상태 기반 접근 제어 | Access Control |
-| 04 | GCP VM 실행 환경의 처리 지연 | VM 메모리 사양 상향 | Infrastructure |
+| 04 | GCP VM에서 AI 분석 결과 확인 지연 | VM 자원 확장 및 분석 서버 환경 신규 구성 | Infrastructure |
 
 ---
 
@@ -390,78 +390,54 @@ Backend를 통해 접근 조건을 검사한 후
 
 ---
 
-## CASE 04. GCP VM Memory Bottleneck
+## CASE 04. GCP VM Analysis Delay
 
 `Google Cloud` `Infrastructure` `Resource Management`
 
 ### 클라우드 VM 실행 환경의 처리 지연
 
-여러 서비스와 의료영상 처리 작업을
-동일한 VM 환경에서 실행하는 과정에서
-처리 속도 저하를 경험했습니다.
+GCP Compute Engine VM에서 심혈관 AI 분석을 실행할 때
+결과를 확인하기까지 대기 시간이 길었습니다.
 
 <details>
 <summary><strong>View Troubleshooting Details</strong></summary>
 
 ### Problem
 
-초기 4GB 메모리의 GCP VM 환경에서
-Backend, 데이터 저장소 및
-AI 관련 서비스를 실행하는 과정에서
-전체적인 처리 지연이 발생했습니다.
+심혈관 AI 분석이 실행되는 동안 의료진 화면에서
+분석 결과를 확인하기까지 기다려야 했습니다.
 
 ### Investigation
 
-처리 속도 저하의 원인을
-애플리케이션 코드에만 한정하지 않고
-서버 실행 환경과 자원 용량도
-함께 고려했습니다.
-
-의료영상 처리 및 여러 서비스가
-동일한 VM의 자원을 공유하는 상황에서
-메모리 용량의 제약에 주목했습니다.
-
-### Root Cause
-
-초기 VM의 메모리 용량은
-여러 서비스와 의료영상 처리 작업을
-함께 실행하는 환경에서 제약이 있었습니다.
-
-다만 별도의 자원 사용량 프로파일링이나
-부하 테스트를 수행하지 않았으므로,
-메모리 외의 다른 병목 가능성까지
-배제한 것은 아닙니다.
+애플리케이션 실행과 분석 작업에 필요한
+기존 VM의 자원 구성을 검토했습니다.
+여러 변경을 함께 적용했으므로 각 자원이 처리 시간에 미치는 영향은
+따로 확인하지 않았습니다.
 
 ### Resolution
 
-GCP VM의 메모리 사양을 상향하여
-프로젝트 실행에 필요한 자원을
-추가로 확보했습니다.
+기존 VM의 메모리를 증설하고 디스크 용량을 추가했습니다.
+서울 리전에 NVIDIA GPU를 사용할 수 있는 분석 서버 환경을 신규 구성했습니다.
 
 ```mermaid
 flowchart LR
-    A["초기 VM - 4GB"]
-    A --> B["다중 서비스 실행"]
-    B --> C["처리 지연 발생"]
-    C --> D["VM 메모리 사양 상향"]
-    D --> E["처리 지연 완화"]
+    A["AI 분석 대기"]
+    A --> B["VM 자원 구성 검토"]
+    B --> C["기존 VM 메모리·디스크 확장"]
+    B --> D["서울 리전 분석 서버 신규 구성"]
 
     classDef process fill:#F6F3E7,color:#14234A,stroke:#516AC8
     classDef result fill:#14234A,color:#ffffff,stroke:#516AC8
 
-    class A,B,C,D process
-    class E result
+    class A,B process
+    class C,D result
 ```
 
 ### Outcome
 
-VM 사양 변경 이후
-프로젝트 실행 과정에서 발생하던
-처리 지연이 완화되었습니다.
-
-정량적인 응답 시간, 처리량,
-메모리 사용량 개선 수치는
-별도로 측정하지 않았습니다.
+실행 환경을 변경한 뒤 프로젝트에서 확인한 분석 소요 시간이 줄었습니다.
+[전후 시간과 측정 범위는 DUGN 상세 페이지](https://kimyuri420.github.io/cdss-portfolio/projects/dugn/index.html#gcp-performance)에 정리했습니다.
+정식 벤치마크 결과나 자원별 효과를 의미하지 않습니다.
 
 ### Engineering Takeaway
 
