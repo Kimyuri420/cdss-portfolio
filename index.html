@@ -184,19 +184,17 @@
           </article>
 
           <article class="project-card" data-reveal id="siteflow">
-            <div class="project-art" style="background:#101c30" aria-hidden="true">
-              <span class="art-label" style="color:#c5deff">SITEFLOW · IoT</span>
-              <svg viewBox="0 0 310 116" fill="none">
-                <path d="M35 35H275M35 63H275M35 91H275M95 22V100M155 22V100M215 22V100" stroke="#344760"/>
-                <path d="M35 88L75 84L115 74L155 56L195 35L235 35L275 59" stroke="#68afff" stroke-width="3"/>
-                <path d="M35 90L75 86L115 85M235 85L275 84" stroke="#45d3bf" stroke-width="3"/>
-                <circle cx="195" cy="35" r="5" fill="#ffbc56"/>
-              </svg>
+            <div class="project-art" style="background:#101c30;color:#fff;height:auto;min-height:10.7rem;padding:1.15rem;align-content:center;gap:.55rem">
+              <span style="font:700 .76rem var(--mono);color:#c5deff">SITEFLOW · IoT</span>
+              <span style="font-size:.9rem;color:#dceaff">복구 확인 및 자동 재분석 시간</span>
+              <strong style="font-size:clamp(1.35rem,3vw,1.95rem);line-height:1.25;font-variant-numeric:tabular-nums">87.093초 <span style="color:#82a9d6">→</span> <span style="color:#61e7cf">94.78ms</span></strong>
+              <small style="font-size:.78rem;color:#c5deff">가상 계측 976,310건 · 개선 전 1회, 개선 후 5회 중앙값</small>
             </div>
             <div class="project-info">
               <p class="project-role">개인 개발 · 수집 서버부터 웹까지</p>
               <h3>SiteFlow</h3>
-              <p class="project-desc">TCP·MQTT로 가상 센서 14개의 변위를 수집했습니다. 누락된 17,280건을 복구한 뒤 최대 변위가 발생한 심도가 4m에서 6m로 바뀐 과정을 분석 이력에 남겼습니다.</p>
+              <p class="project-desc">TCP·MQTT로 가상 센서 14개의 지중변위를 수집하고, 누락값이 복구되면 해당 굴착 단계를 자동으로 재분석하도록 구현했습니다. 17,280건을 복구한 사례에서는 최대 변위 발생 심도가 4m에서 6m로 바뀌었습니다.</p>
+              <p class="project-desc">복구 구간별로 26번 실행하던 대상 조회를 한 번으로 합치고, 유효한 복구 데이터에만 부분 인덱스를 적용했습니다.</p>
               <ul class="tags" aria-label="SiteFlow 사용 기술"><li>FastAPI</li><li>TimescaleDB</li><li>WebSocket</li></ul>
               <a class="project-link" href="https://kimyuri420.github.io/siteflow-demo/" aria-label="SiteFlow 대시보드 바로가기">대시보드 바로가기 <span aria-hidden="true">↗</span></a>
             </div>
