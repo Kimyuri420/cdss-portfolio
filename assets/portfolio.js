@@ -50,13 +50,18 @@
     tabList.setAttribute("role", "tablist");
     tabList.setAttribute("aria-orientation", "horizontal");
 
-    const select = (index, moveFocus = false) => {
+    const showcase = group.classList.contains("showcase");
+    const select = (index, moveFocus = false, fromLink = false) => {
       tabs.forEach((tab, i) => {
         const selected = i === index;
         tab.setAttribute("aria-selected", String(selected));
         tab.tabIndex = selected ? 0 : -1;
+        if (!selected && showcase) panels[i].querySelector("video")?.pause();
         panels[i].hidden = !selected;
       });
+      if (showcase && !fromLink) {
+        history.replaceState(history.state, "", "#" + panels[index].id);
+      }
       if (moveFocus) tabs[index].focus();
     };
 
@@ -78,7 +83,24 @@
         select(next, true);
       });
     });
-    select(0);
+    if (showcase) {
+      const syncProject = () => {
+        const hash = location.hash;
+        const index = hash === "#demo" ? 1 : panels.findIndex(panel => "#" + panel.id === hash);
+        if (index >= 0 || !hash) select(Math.max(index, 0), false, true);
+        else if (!group.classList.contains("is-enhanced")) select(0, false, true);
+      };
+      window.addEventListener("hashchange", syncProject);
+      document.querySelectorAll('a[href="#siteflow"], a[href="#work"]').forEach(link => {
+        link.addEventListener("click", event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          select(panels.findIndex(panel => "#" + panel.id === link.hash), false, true);
+        });
+      });
+      syncProject();
+    } else {
+      select(0);
+    }
     group.classList.add("is-enhanced");
     tabList.hidden = false;
   });
