@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1eee7">
+  <meta name="description" content="SiteFlow에서 가상 센서 14개의 데이터를 수집하고, 누락된 계측값 복구 전후의 굴착 단계별 변위를 비교한 과정입니다.">
+  <title>SiteFlow | 김유리 백엔드 개발 포트폴리오</title>
+  <link rel="stylesheet" href="../../assets/portfolio.css">
+  <link rel="stylesheet" href="../../assets/portfolio-detail.css">
+  <link rel="stylesheet" href="./siteflow.css">
+  <script defer src="../../assets/portfolio.js"></script>
+</head>
+<body class="detail-page">
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a href="../../index.html" class="brand">
+        <img src="../../assets/profile.png" alt="" width="40" height="40">
+        <span>김유리<span class="brand-role">BACKEND DEVELOPER</span></span>
+      </a>
+      <nav class="nav" aria-label="프로젝트 메뉴">
+        <a href="../../index.html#projects"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="detail-intro" aria-labelledby="project-title">
+      <div class="shell detail-grid">
+        <div>
+          <p class="eyebrow"><span class="accent-line"></span>BACKEND / IoT</p>
+          <h1 id="project-title">SiteFlow</h1>
+          <p class="detail-subtitle">굴착 단계별 지중변위 계측 플랫폼</p>
+          <p class="detail-lead">한 심도의 계측값이 통째로 빠지면 최대 변위는 어디에서 나타날까요? 센서 수집 서버부터 웹 화면까지 직접 만들어 누락과 복구가 분석 결과에 미치는 영향을 확인했습니다.</p>
+          <a class="sf-cta" href="https://kimyuri420.github.io/siteflow-demo/">공개 대시보드 열기 ↗</a>
+        </div>
+        <dl class="detail-facts">
+          <div><dt>내 역할</dt><dd>개인 개발 · 통신 규격, DB, API, 대시보드</dd></div>
+          <div><dt>기간</dt><dd>2026.12</dd></div>
+          <div><dt>백엔드</dt><dd>Python · FastAPI · PostgreSQL · TimescaleDB</dd></div>
+          <div><dt>화면</dt><dd>React · TypeScript · ECharts</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="detail-demo" aria-labelledby="demo-title">
+      <div class="shell detail-demo-grid">
+        <div class="detail-demo-copy">
+          <p class="eyebrow">01 / DEMO</p>
+          <h2 id="demo-title">통신이 끊긴 동안<br>어떤 값이 빠졌을까?</h2>
+          <p>영상에서는 INC-B 센서 7개의 수신이 지연됐다가 재개됩니다. 후반부에는 별도로 저장한 INC-A의 분석 이력을 비교합니다.</p>
+          <p class="detail-demo-note">영상은 로컬 서버와 가상 센서를 연결해 녹화했습니다. 공개 대시보드는 미리 저장한 데이터와 브라우저 시뮬레이션으로 동작합니다.</p>
+        </div>
+        <figure class="demo-player detail-demo-player">
+          <div class="demo-screen">
+            <video class="demo-video" id="sf-demo" aria-label="SiteFlow 가상 계측 시연" src="../../assets/siteflow-demo.mp4" poster="../../assets/siteflow-poster.jpg" controls playsinline preload="metadata" width="1920" height="1080"></video>
+          </div>
+          <figcaption><span>로컬 서버 · 가상 계측</span><span>30초 · 자막 · 무음</span></figcaption>
+        </figure>
+        <nav class="demo-chapters" data-demo-chapters="sf-demo" aria-label="영상 장면 선택">
+          <ul>
+            <li><a href="#sf-demo" data-demo-start="0"><time datetime="PT0S">00:00</time> 대시보드</a></li>
+            <li><a href="#sf-demo" data-demo-start="4"><time datetime="PT4S">00:04</time> 심도별 히트맵</a></li>
+            <li><a href="#sf-demo" data-demo-start="8"><time datetime="PT8S">00:08</time> 수신 지연</a></li>
+            <li><a href="#sf-demo" data-demo-start="13"><time datetime="PT13S">00:13</time> 통신 복구</a></li>
+            <li><a href="#sf-demo" data-demo-start="20"><time datetime="PT20S">00:20</time> 분석 이력 비교</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="sf-band dark-section" aria-labelledby="system">
+      <div class="shell">
+        <p class="eyebrow">02 / ARCHITECTURE</p>
+        <h2 id="system">두 통신 경로, 하나의 수집 기준</h2>
+        <ol class="pipeline">
+          <li><strong>가상 센서 14개</strong><span>INC-A · TCP 7개</span><span>INC-B · MQTT 7개</span></li>
+          <li><strong>Python 수집기</strong><span>TCP 서버 · MQTT 구독자</span><span>34바이트 패킷 검증</span></li>
+          <li><strong>TimescaleDB</strong><span>채널별 시계열 저장</span><span>누락 및 복구 이력</span></li>
+          <li><strong>FastAPI → React</strong><span>REST API로 분석 조회</span><span>WebSocket 실시간 알림</span></li>
+        </ol>
+        <div class="pair">
+          <div><h3>패킷 손상과 누락을 구분</h3><p>5초마다 수집한 패킷의 손상 여부는 CRC-32로 확인합니다. 채널별 시퀀스 번호가 건너뛰면 빠진 구간을 기록하고, 재전송된 번호를 해당 구간과 대조합니다.</p></div>
+          <div><h3>측정 시각과 수신 시각을 분리</h3><p>측정 시각으로 굴착 단계를 찾고, 수신 시각으로 분석 당시 도착한 값만 골라냅니다. 채널과 측정 시각을 복합 기본 키로 사용해 같은 계측값의 중복 저장을 막았습니다.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sf-band" aria-labelledby="recovery">
+      <div class="shell">
+        <p class="eyebrow">03 / DATA RECOVERY</p>
+        <h2 id="recovery">최대 변위 발생 심도가 4m에서 6m로</h2>
+        <p>굴착 3단계 INC-A에서 심도 6m의 하루치 계측값이 빠지자, 남은 값 중 심도 4m의 변위가 가장 크게 나타났습니다. 누락분을 반영해 다시 계산하고 두 버전을 보존했습니다.</p>
+        <table>
+          <caption>INC-A · 굴착 깊이 9m · 가상 계측</caption>
+          <thead><tr><th scope="col">분석 항목</th><th scope="col">V1 · 복구 전</th><th scope="col">V2 · 복구 후</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">누락 데이터</th><td>17,280건</td><td>0건</td></tr>
+            <tr><th scope="row">데이터 완전성</th><td>85.71%</td><td>100%</td></tr>
+            <tr><th scope="row">최대 수평 변위</th><td>10.243 mm</td><td>12.542 mm</td></tr>
+            <tr><th scope="row">발생 심도</th><td>4.0 m</td><td>6.0 m</td></tr>
+          </tbody>
+        </table>
+        <p class="note">같은 굴착 단계에서 분석에 포함된 데이터가 달라진 사례입니다. 실제 구조물의 안전성을 평가한 결과는 아닙니다.</p>
+      </div>
+    </section>
+
+    <section class="sf-band paper" aria-labelledby="speed">
+      <div class="shell">
+        <p class="eyebrow">04 / PERFORMANCE</p>
+        <h2 id="speed">시간 초과의 원인은 반복 조회였습니다</h2>
+        <p>자동 재분석 검증이 시간 제한을 넘겨 함수별 실행 시간을 측정했습니다. 전체 87.093초 중 85.905초가 복구 그룹 26개의 재분석 대상을 각각 조회하는 데 쓰였습니다.</p>
+        <div class="pair">
+          <div><h3>재분석 대상 일괄 조회</h3><strong>26회 → 1회</strong><p>복구 그룹별로 같은 쿼리를 호출하던 반복문을 일괄 조회로 바꾸고, 같은 단계와 지점은 한 번만 처리했습니다.</p></div>
+          <div><h3>복구 대기 여부 조회</h3><strong>1,040.15ms → 3.44ms</strong><p>유효한 복구 데이터 18,190건에만 채널·수신 시각·측정 시각 순으로 부분 인덱스를 만들었습니다. 처리 대상이 없는 상태에서 전후 각 5회 측정한 중앙값입니다.</p></div>
+        </div>
+        <p class="result">복구 확인과 자동 재분석을 합친 처리 시간은 <b>87.093초</b>에서 <b>94.78ms</b>로 줄었습니다.</p>
+        <p class="note">로컬 가상 계측 976,310건 기준 · 개선 전 1회 측정값과 개선 후 5회 중앙값을 비교했습니다. 모니터 대기 시간과 화면 전송 시간은 제외했습니다.</p>
+      </div>
+    </section>
+
+    <section class="sf-band" aria-labelledby="tests">
+      <div class="shell">
+        <p class="eyebrow">05 / VALIDATION</p>
+        <h2 id="tests">복구 35건에 새 분석 버전은 하나</h2>
+        <p>INC-B의 7개 채널에서 각각 5개씩 늦게 들어온 계측값을 1분짜리 임시 굴착 단계에서 검증했습니다. 첫 주기에 유효 데이터가 49건에서 84건으로 늘며 V2가 생성됐고, 다음 주기에는 추가 버전이 생기지 않았습니다.</p>
+        <details><summary>자동화 테스트 493개와 검증 범위</summary>
+          <p>패킷 해석, 데이터 중복 방지, 통신 장애와 복구, 분석 이력 및 알림을 포함한 프로젝트 전체 테스트 493개가 통과했습니다. 별도 DB 통합 검증에서는 임시 데이터를 롤백하고 기존 단계와 분석 건수가 유지되는지 확인했습니다.</p>
+          <p>실제 장비와 연결할 때는 제조사별 패킷 규격, 장비 시계의 오차와 재전송 정책을 추가로 검증해야 합니다.</p>
+        </details>
+        <a class="sf-cta" href="https://kimyuri420.github.io/siteflow-demo/#/history">공개 데모에서 분석 이력 보기 ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a href="../../index.html" class="footer-brand">김유리 <span>백엔드 개발 포트폴리오</span></a>
+      <a href="../../index.html#projects" class="underlink">프로젝트 목록</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -286,3 +286,13 @@ mark { color: inherit; background: linear-gradient(transparent 67%, var(--accent
 }
 
 .show-panel { scroll-margin-top: 15rem; }
+
+/* Keep both headings on the same baseline in each featured project. */
+.showcase .dugn-grid .dugn-subtitle {
+  margin: 0 0 .7rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  line-height: 1.3;
+  letter-spacing: -.035em;
+}
+.art-siteflow { background: #142b3b; color: #8cead7; }
+.sf-links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
