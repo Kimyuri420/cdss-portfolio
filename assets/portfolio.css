@@ -262,3 +262,14 @@ mark { color: inherit; background: linear-gradient(transparent 67%, var(--accent
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+#siteflow { border-bottom: 1px solid var(--navy-line); }
+.sf-stats { margin: 1rem 0 0; padding: .85rem; background: #192839; border: 1px solid #405164; border-radius: .65rem; display: flex; flex-wrap: wrap; gap: .85rem; }
+.sf-stats div { flex: 1 1 max-content; }
+.sf-stats dt, #siteflow .sf-note { color: var(--navy-muted); font-size: .84rem; }
+.sf-stats dd { margin: .25rem 0 0; font-weight: 750; font-variant-numeric: tabular-nums; color: #72e7cf; }
+#siteflow .sf-note { margin-top: .6rem; }
+@media (max-width: 400px) {
+  .mast .nav { gap: .42rem; }
+  .mast .nav a { font-size: .75rem; }
+}

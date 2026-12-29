@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1eee7">
-  <meta name="description" content="김유리의 백엔드 개발 포트폴리오. 심혈관 진료 지원 시스템 DUGN과 의료진 웹·모바일 프로젝트에서 맡은 역할을 소개합니다.">
+  <meta name="description" content="백엔드 개발자 김유리의 포트폴리오. SiteFlow IoT 계측 플랫폼과 DUGN 심혈관 진료 지원 시스템의 구현 과정과 시연을 소개합니다.">
   <title>김유리 | 백엔드 개발 포트폴리오</title>
-  <link rel="stylesheet" href="./assets/portfolio.css?v=hero-projects">
+  <link rel="stylesheet" href="./assets/portfolio.css?v=siteflow-demo">
   <script defer src="./assets/portfolio.js?v=dugn-home"></script>
 </head>
 <body id="top">
@@ -20,7 +20,8 @@
         <span>김유리<span class="brand-role">BACKEND DEVELOPER</span></span>
       </button>
       <nav aria-label="주 메뉴" class="nav">
-        <a href="#work">DUGN 시연·구현</a>
+        <a href="#siteflow">SiteFlow</a>
+        <a href="#work">DUGN</a>
         <a href="#about">소개</a>
         <a href="#projects">프로젝트</a>
       </nav>
@@ -33,12 +34,18 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="accent-line"></span>BACKEND DEVELOPER</p>
           <h1 id="hero-title">백엔드 개발자 <mark>김유리</mark></h1>
-          <p class="hero-intro">Django와 PostgreSQL로 서비스 API를 개발했습니다. 예약 충돌을 검사하고, 사용자 권한에 따라 조회할 수 있는 데이터의 범위를 나눴습니다.</p>
+          <p class="hero-intro">Python과 PostgreSQL로 IoT 계측 플랫폼과 의료 AI 서비스의 백엔드를 개발했습니다. 센서 데이터가 늦게 도착하거나 분석 결과가 달라져도 변경 이력을 추적할 수 있도록 설계했습니다.</p>
         </div>
         <nav class="hero-projects" aria-labelledby="hero-projects-title">
           <p class="eyebrow">SELECTED WORK</p>
           <h2 id="hero-projects-title">프로젝트 바로가기</h2>
           <ul role="list">
+            <li>
+              <a href="#siteflow">
+                <strong>SiteFlow</strong><span>IoT 계측 수집·분석</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+              </a>
+            </li>
             <li>
               <a href="#work">
                 <strong>DUGN</strong><span>백엔드 설계·개발</span>
@@ -59,6 +66,60 @@
             </li>
           </ul>
         </nav>
+      </div>
+    </section>
+
+    <section class="work dark-section" id="siteflow" aria-labelledby="sf-title" data-dark-section>
+      <div class="shell">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="accent-line"></span>대표 프로젝트 · 개인 개발</p>
+          <h2 id="sf-title">SiteFlow IoT 계측 플랫폼</h2>
+          <p>가상 센서 14개의 지중변위를 TCP와 MQTT로 수집했습니다. 누락된 값이 도착하면 해당 굴착 단계를 자동으로 재분석하고, 복구 전후 결과를 비교할 수 있도록 만들었습니다.</p>
+        </div>
+        <div class="dugn-grid">
+          <div>
+            <h3 class="dugn-subtitle" id="sf-video">실시간 계측과 분석 이력 시연</h3>
+            <figure class="demo-player" aria-labelledby="sf-video">
+              <div class="demo-screen">
+                <video class="demo-video" aria-label="SiteFlow 통신 복구 및 분석 버전 비교 시연" poster="./assets/siteflow-poster.jpg"
+                  src="./assets/siteflow-demo.mp4" width="1920" height="1080" controls playsinline preload="none"></video>
+              </div>
+              <figcaption><span>로컬 서버 · 가상 센서</span><span>30초 · 무음</span></figcaption>
+            </figure>
+            <a class="underlink dugn-detail-link" href="https://kimyuri420.github.io/siteflow-demo/">대시보드 바로가기</a>
+            <p class="sf-note">공개 데모에서는 브라우저가 가상 계측 상황을 재현합니다.</p>
+          </div>
+          <div class="case-browser" data-cases>
+            <h3 class="dugn-subtitle">구현 사례</h3>
+            <div class="case-tabs" aria-label="SiteFlow 구현 사례" hidden>
+              <button class="case-tab" type="button" id="sf-tab-recovery" data-case="sf-recovery">복구와 자동 재분석</button>
+              <button class="case-tab" type="button" id="sf-tab-speed" data-case="sf-speed">조회 성능 개선</button>
+            </div>
+            <div class="case-panels">
+              <section class="case-panel" id="sf-recovery" aria-labelledby="sf-recovery-title">
+                <div class="case-copy">
+                  <h4 id="sf-recovery-title">최대 변위가 발생한 심도가 4m에서 6m로</h4>
+                  <p>굴착 3단계 INC-A의 심도 6m에서 빠진 계측값 17,280건을 복구했습니다. 최초 분석을 보존하고 복구 결과를 새 버전으로 저장해 차이를 확인했습니다.</p>
+                  <dl class="sf-stats">
+                    <div><dt>데이터 완전성</dt><dd>85.71% → 100%</dd></div>
+                    <div><dt>최대 수평 변위</dt><dd>10.243 → 12.542 mm</dd></div>
+                  </dl>
+                </div>
+              </section>
+              <section class="case-panel" id="sf-speed" aria-labelledby="sf-speed-title">
+                <div class="case-copy">
+                  <h4 id="sf-speed-title">재분석 대상 조회를 26회에서 1회로</h4>
+                  <p>복구 구간마다 반복하던 조회를 한 번으로 합쳤습니다. 복구된 계측값 중 유효한 행에만 PostgreSQL 부분 인덱스를 적용했습니다.</p>
+                  <dl class="sf-stats">
+                    <div><dt>개선 전 · 1회</dt><dd>87.093초</dd></div>
+                    <div><dt>개선 후 · 5회 중앙값</dt><dd>94.78ms</dd></div>
+                  </dl>
+                  <p class="sf-note">로컬 가상 계측 976,310건 기준 · 복구 확인 및 자동 재분석 처리 시간</p>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -161,6 +222,23 @@
 
         <div class="project-grid">
           <article class="project-card featured" data-reveal>
+            <div class="project-art" style="background:#101c30;color:#fff;height:auto;min-height:10.7rem;padding:1.15rem;align-content:center;gap:.55rem">
+              <span style="font:700 .76rem var(--mono);color:#c5deff">SITEFLOW · IoT</span>
+              <span style="font-size:.9rem;color:#dceaff">복구 확인 및 자동 재분석 시간</span>
+              <strong style="font-size:clamp(1.35rem,3vw,1.95rem);line-height:1.25;font-variant-numeric:tabular-nums">87.093초 <span style="color:#82a9d6">→</span> <span style="color:#61e7cf">94.78ms</span></strong>
+              <small style="font-size:.78rem;color:#c5deff">가상 계측 976,310건 · 개선 전 1회, 개선 후 5회 중앙값</small>
+            </div>
+            <div class="project-info">
+              <p class="project-role">개인 개발 · 수집 서버부터 웹까지</p>
+              <h3>SiteFlow</h3>
+              <p class="project-desc">굴착 단계별 지중변위를 추적하고 누락 데이터 복구 전후의 분석 결과를 비교합니다.</p>
+
+              <ul class="tags" aria-label="SiteFlow 사용 기술"><li>FastAPI</li><li>TimescaleDB</li><li>MQTT</li><li>WebSocket</li></ul>
+              <a class="project-link" href="https://kimyuri420.github.io/siteflow-demo/" aria-label="SiteFlow 대시보드 바로가기">대시보드 바로가기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card featured" data-reveal>
             <div class="project-art art-dugn" aria-hidden="true">
               <span class="art-label">CARDIOVASCULAR CDSS</span>
               <svg viewBox="0 0 310 116" fill="none" preserveAspectRatio="xMidYMid meet">
@@ -180,23 +258,6 @@
               <p class="project-desc">심혈관 진료 지원 시스템에서 원본 의료영상과 AI 분석 결과, 3D 파일을 같은 검사 기록에 연결했습니다.</p>
               <ul class="tags" aria-label="DUGN 사용 기술"><li>Django REST</li><li>PostgreSQL</li><li>Orthanc</li></ul>
               <a class="project-link" href="./projects/dugn/index.html" aria-label="DUGN 프로젝트 상세 보기">상세 보기 <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="project-card" data-reveal id="siteflow">
-            <div class="project-art" style="background:#101c30;color:#fff;height:auto;min-height:10.7rem;padding:1.15rem;align-content:center;gap:.55rem">
-              <span style="font:700 .76rem var(--mono);color:#c5deff">SITEFLOW · IoT</span>
-              <span style="font-size:.9rem;color:#dceaff">복구 확인 및 자동 재분석 시간</span>
-              <strong style="font-size:clamp(1.35rem,3vw,1.95rem);line-height:1.25;font-variant-numeric:tabular-nums">87.093초 <span style="color:#82a9d6">→</span> <span style="color:#61e7cf">94.78ms</span></strong>
-              <small style="font-size:.78rem;color:#c5deff">가상 계측 976,310건 · 개선 전 1회, 개선 후 5회 중앙값</small>
-            </div>
-            <div class="project-info">
-              <p class="project-role">개인 개발 · 수집 서버부터 웹까지</p>
-              <h3>SiteFlow</h3>
-              <p class="project-desc">TCP·MQTT로 가상 센서 14개의 지중변위를 수집하고, 누락값이 복구되면 해당 굴착 단계를 자동으로 재분석하도록 구현했습니다. 17,280건을 복구한 사례에서는 최대 변위 발생 심도가 4m에서 6m로 바뀌었습니다.</p>
-              <p class="project-desc">복구 구간별로 26번 실행하던 대상 조회를 한 번으로 합치고, 유효한 복구 데이터에만 부분 인덱스를 적용했습니다.</p>
-              <ul class="tags" aria-label="SiteFlow 사용 기술"><li>FastAPI</li><li>TimescaleDB</li><li>WebSocket</li></ul>
-              <a class="project-link" href="https://kimyuri420.github.io/siteflow-demo/" aria-label="SiteFlow 대시보드 바로가기">대시보드 바로가기 <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
