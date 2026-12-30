@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1eee7">
+  <meta name="description" content="김유리의 의료 IT 백엔드 포트폴리오. 심혈관 진료 지원 시스템 DUGN의 의료영상 연동과 검사 결과 공개 과정을 소개합니다.">
+  <title>김유리 | 의료 IT 백엔드 포트폴리오</title>
+  <link rel="stylesheet" href="../assets/portfolio.css?v=siteflow-2">
+  <script defer src="../assets/portfolio.js?v=showcase-2"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">본문으로 이동</a>
+
+  <header class="mast" id="mast">
+    <div class="shell mast-inner">
+      <button class="brand" id="profile-open" type="button" aria-label="김유리 프로필 보기"
+        aria-haspopup="dialog" aria-controls="profile-popup">
+        <img src="../assets/profile.png" alt="" width="40" height="40">
+        <span>김유리<span class="brand-role">BACKEND DEVELOPER</span></span>
+      </button>
+      <nav aria-label="주 메뉴" class="nav">
+        <a href="#work">DUGN</a>
+        <a href="#siteflow">SiteFlow</a>
+        <a href="#about">소개</a>
+        <a href="#projects">프로젝트</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="accent-line"></span>MEDICAL IT · BACKEND DEVELOPER</p>
+          <h1 id="hero-title">백엔드 개발자 <mark>김유리</mark></h1>
+          <p class="hero-intro">의료IT융합을 전공하고 심혈관 진료 지원 시스템의 백엔드를 맡았습니다. 의료진이 검사별로 원본 영상과 AI 분석 결과를 함께 조회할 수 있도록 API를 설계했습니다.</p>
+        </div>
+        <nav class="hero-projects" aria-labelledby="hero-projects-title">
+          <p class="eyebrow">SELECTED WORK</p>
+          <h2 id="hero-projects-title">프로젝트 바로가기</h2>
+          <ul role="list">
+            <li>
+              <a href="../projects/dugn/index.html?from=medical">
+                <strong>DUGN</strong><span>백엔드 설계·개발</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="../projects/react-web/index.html?from=medical">
+                <strong>ANGIO XAI</strong><span>React 대시보드·뷰어</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="../projects/vena/index.html?from=medical">
+                <strong>VENA</strong><span>Flutter 앱·API 연동</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="../projects/siteflow/index.html?from=medical">
+                <strong>SiteFlow</strong><span>IoT 계측 수집·분석</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="work dark-section showcase" aria-labelledby="show-title" data-dark-section data-cases>
+      <div class="shell">
+        <h2 class="eyebrow" id="show-title"><span class="accent-line"></span>대표 프로젝트</h2>
+        <div class="case-tabs" aria-label="대표 프로젝트 선택" hidden>
+          <button class="case-tab" type="button" id="pick-dugn" data-case="work">DUGN <span>의료 AI 플랫폼</span></button>
+          <button class="case-tab" type="button" id="pick-sf" data-case="siteflow">SiteFlow <span>IoT 계측 플랫폼</span></button>
+        </div>
+        <div id="work" class="show-panel">
+          <h3>DUGN · 심혈관 진료 지원 시스템</h3>
+          <p>의료진이 한 화면에서 원본 의료영상과 AI 분석 결과를 확인하고 3D로 살펴볼 수 있도록 백엔드를 설계했습니다.</p>
+        <div class="dugn-grid">
+          <div id="demo">
+            <h4 class="dugn-subtitle" id="demo-title">의료진 웹 3D 시연</h4>
+            <figure class="demo-player" aria-labelledby="demo-title" aria-describedby="demo-caption">
+              <div class="demo-screen">
+                <video class="demo-video" aria-label="DUGN 의료진 웹 3D 뷰어 시연 영상" poster="../assets/dugn-demo-cover.svg"
+                  src="../assets/dugn-demo.mp4?v=3d" width="848" height="432" controls playsinline preload="metadata"></video>
+              </div>
+              <figcaption id="demo-caption"><span>3D 모델 회전 · 석회화 보기</span><span>팀 시연 · 12초 · 무음</span></figcaption>
+            </figure>
+            <a class="underlink dugn-detail-link" href="../projects/dugn/index.html?from=medical">DUGN 상세 보기</a>
+          </div>
+          <div class="case-copy">
+            <h4 class="dugn-subtitle">팀 프로젝트 · 백엔드 전담</h4>
+            <p>Orthanc의 DICOM 원본과 RustFS의 분석 결과를 PostgreSQL의 같은 검사 기록에 연결했습니다.</p>
+            <dl class="outcomes">
+              <div><dt>영상과 분석 결과</dt><dd>검사별 통합 조회 API</dd></div>
+              <div><dt>3D 모델 생성</dt><dd>CT와 분할 마스크 좌표 정렬</dd></div>
+              <div><dt>환자에게 결과 공개</dt><dd>의료진 검토와 서명 후</dd></div>
+            </dl>
+            <a class="underlink dugn-detail-link" href="https://drive.google.com/file/d/1jagyOOrqoHlLhwOtsjSue_Fl1Vzs5IBd/view?usp=drivesdk">팀 최종 발표 자료 · 10쪽</a>
+          </div>
+        </div>
+        </div>
+
+        <div id="siteflow" class="show-panel">
+          <h3>SiteFlow · 굴착 현장 계측과 자동 재분석</h3>
+          <p>가상 센서 14개의 지중변위를 TCP와 MQTT로 수집하고, 누락된 값이 도착하면 해당 굴착 단계를 다시 분석하도록 구현했습니다.</p>
+        <div class="dugn-grid">
+          <div>
+            <h4 class="dugn-subtitle" id="sf-video">실시간 계측과 분석 이력 시연</h4>
+            <figure class="demo-player" aria-labelledby="sf-video">
+              <div class="demo-screen">
+                <video class="demo-video" aria-label="SiteFlow 통신 복구 및 분석 버전 비교 시연" poster="../assets/siteflow-poster.jpg"
+                  src="../assets/siteflow-demo.mp4" width="1920" height="1080" controls playsinline preload="none"></video>
+              </div>
+              <figcaption><span>로컬 서버 · 가상 센서</span><span>30초 · 무음</span></figcaption>
+            </figure>
+            <div class="sf-links">
+              <a class="underlink dugn-detail-link" href="../projects/siteflow/index.html?from=medical">SiteFlow 상세 보기</a>
+              <a class="underlink dugn-detail-link" href="https://kimyuri420.github.io/siteflow-demo/">대시보드 바로가기 ↗</a>
+            </div>
+            <p class="sf-note">공개 데모에서는 브라우저가 가상 계측 상황을 재현합니다.</p>
+          </div>
+          <div class="case-copy">
+            <h4 class="dugn-subtitle">개인 개발 · 수집 서버부터 웹까지</h4>
+            <p>INC-A의 심도 6m에서 빠진 17,280건을 복구하자 최대 변위 발생 심도가 4m에서 6m로 바뀌었습니다. 두 결과를 각각 저장해 비교할 수 있게 했습니다.</p>
+            <dl class="outcomes">
+              <div><dt>데이터 완전성</dt><dd>85.71% → 100%</dd></div>
+              <div><dt>재분석 대상 조회</dt><dd>26회 → 1회</dd></div>
+              <div><dt>복구 확인 및 재분석</dt><dd>87.093초 → 94.78ms</dd></div>
+            </dl>
+            <p class="sf-note">일괄 조회와 부분 인덱스 적용 · 로컬 가상 계측 976,310건 기준<br>개선 전 1회 측정, 개선 후 5회 중앙값</p>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="shell about-grid">
+        <div class="section-head">
+          <p class="eyebrow"><span class="accent-line"></span>KIM YURI</p>
+          <h2 id="about-title">About Me</h2>
+        </div>
+        <div class="about-copy">
+          <p class="about-lead">검사 결과를 누가, 언제 볼 수 있는지부터 정했습니다.</p>
+          <p>DUGN에서는 의료진이 분석 결과를 검토하고 서명한 뒤에만 환자가 결과를 확인할 수 있도록 구현했습니다. ANGIO XAI와 VENA에서는 의료진이 환자를 검색하고 동료와 협진하는 웹·모바일 화면을 개발했습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects section-light" id="projects" aria-labelledby="projects-title">
+      <div class="shell">
+        <div class="section-head section-head-split" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="accent-line"></span>SELECTED PROJECTS</p>
+            <h2 id="projects-title">프로젝트</h2>
+          </div>
+          <p>개인 프로젝트와 팀 프로젝트에서<br class="desktop-break"> 제가 구현한 기능을 소개합니다.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card featured" data-reveal>
+            <div class="project-art art-dugn" aria-hidden="true">
+              <span class="art-label">CARDIOVASCULAR CDSS</span>
+              <svg viewBox="0 0 310 116" fill="none" preserveAspectRatio="xMidYMid meet">
+                <path d="M8 64h63m44 0h78m44 0h65" stroke="#b4c9df" stroke-width="1.5" stroke-dasharray="4 6"/>
+                <path d="M52 71 92 49l40 22-40 22Z" fill="#283d58" stroke="#a4b9cf"/>
+                <path d="M52 56 92 34l40 22-40 22Z" fill="#364f6c" stroke="#a4b9cf"/>
+                <path d="M52 41 92 19l40 22-40 22Z" fill="#496681" stroke="#a4b9cf"/>
+                <path d="m73 40 15-10 20 4 6 8-18 10-23-6Z" fill="#fae68d" fill-opacity=".24" stroke="#fae68d" stroke-width="2"/>
+                <rect x="193" y="28" width="46" height="69" rx="7" fill="#2b405b" stroke="#c4d3e5" stroke-width="1.5"/>
+                <path d="M205 47h23m-23 8h17m-17 8h16" stroke="#c4d3e5" stroke-width="2" stroke-linecap="round"/>
+                <path d="m207 78 5 5 11-12" stroke="#fae68d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="project-info">
+              <p class="project-role">백엔드 전담</p>
+              <h3>DUGN</h3>
+              <p class="project-desc">심혈관 진료 지원 시스템에서 원본 의료영상과 AI 분석 결과, 3D 파일을 같은 검사 기록에 연결했습니다.</p>
+              <ul class="tags" aria-label="DUGN 사용 기술"><li>Django REST</li><li>PostgreSQL</li><li>Orthanc</li></ul>
+              <a class="project-link" href="../projects/dugn/index.html?from=medical" aria-label="DUGN 프로젝트 상세 보기">상세 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal>
+            <div class="project-art art-angio" aria-hidden="true">
+              <span class="art-label">MEDICAL WEB · REACT</span>
+              <svg viewBox="0 0 310 116" fill="none" preserveAspectRatio="xMidYMid meet">
+                <rect x="59" y="14" width="192" height="89" rx="8" fill="#26353a" stroke="#758b89" stroke-width="1.5"/>
+                <path d="M155 26c5 17-21 23-11 39 6 10 32 13 26 27m-21-51c-17-4-26 1-39 17m34 7c-16 5-22 14-24 25m29-25c24 1 35-5 43-17" stroke="#c2d4cf" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="125" y="36" width="45" height="42" rx="2" stroke="#f4df7f" stroke-width="1.7" stroke-dasharray="4 3"/>
+                <path d="M69 90h38m81 0h52" stroke="#758b89" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="project-info">
+              <p class="project-role">의료진 웹 화면</p>
+              <h3>ANGIO XAI</h3>
+              <p class="project-desc">환자 검색 대시보드와 관상동맥 영상 뷰어를 맡았습니다. 확대·이동과 병변 표시를 연결하고 다크 모드를 구현했습니다.</p>
+              <ul class="tags" aria-label="ANGIO XAI 사용 기술"><li>React</li><li>영상 뷰어</li></ul>
+              <a class="project-link" href="../projects/react-web/index.html?from=medical" aria-label="ANGIO XAI 프로젝트 상세 보기">상세 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal>
+            <div class="project-art art-vena" aria-hidden="true">
+              <span class="art-label">STAFF APP · FLUTTER</span>
+              <svg viewBox="0 0 310 116" fill="none" preserveAspectRatio="xMidYMid meet">
+                <rect x="94" y="11" width="70" height="98" rx="11" fill="#f7f0fc" stroke="#ad98c4" stroke-width="1.5"/>
+                <rect x="155" y="22" width="65" height="87" rx="10" fill="#eaddf4" stroke="#ad98c4" stroke-width="1.5"/>
+                <path d="M119 20h20m41 10h15" stroke="#8d7da4" stroke-width="2" stroke-linecap="round"/>
+                <rect x="105" y="33" width="47" height="19" rx="5" fill="#d9cae9"/>
+                <rect x="105" y="59" width="47" height="16" rx="5" fill="#e8dbf1"/>
+                <rect x="105" y="82" width="47" height="16" rx="5" fill="#e8dbf1"/>
+                <path d="M114 42h27m-27 25h25m-25 23h21m57-48h17m-35 21h35" stroke="#736385" stroke-width="2" stroke-linecap="round"/>
+                <rect x="166" y="74" width="42" height="20" rx="6" fill="#fcf6ff"/>
+                <path d="M173 84h26" stroke="#736385" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="project-info">
+              <p class="project-role">의료진 모바일 화면</p>
+              <h3>VENA</h3>
+              <p class="project-desc">환자 조회, 채팅·협진, 일정·할 일, 텍스트·음성 메모 기능을 의료진 모바일 앱에 구현했습니다.</p>
+              <ul class="tags" aria-label="VENA 사용 기술"><li>Flutter</li><li>Dart</li><li>REST API</li></ul>
+              <a class="project-link" href="../projects/vena/index.html?from=medical" aria-label="VENA 프로젝트 상세 보기">상세 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card featured" data-reveal>
+            <div class="project-art art-siteflow" aria-hidden="true">
+              <span class="art-label">SITEFLOW · IoT</span>
+              <svg viewBox="0 0 310 116" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">
+                <path d="M17 32H93V81H217V32H293V103H17Z" fill="#294858"/>
+                <path d="M17 51H92M218 51H293M17 70H92M218 70H293M17 94H293" stroke="#668596" stroke-dasharray="4 6"/>
+                <path d="M17 32H93V81H217V32H293" stroke="#abcbd7"/>
+                <path d="M93 32V100M217 32V100M94 43H216" stroke="#d2e6ec" stroke-width="3"/>
+                <path d="M70 31V100M240 31V100" stroke="#87b5d0" stroke-dasharray="3 4"/>
+                <path d="M70 32Q71 49 82 64T70 100M240 32Q239 49 228 64T240 100" stroke="#64e4cf" stroke-width="2.5"/>
+                <g fill="#f5db76" stroke="#142735">
+                  <circle cx="82" cy="64" r="4.6"/><circle cx="228" cy="64" r="4.6"/>
+                  <rect x="63" y="20" width="14" height="12" rx="3"/><rect x="233" y="20" width="14" height="12" rx="3"/>
+                </g>
+                <path d="M70 20V12M240 20V12M141 20Q155 7 169 20M147 26Q155 18 163 26" stroke="#6fe5cc" stroke-width="2.5"/>
+                <circle cx="155" cy="32" r="2.8" fill="#6fe5cc"/>
+                <path d="M118 62H139L145 55L152 71L161 49L168 62H192" stroke="#f5db76" stroke-width="2.4"/>
+              </svg>
+            </div>
+            <div class="project-info">
+              <p class="project-role">개인 개발 · 수집 서버부터 웹까지</p>
+              <h3>SiteFlow</h3>
+              <p class="project-desc">굴착 단계별 지중변위를 추적하고 누락 데이터 복구 전후의 분석 결과를 비교합니다.</p>
+
+              <ul class="tags" aria-label="SiteFlow 사용 기술"><li>FastAPI</li><li>TimescaleDB</li><li>MQTT</li><li>WebSocket</li></ul>
+              <a class="project-link" href="../projects/siteflow/index.html?from=medical" aria-label="SiteFlow 프로젝트 상세 보기">상세 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="stack" id="skills" aria-labelledby="skills-title" data-reveal>
+          <h3 id="skills-title">사용 기술</h3>
+          <dl class="stack-list">
+            <div><dt>백엔드</dt><dd>Python · Django REST Framework · FastAPI</dd></div>
+            <div><dt>의료영상·딥러닝</dt><dd>Orthanc · RustFS · SimpleITK · SegResNet · U-Net</dd></div>
+            <div><dt>데이터베이스</dt><dd>PostgreSQL · TimescaleDB</dd></div>
+            <div><dt>웹·모바일</dt><dd>React · TypeScript · ECharts · Flutter</dd></div>
+            <div><dt>통신·데이터 처리</dt><dd>TCP/IP · MQTT · WebSocket · Celery · RabbitMQ · Redis</dd></div>
+            <div><dt>서버·개발 환경</dt><dd>Docker · GCP</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a href="#top" class="footer-brand">김유리 <span>백엔드 개발 포트폴리오</span></a>
+      <a href="https://github.com/Kimyuri420/cdss-portfolio" class="underlink" target="_blank" rel="noopener noreferrer">포트폴리오 GitHub 저장소</a>
+    </div>
+  </footer>
+
+  <dialog class="profile-popup" id="profile-popup" aria-labelledby="profile-title">
+    <form method="dialog">
+      <button type="submit" class="profile-close" aria-label="프로필 닫기" autofocus>×</button>
+    </form>
+    <div class="popup-layout">
+      <div class="popup-identity">
+        <img src="../assets/profile.png" alt="김유리 프로필 사진" width="104" height="104">
+        <h2 id="profile-title">김유리</h2>
+        <p>의료 IT 융합 전공</p>
+      </div>
+      <div class="popup-copy">
+        <p class="eyebrow">BACKEND DEVELOPER</p>
+        <p>의료 IT를 전공했습니다. DUGN에서 Django REST API, PostgreSQL과 의료영상·결과 저장소 연동을 담당했습니다.</p>
+        <a class="underlink" href="https://github.com/Kimyuri420" target="_blank" rel="noopener noreferrer">GitHub 프로필</a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
