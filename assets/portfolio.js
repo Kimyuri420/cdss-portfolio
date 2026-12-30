@@ -86,7 +86,7 @@
     if (showcase) {
       const syncProject = () => {
         const hash = location.hash;
-        const index = hash === "#demo" ? 1 : panels.findIndex(panel => "#" + panel.id === hash);
+        const index = panels.findIndex(panel => "#" + panel.id === (hash === "#demo" ? "#work" : hash));
         if (index >= 0 || !hash) select(Math.max(index, 0), false, true);
         else if (!group.classList.contains("is-enhanced")) select(0, false, true);
       };
