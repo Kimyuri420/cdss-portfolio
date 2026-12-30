@@ -8,8 +8,6 @@
   <title>ANGIO XAI | 김유리 백엔드 개발 포트폴리오</title>
   <link rel="stylesheet" href="../../assets/portfolio.css">
   <link rel="stylesheet" href="../../assets/portfolio-detail.css">
-  <link rel="stylesheet" href="../../assets/angio-viewer.css">
-  <script defer src="../../assets/angio-viewer.js?v=coronary"></script>
   <script defer src="../../assets/project-home.js"></script>
 </head>
 <body class="detail-page">
@@ -46,107 +44,14 @@
     <section class="detail-demo" aria-labelledby="angio-recording">
       <div class="shell detail-demo-grid">
         <div class="detail-demo-copy">
-          <p class="eyebrow"><span class="accent-line"></span>TEAM DEMO · 12초 · 무음</p>
+          <p class="eyebrow"><span class="accent-line"></span>TEAM DEMO · 21초 · 무음</p>
           <h2 id="angio-recording">의료진 웹 뷰어 시연</h2>
-          <p>팀 프로젝트에서 제가 맡은 영상 뷰어입니다. 관상동맥 조영 영상을 재생하고, 원하는 프레임에서 혈관을 확대해 살펴보는 과정입니다.</p>
-          <p><a class="underlink" href="#angio-viewer-demo">뷰어 직접 체험하기 ↓</a></p>
+          <p>관상동맥 조영 영상을 재생하고 프레임을 이동한 뒤, 혈관을 확대하고 전체 화면으로 전환하는 과정입니다.</p>
         </div>
         <video controls muted playsinline preload="metadata" width="1280" height="636"
           style="display:block;width:100%;height:auto;border-radius:14px;background:#0b1321"
-          poster="../../assets/angio-walkthrough.jpg" src="../../assets/angio-walkthrough.mp4"
+          poster="../../assets/angio-walkthrough.jpg" src="../../assets/angio-walkthrough.mp4?v=21s"
           aria-label="ANGIO XAI 팀 프로젝트 영상 재생 및 확대 시연"></video>
-      </div>
-    </section>
-
-    <section class="angio-demo detail-demo" id="angio-viewer-demo" aria-labelledby="angio-demo-title">
-      <div class="shell">
-        <div class="angio-intro">
-          <p class="eyebrow"><span class="accent-line"></span>INTERACTIVE DEMO</p>
-          <h2 id="angio-demo-title">관상동맥 영상 뷰어 체험</h2>
-          <p>실제 관상동맥 조영 영상을 재생하고, 표시를 켜고 끄거나 영상을 확대해 직접 주석을 남겨 보세요.</p>
-        </div>
-        <div class="angio-workbench" data-angio-viewer>
-          <div class="angio-player" id="angio-player">
-            <header class="angio-player-head">
-              <span class="angio-badge" data-role="source-type">실제 촬영</span>
-              <strong data-role="source-name">공개 관상동맥 조영 영상</strong>
-              <button type="button" data-action="fullscreen" hidden>전체화면</button>
-            </header>
-            <div class="angio-stage" data-role="stage" data-tool="pan" tabindex="0" aria-label="영상 화면. 확대 후 방향키로 위치 이동">
-              <div class="angio-media" data-role="layer">
-                <video data-role="video" src="../../assets/angio-coronary-example.mp4" playsinline muted preload="auto" aria-label="공개된 실제 관상동맥 조영 영상"></video>
-                <img data-role="image" alt="불러온 뷰어 이미지" draggable="false" hidden>
-                <svg data-role="overlay" aria-hidden="true" preserveAspectRatio="none">
-                  <defs>
-                    <radialGradient id="angio-heat">
-                      <stop offset="0" stop-color="#ff6447" stop-opacity=".85"/>
-                      <stop offset=".48" stop-color="#ffd075" stop-opacity=".48"/>
-                      <stop offset="1" stop-color="#ffd075" stop-opacity="0"/>
-                    </radialGradient>
-                  </defs>
-                  <g data-role="heat"></g><g data-role="boxes"></g><g data-role="notes"></g>
-                </svg>
-              </div>
-              <button class="angio-preview-play" type="button" data-action="preview-play" aria-label="영상 재생" disabled><span aria-hidden="true">▶</span></button>
-            </div>
-            <div class="angio-timeline" data-role="timeline">
-              <input type="range" min="0" max="0" step="any" value="0" data-role="seek" aria-label="영상 재생 위치" disabled>
-              <output data-role="time">0:00 / 0:00</output>
-            </div>
-            <div class="angio-tools" role="group" aria-label="재생 도구" data-role="playback">
-              <button type="button" data-action="play" disabled>재생</button>
-              <button type="button" data-action="back" aria-label="0.1초 뒤로" disabled>↶</button>
-              <button type="button" data-action="forward" aria-label="0.1초 앞으로" disabled>↷</button>
-              <label>속도 <select data-role="speed" aria-label="재생 속도"><option value="1">1×</option><option value="0.5">0.5×</option></select></label>
-              <button type="button" data-action="loop" aria-pressed="false" disabled>반복</button>
-            </div>
-            <div class="angio-tools angio-markup" role="group" aria-label="화면과 주석 도구">
-              <button type="button" data-action="zoom-out" disabled>축소</button>
-              <button type="button" data-action="zoom-in" disabled>확대</button>
-              <output data-role="zoom" aria-label="확대 배율">1×</output>
-              <button type="button" data-action="reset" disabled>위치 초기화</button>
-              <span class="angio-tool-divider" aria-hidden="true"></span>
-              <button type="button" data-tool="pan" aria-pressed="true">이동</button>
-              <button type="button" data-tool="box" aria-pressed="false">박스</button>
-              <button type="button" data-tool="pen" aria-pressed="false">펜</button>
-              <button type="button" data-tool="text" aria-pressed="false">텍스트</button>
-              <button type="button" data-action="undo" disabled>실행 취소</button>
-            </div>
-            <label class="angio-text-prompt" data-role="text-prompt" hidden>주석 내용
-              <input type="text" data-role="annotation-text" maxlength="45" placeholder="텍스트를 입력하고 영상에서 위치 선택">
-            </label>
-          </div>
-
-          <aside class="angio-panel" aria-label="데이터와 분석 결과">
-            <section class="angio-card" aria-labelledby="angio-files-title">
-              <h3 id="angio-files-title">데이터 불러오기</h3>
-              <p>파일은 이 브라우저에서만 열립니다.</p>
-              <div class="angio-file-actions">
-                <button type="button" data-action="media-picker">영상·이미지 선택</button>
-                <input type="file" data-role="media-file" aria-label="영상 또는 이미지 파일" accept=".mp4,.webm,.png,.jpg,.jpeg,video/mp4,video/webm,image/png,image/jpeg" hidden>
-                <button type="button" data-action="result-picker">결과 JSON 선택</button>
-                <input type="file" data-role="result-file" aria-label="분석 결과 JSON 파일" accept=".json,application/json" hidden>
-                <button class="angio-link" type="button" data-action="sample">예제로 돌아가기</button>
-              </div>
-              <p class="angio-file-types">MP4 · WebM · PNG · JPEG</p>
-              <p class="angio-downloads"><a href="../../assets/angio-coronary-example.mp4" download>예제 영상</a><a data-role="sample-result" href="../../assets/angio-coronary-example-result.json" download>예제 JSON</a></p>
-              <p>예제 영상: <a href="https://commons.wikimedia.org/wiki/File:Anomalous-left-coronary-artery-from-the-pulmonary-artery-presenting-with-aborted-sudden-death-in-an-1752-1947-6-12-S1.ogv">Separham &amp; Aliakbarzadeh (2012)</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · 발췌, 여백 제거 및 MP4 변환</p>
-              <p data-role="status" class="angio-status" role="status" hidden></p>
-            </section>
-            <section class="angio-card angio-results" aria-labelledby="angio-results-title">
-              <h3 id="angio-results-title">분석 결과 보기</h3>
-              <p data-role="result-description">박스와 히트맵은 뷰어 체험을 위해 지정한 예시입니다.</p>
-              <div class="angio-overlays">
-                <label><input type="checkbox" data-role="show-boxes" checked> 박스</label>
-                <label><input type="checkbox" data-role="show-heat" checked> 히트맵</label>
-              </div>
-              <label class="angio-opacity">히트맵 강도 <input type="range" min="0" max="100" value="45" data-role="heat-opacity"></label>
-              <ul data-role="findings" class="angio-findings" aria-label="표시 구간"></ul>
-              <p class="angio-limit">결과 파일의 좌표를 표시합니다. 이 화면에서 새 AI 분석은 실행하지 않습니다.</p>
-            </section>
-          </aside>
-        </div>
-        <noscript>뷰어를 조작하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
       </div>
     </section>
 
@@ -161,8 +66,8 @@
         <aside class="detail-spotlight" aria-labelledby="spotlight-title">
           <div>
             <p class="eyebrow">PROBLEM SOLVING</p>
-            <h3 id="spotlight-title">영상과 병변 박스의 위치 맞추기</h3>
-            <p class="detail-context">영상을 확대하거나 끌어 옮겨도 병변 박스가 같은 위치에 붙어 있어야 했습니다. 두 요소를 같은 컨테이너에 놓고 확대 배율과 이동 값을 공통으로 적용했습니다.</p>
+            <h3 id="spotlight-title">확대해도 병변 표시가 어긋나지 않도록</h3>
+            <p class="detail-context">영상을 확대하거나 끌어 옮겨도 병변 박스가 같은 위치에 붙어 있어야 했습니다. 영상과 표시용 캔버스를 같은 컨테이너에 배치하고 확대 배율과 이동 값을 함께 적용했습니다. 이 과정에서 화면에 겹쳐 그리는 요소는 기준 좌표와 변환 방식을 함께 정해야 한다는 점을 배웠습니다.</p>
           </div>
         </aside>
         <section class="detail-examples" aria-labelledby="detail-resources">
