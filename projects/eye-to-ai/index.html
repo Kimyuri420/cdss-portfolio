@@ -9,8 +9,8 @@
   <link rel="stylesheet" href="../../assets/portfolio.css">
   <link rel="stylesheet" href="../../assets/portfolio-detail.css">
   <script defer src="../../assets/portfolio.js"></script>
-  <link rel="stylesheet" href="./demo.css">
-  <script defer src="./demo.js"></script>
+  <link rel="stylesheet" href="./demo.css?v=results2">
+  <script defer src="./demo.js?v=results2"></script>
 </head>
 <body class="detail-page">
   <a class="skip-link" href="#main">본문으로 이동</a>
@@ -43,35 +43,34 @@
       </div>
     </section>
     <section class="detail-demo" aria-labelledby="try-title">
-      <div class="shell detail-demo-copy">
-        <p class="eyebrow"><span class="accent-line"></span>INTERACTIVE DEMO</p>
-        <h2 id="try-title">의료진 계정을 승인해 보세요</h2>
-        <p>팀 플랫폼의 인증 흐름을 가상 계정으로 재현했습니다. 실제 로그인이나 서버 저장 없이 이 화면에서만 동작합니다.</p>
-        <div class="eye-box">
-          <div class="eye-top"><strong>EYE TO AI &nbsp; / &nbsp; 계정 관리</strong><button id="eye-reset">처음으로 ↺</button></div>
-          <div class="eye-columns">
-            <div>
-              <small>관리자 화면</small>
-              <h3>안과 의료진 · DEMO-01</h3>
-              <p id="eye-status">승인 대기 1명</p>
-              <button id="eye-approve">의료진 승인</button>
-            </div>
-            <div>
-              <small>의료진 화면 · DEMO-01</small>
-              <h3>접근 권한 확인</h3>
-              <button id="eye-login">로그인 시도</button>
-              <button id="eye-admin">관리자 화면 열기</button>
-              <p role="status" id="eye-feedback">승인 전후에 로그인을 시도해 보세요.</p>
-            </div>
+      <div class="shell detail-demo-grid">
+        <div class="detail-demo-copy">
+          <p class="eyebrow"><span class="accent-line"></span>TEAM PROJECT · 체험판</p>
+          <h2 id="try-title">한 환자의 검사 결과를 날짜별로 비교해 보세요</h2>
+          <p>의료진 화면에서 환자와 검사일을 선택하면 직전 검사와의 차이가 표시됩니다. 리포트에서는 OCT 수치와 예측 점수의 구성 예시를 확인할 수 있습니다.</p>
+          <div class="eye-links">
+            <a href="./demo/">의료진 데모 열기 →</a>
+            <a href="./demo/#login">계정 승인 체험</a>
           </div>
-          <div class="eye-flags"><code id="eye-approved">is_approved = False</code><code>is_staff = False</code></div>
+          <p class="detail-demo-note">가상 환자 4명의 검사 12건으로 팀 서비스를 재구성했습니다. 실제 로그인이나 모델 실행 없이 브라우저에서 동작합니다.</p>
         </div>
+        <a class="eye-preview" href="./demo/"><img src="./demo/preview.webp" width="1350" height="930" alt="가상 환자의 검사 이력과 점수 변화 그래프가 보이는 의료진 데모 열기"></a>
+      </div>
+    </section>
+    <section class="detail-body" aria-labelledby="team-flow">
+      <div class="shell">
+        <h2 id="team-flow">팀 플랫폼에서 검사 결과가 만들어지는 과정</h2>
+        <ol class="detail-highlights">
+          <li><h3>OCT 검사 자료 등록</h3><p>의료진이 CSV 파일을 등록하면 안구 검사에서 얻은 수치형 특징 21개를 분석에 사용합니다.</p></li>
+          <li><h3>두 질환의 예측과 해석</h3><p>팀은 Random Forest로 당뇨병과 고혈압 점수를 계산하고, SHAP으로 개별 변수가 예측에 기여한 방향과 크기를 시각화했습니다.</p></li>
+          <li><h3>검사 이력과 리포트</h3><p>환자별로 과거 검사와 최신 결과를 비교하고 PDF 결과지를 생성할 수 있도록 구성했습니다.</p></li>
+        </ol>
       </div>
     </section>
 
     <section class="detail-body" aria-labelledby="access-title">
       <div class="shell">
-        <h2 id="access-title">의료진 가입과 서비스 이용 승인</h2>
+        <h2 id="access-title">내 담당 영역 · 인증과 의료진 승인</h2>
         <ol class="detail-highlights">
           <li><h3>01 · 가입 신청</h3><p>의료진이 회원가입을 마치면 승인 대기 상태로 저장했습니다. 로그인할 때는 비밀번호와 함께 승인 여부를 확인합니다.</p></li>
           <li><h3>02 · 관리자 검토</h3><p>관리자 대시보드에 승인 대기 중인 의료진 수를 표시했습니다. 관리자는 계정 관리 화면에서 신청을 확인하고 승인할 수 있습니다.</p></li>
@@ -89,9 +88,9 @@
     <section class="detail-demo" aria-labelledby="model-title">
       <div class="shell detail-grid">
         <div class="detail-demo-copy">
-          <p class="eyebrow"><span class="accent-line"></span>개인 분석 · XGBOOST</p>
+          <p class="eyebrow"><span class="accent-line"></span>개인 모델 비교 · XGBOOST</p>
           <h2 id="model-title">임계값을 0.01 낮추면 어떻게 달라질까?</h2>
-          <p>당뇨병 예측에 사용한 테스트 데이터 3,077건 중 양성은 501건(16.3%)이었습니다. 같은 모델에서 양성 판정 임계값을 8가지로 바꿔 가며 놓친 양성과 잘못 분류한 음성을 함께 셌습니다.</p>
+          <p>팀 모델 선정 과정에서 제가 실험한 XGBoost의 당뇨병 예측 결과입니다. 테스트 데이터 3,077건 중 양성은 501건(16.3%)이었습니다. 같은 모델에서 양성 판정 임계값을 8가지로 바꿔 가며 놓친 양성과 잘못 분류한 음성을 함께 셌습니다.</p>
           <p>임계값을 0.50에서 0.49로 낮추자 <strong>양성 27건을 더 찾았지만, 위양성도 90건 늘었습니다.</strong> 재현율은 높아졌고 정밀도는 약 22.6%에 머물렀습니다.</p>
           <p class="detail-demo-note">개인 노트북에서 탐색한 결과입니다. 실제 임상 환경에서 사용할 기준은 검증하지 않았습니다.</p>
         </div>
@@ -124,3 +123,4 @@
   </footer>
 </body>
 </html>
+
