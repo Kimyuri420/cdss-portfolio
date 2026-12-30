@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="../../assets/portfolio.css">
   <link rel="stylesheet" href="../../assets/portfolio-detail.css">
   <script defer src="../../assets/portfolio.js"></script>
+  <link rel="stylesheet" href="./demo.css">
+  <script defer src="./demo.js"></script>
 </head>
 <body class="detail-page">
   <a class="skip-link" href="#main">본문으로 이동</a>
@@ -40,6 +42,33 @@
         </dl>
       </div>
     </section>
+    <section class="detail-demo" aria-labelledby="try-title">
+      <div class="shell detail-demo-copy">
+        <p class="eyebrow"><span class="accent-line"></span>INTERACTIVE DEMO</p>
+        <h2 id="try-title">의료진 계정을 승인해 보세요</h2>
+        <p>팀 플랫폼의 인증 흐름을 가상 계정으로 재현했습니다. 실제 로그인이나 서버 저장 없이 이 화면에서만 동작합니다.</p>
+        <div class="eye-box">
+          <div class="eye-top"><strong>EYE TO AI &nbsp; / &nbsp; 계정 관리</strong><button id="eye-reset">처음으로 ↺</button></div>
+          <div class="eye-columns">
+            <div>
+              <small>관리자 화면</small>
+              <h3>안과 의료진 · DEMO-01</h3>
+              <p id="eye-status">승인 대기 1명</p>
+              <button id="eye-approve">의료진 승인</button>
+            </div>
+            <div>
+              <small>의료진 화면 · DEMO-01</small>
+              <h3>접근 권한 확인</h3>
+              <button id="eye-login">로그인 시도</button>
+              <button id="eye-admin">관리자 화면 열기</button>
+              <p role="status" id="eye-feedback">승인 전후에 로그인을 시도해 보세요.</p>
+            </div>
+          </div>
+          <div class="eye-flags"><code id="eye-approved">is_approved = False</code><code>is_staff = False</code></div>
+        </div>
+      </div>
+    </section>
+
     <section class="detail-body" aria-labelledby="access-title">
       <div class="shell">
         <h2 id="access-title">의료진 가입과 서비스 이용 승인</h2>
@@ -66,13 +95,23 @@
           <p>임계값을 0.50에서 0.49로 낮추자 <strong>양성 27건을 더 찾았지만, 위양성도 90건 늘었습니다.</strong> 재현율은 높아졌고 정밀도는 약 22.6%에 머물렀습니다.</p>
           <p class="detail-demo-note">개인 노트북에서 탐색한 결과입니다. 실제 임상 환경에서 사용할 기준은 검증하지 않았습니다.</p>
         </div>
-        <dl class="detail-facts" aria-label="당뇨병 예측 임계값별 결과">
-          <div><dt>임계값</dt><dd><strong>0.50 → 0.49</strong></dd></div>
-          <div><dt>놓친 양성</dt><dd>248건 → 221건</dd></div>
-          <div><dt>위양성</dt><dd>867건 → 957건</dd></div>
-          <div><dt>재현율</dt><dd>50.50% → 55.89%</dd></div>
-          <div><dt>정밀도</dt><dd>22.59% → 22.64%</dd></div>
-        </dl>
+        <div class="eye-box eye-model">
+          <div class="eye-top"><label for="eye-threshold">양성 판정 임계값</label>
+            <select id="eye-threshold">
+              <option>0.20</option><option>0.30</option><option>0.40</option><option>0.45</option>
+              <option>0.49</option><option selected>0.50</option><option>0.55</option><option>0.60</option>
+            </select>
+          </div>
+          <div class="eye-results" aria-live="polite" aria-atomic="true">
+            <label for="eye-recall-bar">재현율 <strong id="eye-recall">50.50%</strong></label>
+            <progress id="eye-recall-bar" value=".505" max="1"></progress>
+            <label for="eye-precision-bar">정밀도 <strong id="eye-precision">22.59%</strong></label>
+            <progress id="eye-precision-bar" value=".2259" max="1"></progress>
+            <div>놓친 양성 <strong id="eye-miss">248건</strong></div>
+            <div>위양성 <strong id="eye-fp">867건</strong></div>
+          </div>
+          <div class="eye-flags">개인 실험 기록 8개 · 저장된 결과 조회</div>
+        </div>
       </div>
     </section>
   </main>
